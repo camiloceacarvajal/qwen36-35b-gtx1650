@@ -1,0 +1,139 @@
+# Qwen3.6-35B-A3B en un notebook con GTX 1650 de 4 GB
+
+Un modelo de 35 mil millones de parámetros corriendo en un notebook con 4 GB de memoria de video: **escribe a 29 tokens por segundo y lee a 274**. Partimos en unos 16. Aquí están las opciones exactas, las mediciones, lo que no sirvió y los scripts para repetirlo en otro PC.
+
+> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below.
+
+## Resultado
+
+| Paso | Escribe (tok/s) | Lee (tok/s) | VRAM máxima |
+|---|---|---|---|
+| Modelo en formato UD-IQ4_XS, llama.cpp `e8f19cc` | ~16 | ~266 | 3.195 MiB |
+| Mismo modelo en UD-Q4_K_M | 23,3 | 248 | 3.217 MiB |
+| + llama.cpp v1.2.0 (`7b923e6`) | 25,1 | 273 | 3.333 MiB |
+| **+ caché de expertos de 256 MiB con reparto 0,97** | **29,2** | **274** | 3.583 MiB |
+
+Las tres últimas filas usan el mismo mensaje de 6.597 tokens y 256 tokens de respuesta, con 4, 2 y 4 mediciones; dentro de cada fila variaron menos de 0,6 tok/s. La primera es del día anterior, con un solo turno (`-np 1`) y un mensaje de unos 6.600 tokens: dio entre 14,9 y 17,6.
+
+La velocidad viene del trabajo de los autores de [llama.cpp](https://github.com/ggml-org/llama.cpp), sobre todo de los cambios [33473](https://github.com/ggml-org/llama.cpp/pull/33473) (caché de expertos) y [34267](https://github.com/ggml-org/llama.cpp/pull/34267) (reparto con la CPU). Lo nuestro fue elegir, ajustar y medir la combinación para este PC.
+
+## El PC
+
+- NVIDIA GTX 1650 Mobile, 4 GB (Turing, sin núcleos tensoriales)
+- AMD Ryzen 5 4600H, 6 núcleos
+- 32 GB de RAM DDR4-3200 en dos módulos
+- SSD NVMe, Pop!_OS 24.04, CUDA 12.0, controlador 595
+
+## Cómo repetirlo
+
+**1. Compilar llama.cpp.** La GTX 1650 no tiene núcleos tensoriales, por eso se compila para la arquitectura 61 y se fuerzan las rutinas MMQ:
+
+```bash
+git clone --depth 1 --branch v1.2.0 https://github.com/ggml-org/llama.cpp
+cd llama.cpp
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON \
+  -DGGML_CUDA_FORCE_MMQ=ON -DCMAKE_CUDA_ARCHITECTURES=61-virtual
+cmake --build build -j 6 --target llama-server
+```
+
+**2. Bajar el modelo:** `Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` (22,1 GB) de [unsloth/Qwen3.6-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF). El archivo medido tiene SHA-256 `ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61`.
+
+**3. Arrancar** con [`scripts/arrancar.sh`](scripts/arrancar.sh):
+
+```bash
+LLAMA_SERVER=/ruta/llama-server MODELO=/ruta/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf scripts/arrancar.sh
+```
+
+Queda en `http://127.0.0.1:8090/v1`, compatible con programas que usan la API de OpenAI.
+
+## Por qué cada opción
+
+| Opción | Para qué | Lo medido |
+|---|---|---|
+| `-ngl 99 --cpu-moe` | Todo en la tarjeta, menos los expertos, que quedan en la RAM | Es lo que permite usar 4 GB |
+| `--moe-cache-mib 256` | Guarda en la tarjeta los expertos más usados | Entre 200 y 400 da lo mismo. Con 460 se cayó y con 500 no partió |
+| `--moe-cache-cpu-share 0.97` | Lo que no está en la caché lo calcula la CPU, en vez de copiarlo a la tarjeta | **Con el valor de fábrica (0), la caché baja la velocidad a 14,8** |
+| `-ub 2048` | Lee el mensaje en bloques grandes | Con 1024 lee a 202, contra 256 |
+| `--ctx-checkpoints 32` | Permite cambiar la pregunta sin releer las instrucciones | Con 0, la segunda pregunta tardó 26,7 s; con 32, 2,8 s |
+| `--load-mode mmap+mlock` | Fija el modelo en la RAM | Sin fijarlo (motor antiguo, IQ4_XS), la primera respuesta salía a 12,8 en vez de 18,3 |
+| `--jinja` | Usa la plantilla propia del modelo | Sin ella, 7 de 8 llamadas a herramientas correctas; con ella, 8 de 8 |
+| `-t 6` | Un hilo por núcleo físico | 5 hilos, o 12 para leer (`-tb 12`), no mejoran |
+
+Efecto del reparto con la CPU, con caché de 300 MiB y un mensaje corto de 2.406 tokens (una medición por valor; dos en 0,97):
+
+| Reparto | 0 | 0,8 | 0,9 | 0,95 | 0,97 | 1 |
+|---|---|---|---|---|---|---|
+| Escribe (tok/s) | 14,8 | 27,0 | 29,2 | 30,9 | 30,3 y 31,1 | 27,1 |
+
+`mlock` intenta fijar unos 20 GB. Si el límite del sistema es menor (`ulimit -l`), el modelo parte igual, con solo una parte fijada. Así fue en nuestras mediciones: la consola dejaba fijar 4 GB y el resto se mantuvo en la RAM porque el PC no tenía otra carga. Con systemd se resuelve con `LimitMEMLOCK=infinity` en el servicio.
+
+## ¿Pierde calidad?
+
+No encontramos diferencia medible entre el motor antiguo y el nuevo, con el mismo archivo del modelo:
+
+| Prueba propia | Antes | Después |
+|---|---|---|
+| Llamadas a herramientas | 35/36 | 36/36 |
+| Preguntas de decisión simples | 11/11 | 11/11 |
+| Preguntas difíciles sin razonar (8, repetidas 3 veces) | 16/24 | 17/24 |
+| Preguntas difíciles razonando | 8/8 | 8/8 |
+
+Son pocas preguntas y salen de un uso privado, así que no están en este repositorio. Alcanzan para detectar un daño grande, no uno chico. El tiempo total de ese examen bajó cerca de 16 %, menos que lo que subió la velocidad de escritura.
+
+## Estabilidad
+
+- Sin caídas en 79 respuestas seguidas (1 h 15 min), con un mensaje de 18.348 tokens ni con dos pedidos a la vez.
+- **Una caída del motor antiguo:** `e8f19cc` con `--ctx-checkpoints 32` se cae en el primer mensaje después de partir si las instrucciones miden 448 tokens (4 de 4 intentos, error de CUDA «illegal memory access», Xid 31). Otros 7 largos funcionaron. v1.2.0 pasó ese caso y otros 40 largos entre 40 y 1.000 tokens. No probamos todos los largos.
+
+## Lo que no sirvió
+
+- **[ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) `cd09dca`:** escribe a 23,5 y lee a 212 con el mensaje largo. En el corto llegó a 27,6, contra unos 31. Para compilarlo con CUDA 12.0 en una GTX 16xx hizo falta [este parche](parches/ik_llama-cuda12.0-gtx16xx.patch).
+- **`--spec-type ngram-mod`:** 24,1 contra unos 31.
+- **Caché de 600 MiB con `-ub 1024`:** escribe igual y lee más lento.
+- **Recuantizar el modelo a medida (19,8 GB):** 27,8 tok/s con el motor antiguo, pero 23 de 43 respuestas correctas contra 31 de 43. Puede ser azar (Fisher, p = 0,12), pero no valía el riesgo y se descartó.
+- **[Qwen4-35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) UD-Q4_K_M:** funciona a 21 tok/s, sin la caché ajustada. Sin razonar acertó 36 de 43 contra 31 de 43 (puede ser azar, p = 0,30), y tardó el doble por respuesta porque escribe el doble. Razonando empataron en 8 de 8.
+
+## Comparado con otros casos publicados
+
+| Caso | Modelo | Escribe (tok/s) |
+|---|---|---|
+| **Este PC** | Qwen3.6 UD-Q4_K_M | **29,2** |
+| [GTX 1650 Max-Q, i7-10750H, 62 GB, Ollama](https://dev.to/nabil_doghri_f8ac169835d5/faire-tourner-un-moe-de-35b-sur-une-gtx-1650-4-go-le-test-reel-441j) | Qwen3.6 Q4_K_M | 21,7 |
+| [GTX 1650, i7-8086K, 62 GB, llama.cpp v1.1.1](https://insiderllm.com/guides/qwen-4-35b-4gb-gpu-cpu-only/) | Qwen3.6 Q4 | 20,6 |
+| [GTX 1650 Ti, Ryzen 5 4600HS, 22 GB](https://github.com/ns-vikas/big-moe-small-laptop) | Qwen4 de 2 bits / 4 bits | 28,7 / 22,1 |
+
+No es una carrera pareja: cambian el procesador, la RAM, la versión del motor, el largo del mensaje y la forma de medir. El último caso usa otro modelo.
+
+## Medir en tu PC
+
+Los scripts solo necesitan Python 3, sin instalar nada. Usan un texto inventado, no los mensajes reales de las tablas de arriba.
+
+```bash
+export LLAMA_SERVER=/ruta/llama-server MODELO=/ruta/modelo.gguf
+cd scripts
+python3 velocidad.py -n 2 "" "--moe-cache-mib 256 --moe-cache-cpu-share 0.97"
+python3 barrido_caidas.py --extra "--moe-cache-mib 256 --moe-cache-cpu-share 0.97" 448 40-1000:24
+python3 estres_vram.py
+python3 releer.py
+```
+
+Así salieron en este PC antes de publicarlos, con el texto inventado de unos 6.600 tokens:
+
+| Script | Resultado |
+|---|---|
+| `velocidad.py`, 2 mediciones por configuración | Con caché: escribe a 28,0 y lee a 278. Sin caché: 25,0 y 278 |
+| `barrido_caidas.py`, 4 largos (300, 448, 500 y 700) | Ninguna caída |
+| `releer.py`, segunda y tercera pregunta | Con 32 puntos de control: 1,9 s cada una. Con 0: 25,2 s |
+| `estres_vram.py` | 18.022 tokens: lee a 245 y escribe a 25,4. Dos pedidos a la vez: escriben a 9,0 y 18,7. Pico de 3.589 MiB, sin caídas |
+
+Con este texto la caché aporta 12 %; con el mensaje real de las tablas, 16 %. La ganancia depende de lo que se le pida al modelo.
+
+[`datos/velocidad.csv`](datos/velocidad.csv) tiene las 44 configuraciones del 21 de diciembre de 2026, incluidas las que fallaron. Todas parten de `-ngl 99 --cpu-moe -t 6 -c 24576 -fa 1 -np 1 -ub 2048 --ctx-checkpoints 0 --jinja --reasoning off`, más `--kv-unified` en llama.cpp; las opciones de la tabla se agregan a esas. Las configuraciones con mensaje corto (2.406 tokens) sirven para comparar entre ellas, no con las del largo.
+
+## Límites
+
+- Es un solo PC y casi todo se midió en un día, con el equipo enchufado y en reposo.
+- Con otra RAM, otro procesador o el escritorio usando más memoria de video, los números cambian. Con 256 MiB de caché quedan unos 500 MiB libres.
+- No probamos las versiones posteriores a v1.2.0, que ajustan la caché solas ([34318](https://github.com/ggml-org/llama.cpp/pull/34318)) y la precalientan ([35301](https://github.com/ggml-org/llama.cpp/pull/35301)).
+
+Hecho con ayuda de Claude Code. Licencia [MIT](LICENSE); el modelo y los motores tienen las suyas.

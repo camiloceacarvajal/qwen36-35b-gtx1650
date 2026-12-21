@@ -1,0 +1,45 @@
+motor,opciones_agregadas,tokens_leidos,tokens_escritos,escribe_tok_s,lee_tok_s,mediciones,vram_mib,resultado
+llama.cpp e8f19cc,,6597,256,23.31,246.7,2,3155,bien
+llama.cpp v1.2.0,,6597,256,25.07,273.5,2,3271,bien
+llama.cpp v1.2.0,,2406,256,25.63,254.3,2,3265,bien
+llama.cpp v1.2.0,--moe-cache-mib 500,,,,,0,,no partió
+ik_llama.cpp cd09dca,,6597,256,23.48,211.9,2,3609,bien
+ik_llama.cpp cd09dca,,2406,256,25.33,224.5,1,3609,bien
+llama.cpp v1.2.0,--moe-cache-mib 300,2406,256,14.77,255.7,1,3581,bien
+llama.cpp v1.2.0,--moe-cache-mib 300 --moe-cache-cpu-share 0.9,2406,256,29.2,255.9,1,3563,bien
+ik_llama.cpp cd09dca,--moe-cache-mib 300,2406,256,8.4,173.0,1,3373,bien
+ik_llama.cpp cd09dca,--moe-cache-mib 300 --moe-cache-cpu-share 0.9,2406,256,22.26,171.2,1,3375,bien
+llama.cpp v1.2.0,--moe-cache-mib 300 --moe-cache-cpu-share 0.8,2406,256,27.02,255.1,1,3563,bien
+llama.cpp v1.2.0,--moe-cache-mib 300 --moe-cache-cpu-share 0.95,2406,256,30.86,256.1,1,3563,bien
+llama.cpp v1.2.0,--moe-cache-mib 300 --moe-cache-cpu-share 1,2406,256,27.13,256.1,1,3563,bien
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.9,2406,256,29.62,256.5,1,3655,bien
+llama.cpp v1.2.0,-ub 1024 --moe-cache-mib 600 --moe-cache-cpu-share 0.9,2406,256,29.19,201.6,1,3677,bien
+llama.cpp v1.2.0,-ub 512 --moe-cache-mib 800 --moe-cache-cpu-share 0.9,,,,,0,,no partió
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.95 -lv 4,2406,256,30.86,256.2,1,3655,bien
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.97,2406,256,31.32,256.5,1,3655,bien
+llama.cpp v1.2.0,--moe-cache-mib 300 --moe-cache-cpu-share 0.97,2406,256,30.3,255.8,1,3563,bien
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.95 --load-mode none,2406,256,28.77,264.8,1,3693,bien
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.95 -t 5,2406,256,30.45,256.4,1,3655,bien
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.95 -tb 12,2406,256,31.0,256.2,1,3655,bien
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.95 --spec-type ngram-mod,2406,256,24.1,256.6,1,3657,bien
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.98,2406,256,30.91,256.5,1,3655,bien
+llama.cpp v1.2.0,--moe-cache-mib 460 --moe-cache-cpu-share 0.97,,,,,0,,se cayó en el primer mensaje
+llama.cpp v1.2.0,--moe-cache-mib 520 --moe-cache-cpu-share 0.97,,,,,0,,no partió
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.97 --mlock,,,,,0,,la opción ya no existe en esta versión
+llama.cpp v1.2.0,--moe-cache-mib 400 --moe-cache-cpu-share 0.97 -np 2 --mlock,,,,,0,,la opción ya no existe en esta versión
+llama.cpp v1.2.0,-ub 1024 --moe-cache-mib 600 --moe-cache-cpu-share 0.97,2406,256,31.56,202.2,1,3677,bien
+llama.cpp v1.2.0,-ub 4096 --moe-cache-mib 100 --moe-cache-cpu-share 0.97,2406,256,30.28,254.8,1,3379,bien
+llama.cpp v1.2.0,--moe-cache-mib 300 --moe-cache-cpu-share 0.97,2406,256,31.1,255.9,1,3563,bien
+llama.cpp v1.2.0,--moe-cache-mib 350 --moe-cache-cpu-share 0.97 --load-mode mmap+mlock,2406,256,31.21,256.1,1,3609,bien
+llama.cpp v1.2.0,--moe-cache-mib 350 --moe-cache-cpu-share 0.97 -np 2 --load-mode mmap+mlock,2406,256,30.63,255.9,1,3671,bien
+ik_llama.cpp cd09dca,--moe-cache-mib 300 --moe-cache-cpu-share 0.97,2406,256,22.8,167.5,1,3375,bien
+ik_llama.cpp cd09dca,-ub 1024 --moe-cache-mib 600 --moe-cache-cpu-share 0.97,2406,256,27.04,170.3,1,3673,bien
+ik_llama.cpp cd09dca,-ub 1024 --moe-cache-mib 600 --moe-cache-cpu-share 0.9 LLAMA_MOE_SHARE_CPU_FUSED=1,2406,256,27.55,162.6,1,3673,bien
+ik_llama.cpp cd09dca,-rtr -ger,2406,256,25.66,168.8,1,3565,bien
+llama.cpp v1.2.0,--moe-cache-mib 256 --moe-cache-cpu-share 0.97 -np 2 --load-mode mmap+mlock,2406,256,30.63,255.8,1,3583,bien
+llama.cpp v1.2.0,--moe-cache-mib 200 --moe-cache-cpu-share 0.97 -np 2 --load-mode mmap+mlock,2406,256,30.84,255.5,1,3533,bien
+llama.cpp e8f19cc,-np 2 --mlock,6597,256,23.28,248.6,2,3217,bien
+llama.cpp v1.2.0,--moe-cache-mib 256 --moe-cache-cpu-share 0.97 -np 2 --load-mode mmap+mlock,6597,256,29.16,274.5,2,3583,bien
+llama.cpp v1.2.0,-np 2 --load-mode mmap+mlock,6597,256,25.12,273.5,2,3333,bien
+llama.cpp e8f19cc,-np 2 --mlock,6597,256,23.34,248.4,2,3217,bien
+llama.cpp v1.2.0,--moe-cache-mib 256 --moe-cache-cpu-share 0.97 -np 2 --load-mode mmap+mlock,6597,256,29.3,274.6,2,3583,bien
