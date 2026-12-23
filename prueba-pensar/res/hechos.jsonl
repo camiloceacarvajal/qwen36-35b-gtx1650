@@ -1,0 +1,173 @@
+{"id": 1847844, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 257, "s": 19.5, "usos": 0, "tope": false, "error": null}
+{"id": 1847844, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 130, "s": 8.8, "usos": 0, "tope": false, "error": null}
+{"id": 1847844, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 2214, "s": 125.0, "usos": 0, "tope": true, "error": null}
+{"id": 237759, "rel": "producer", "forma": "rapido", "nota": "bien", "tok": 121, "s": 8.3, "usos": 0, "tope": false, "error": null}
+{"id": 237759, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 178, "s": 11.5, "usos": 0, "tope": false, "error": null}
+{"id": 237759, "rel": "producer", "forma": "piensa", "nota": "bien", "tok": 2134, "s": 118.7, "usos": 0, "tope": true, "error": null}
+{"id": 1448303, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 74, "s": 5.7, "usos": 0, "tope": false, "error": null}
+{"id": 1448303, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 143, "s": 9.0, "usos": 0, "tope": false, "error": null}
+{"id": 3170152, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 448, "s": 24.7, "usos": 0, "tope": false, "error": null}
+{"id": 3170152, "rel": "director", "forma": "rapido", "nota": "mal", "tok": 63, "s": 3.6, "usos": 0, "tope": false, "error": null}
+{"id": 3170152, "rel": "director", "forma": "lista", "nota": "bien", "tok": 102, "s": 7.3, "usos": 0, "tope": false, "error": null}
+{"id": 2440723, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 349, "s": 20.7, "usos": 0, "tope": false, "error": null}
+{"id": 2440723, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 107, "s": 5.9, "usos": 0, "tope": false, "error": null}
+{"id": 2440723, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 138, "s": 9.2, "usos": 0, "tope": false, "error": null}
+{"id": 3011047, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 396, "s": 22.8, "usos": 0, "tope": false, "error": null}
+{"id": 3011047, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 69, "s": 4.0, "usos": 0, "tope": false, "error": null}
+{"id": 3011047, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 108, "s": 7.7, "usos": 0, "tope": false, "error": null}
+{"id": 1448303, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 2205, "s": 133.9, "usos": 0, "tope": true, "error": null}
+{"id": 1672999, "rel": "father", "forma": "rapido", "nota": "mal", "tok": 35, "s": 3.7, "usos": 0, "tope": false, "error": null}
+{"id": 1672999, "rel": "father", "forma": "piensa", "nota": "bien", "tok": 310, "s": 21.7, "usos": 0, "tope": false, "error": null}
+{"id": 1672999, "rel": "father", "forma": "lista", "nota": "bien", "tok": 168, "s": 12.3, "usos": 0, "tope": false, "error": null}
+{"id": 258682, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 18, "s": 2.9, "usos": 0, "tope": false, "error": null}
+{"id": 258682, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 82, "s": 6.3, "usos": 0, "tope": false, "error": null}
+{"id": 258682, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 202, "s": 17.7, "usos": 0, "tope": false, "error": null}
+{"id": 542552, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 13, "s": 2.5, "usos": 0, "tope": false, "error": null}
+{"id": 542552, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 13, "s": 2.7, "usos": 0, "tope": false, "error": null}
+{"id": 542552, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 161, "s": 15.8, "usos": 0, "tope": false, "error": null}
+{"id": 979061, "rel": "director", "forma": "rapido", "nota": "mal", "tok": 38, "s": 3.8, "usos": 0, "tope": false, "error": null}
+{"id": 979061, "rel": "director", "forma": "lista", "nota": "mal", "tok": 55, "s": 5.0, "usos": 0, "tope": false, "error": null}
+{"id": 979061, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 635, "s": 40.7, "usos": 0, "tope": false, "error": null}
+{"id": 1448737, "rel": "father", "forma": "rapido", "nota": "mal", "tok": 70, "s": 5.6, "usos": 0, "tope": false, "error": null}
+{"id": 1448737, "rel": "father", "forma": "lista", "nota": "mal", "tok": 172, "s": 11.1, "usos": 0, "tope": false, "error": null}
+{"id": 2584513, "rel": "author", "forma": "piensa", "nota": "bien", "tok": 387, "s": 22.4, "usos": 0, "tope": false, "error": null}
+{"id": 2584513, "rel": "author", "forma": "rapido", "nota": "bien", "tok": 67, "s": 4.0, "usos": 0, "tope": false, "error": null}
+{"id": 2584513, "rel": "author", "forma": "lista", "nota": "bien", "tok": 201, "s": 12.5, "usos": 0, "tope": false, "error": null}
+{"id": 2681970, "rel": "country", "forma": "piensa", "nota": "bien", "tok": 242, "s": 14.9, "usos": 0, "tope": false, "error": null}
+{"id": 2681970, "rel": "country", "forma": "rapido", "nota": "bien", "tok": 31, "s": 2.0, "usos": 0, "tope": false, "error": null}
+{"id": 2681970, "rel": "country", "forma": "lista", "nota": "bien", "tok": 56, "s": 5.2, "usos": 0, "tope": false, "error": null}
+{"id": 1448737, "rel": "father", "forma": "piensa", "nota": "mal", "tok": 2142, "s": 128.4, "usos": 0, "tope": true, "error": null}
+{"id": 2897555, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 366, "s": 20.7, "usos": 0, "tope": false, "error": null}
+{"id": 2897555, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 134, "s": 9.0, "usos": 0, "tope": false, "error": null}
+{"id": 2897555, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 2314, "s": 130.7, "usos": 1, "tope": true, "error": null}
+{"id": 5505650, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 1350, "s": 76.6, "usos": 0, "tope": false, "error": null}
+{"id": 5505650, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 91, "s": 8.2, "usos": 0, "tope": false, "error": null}
+{"id": 5505650, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 181, "s": 12.6, "usos": 0, "tope": false, "error": null}
+{"id": 2148188, "rel": "composer", "forma": "piensa", "nota": "mal", "tok": 3638, "s": 227.2, "usos": 4, "tope": true, "error": null}
+{"id": 2148188, "rel": "composer", "forma": "lista", "nota": "mal", "tok": 144, "s": 10.1, "usos": 0, "tope": false, "error": null}
+{"id": 2148188, "rel": "composer", "forma": "rapido", "nota": "no_sabe", "tok": 3718, "s": 233.6, "usos": 2, "tope": false, "error": null}
+{"id": 555708, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 28, "s": 3.6, "usos": 0, "tope": false, "error": null}
+{"id": 555708, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 46, "s": 4.3, "usos": 0, "tope": false, "error": null}
+{"id": 1022802, "rel": "capital of", "forma": "piensa", "nota": "bien", "tok": 311, "s": 18.0, "usos": 0, "tope": false, "error": null}
+{"id": 1022802, "rel": "capital of", "forma": "rapido", "nota": "bien", "tok": 19, "s": 1.3, "usos": 0, "tope": false, "error": null}
+{"id": 1022802, "rel": "capital of", "forma": "lista", "nota": "bien", "tok": 72, "s": 5.8, "usos": 0, "tope": false, "error": null}
+{"id": 555708, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 948, "s": 61.0, "usos": 0, "tope": false, "error": null}
+{"id": 1931063, "rel": "director", "forma": "rapido", "nota": "mal", "tok": 681, "s": 37.3, "usos": 0, "tope": false, "error": null}
+{"id": 1931063, "rel": "director", "forma": "lista", "nota": "bien", "tok": 242, "s": 14.9, "usos": 0, "tope": false, "error": null}
+{"id": 1931063, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 1636, "s": 93.0, "usos": 0, "tope": false, "error": null}
+{"id": 2219390, "rel": "father", "forma": "rapido", "nota": "bien", "tok": 90, "s": 6.3, "usos": 0, "tope": false, "error": null}
+{"id": 2219390, "rel": "father", "forma": "lista", "nota": "bien", "tok": 207, "s": 12.1, "usos": 0, "tope": false, "error": null}
+{"id": 1404478, "rel": "country", "forma": "piensa", "nota": "bien", "tok": 641, "s": 35.3, "usos": 0, "tope": false, "error": null}
+{"id": 1404478, "rel": "country", "forma": "rapido", "nota": "bien", "tok": 28, "s": 2.0, "usos": 0, "tope": false, "error": null}
+{"id": 1404478, "rel": "country", "forma": "lista", "nota": "bien", "tok": 66, "s": 5.5, "usos": 0, "tope": false, "error": null}
+{"id": 194746, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 950, "s": 51.3, "usos": 0, "tope": false, "error": null}
+{"id": 2219390, "rel": "father", "forma": "piensa", "nota": "bien", "tok": 2305, "s": 131.1, "usos": 0, "tope": true, "error": null}
+{"id": 194746, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 95, "s": 7.2, "usos": 0, "tope": false, "error": null}
+{"id": 194746, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 140, "s": 11.1, "usos": 0, "tope": false, "error": null}
+{"id": 2827630, "rel": "capital of", "forma": "rapido", "nota": "bien", "tok": 54, "s": 4.8, "usos": 0, "tope": false, "error": null}
+{"id": 2827630, "rel": "capital of", "forma": "lista", "nota": "bien", "tok": 93, "s": 6.8, "usos": 0, "tope": false, "error": null}
+{"id": 2827630, "rel": "capital of", "forma": "piensa", "nota": "bien", "tok": 468, "s": 32.2, "usos": 0, "tope": false, "error": null}
+{"id": 4990707, "rel": "place of birth", "forma": "rapido", "nota": "mal", "tok": 547, "s": 38.9, "usos": 1, "tope": false, "error": null}
+{"id": 4990707, "rel": "place of birth", "forma": "lista", "nota": "mal", "tok": 60, "s": 5.7, "usos": 0, "tope": false, "error": null}
+{"id": 4990707, "rel": "place of birth", "forma": "piensa", "nota": "mal", "tok": 1230, "s": 80.9, "usos": 1, "tope": false, "error": null}
+{"id": 5564065, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 528, "s": 29.2, "usos": 0, "tope": false, "error": null}
+{"id": 5564065, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 91, "s": 7.0, "usos": 0, "tope": false, "error": null}
+{"id": 1249364, "rel": "capital of", "forma": "piensa", "nota": "bien", "tok": 167, "s": 10.9, "usos": 0, "tope": false, "error": null}
+{"id": 1249364, "rel": "capital of", "forma": "rapido", "nota": "bien", "tok": 14, "s": 1.1, "usos": 0, "tope": false, "error": null}
+{"id": 1249364, "rel": "capital of", "forma": "lista", "nota": "bien", "tok": 63, "s": 5.5, "usos": 0, "tope": false, "error": null}
+{"id": 2935548, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 185, "s": 11.6, "usos": 0, "tope": false, "error": null}
+{"id": 2935548, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 17, "s": 1.3, "usos": 0, "tope": false, "error": null}
+{"id": 2935548, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 119, "s": 8.4, "usos": 0, "tope": false, "error": null}
+{"id": 4960917, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 421, "s": 24.8, "usos": 0, "tope": false, "error": null}
+{"id": 4960917, "rel": "director", "forma": "rapido", "nota": "bien", "tok": 39, "s": 2.9, "usos": 0, "tope": false, "error": null}
+{"id": 4960917, "rel": "director", "forma": "lista", "nota": "bien", "tok": 77, "s": 6.6, "usos": 0, "tope": false, "error": null}
+{"id": 5564065, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 2686, "s": 187.6, "usos": 2, "tope": true, "error": null}
+{"id": 402938, "rel": "director", "forma": "rapido", "nota": "bien", "tok": 32, "s": 4.0, "usos": 0, "tope": false, "error": null}
+{"id": 402938, "rel": "director", "forma": "lista", "nota": "bien", "tok": 68, "s": 5.8, "usos": 0, "tope": false, "error": null}
+{"id": 402938, "rel": "director", "forma": "piensa", "nota": "mal", "tok": 923, "s": 82.6, "usos": 1, "tope": false, "error": null}
+{"id": 3122040, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 229, "s": 14.8, "usos": 0, "tope": false, "error": null}
+{"id": 3122040, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 117, "s": 8.4, "usos": 0, "tope": false, "error": null}
+{"id": 1547299, "rel": "mother", "forma": "piensa", "nota": "bien", "tok": 360, "s": 22.1, "usos": 0, "tope": false, "error": null}
+{"id": 1547299, "rel": "mother", "forma": "rapido", "nota": "mal", "tok": 57, "s": 3.3, "usos": 0, "tope": false, "error": null}
+{"id": 1547299, "rel": "mother", "forma": "lista", "nota": "mal", "tok": 96, "s": 7.1, "usos": 0, "tope": false, "error": null}
+{"id": 3122040, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 1938, "s": 117.0, "usos": 0, "tope": false, "error": null}
+{"id": 5906802, "rel": "screenwriter", "forma": "rapido", "nota": "bien", "tok": 64, "s": 5.3, "usos": 0, "tope": false, "error": null}
+{"id": 5906802, "rel": "screenwriter", "forma": "lista", "nota": "bien", "tok": 160, "s": 10.7, "usos": 0, "tope": false, "error": null}
+{"id": 5906802, "rel": "screenwriter", "forma": "piensa", "nota": "bien", "tok": 1270, "s": 75.0, "usos": 0, "tope": false, "error": null}
+{"id": 6452711, "rel": "director", "forma": "rapido", "nota": "bien", "tok": 44, "s": 4.3, "usos": 0, "tope": false, "error": null}
+{"id": 6452711, "rel": "director", "forma": "lista", "nota": "bien", "tok": 134, "s": 9.4, "usos": 0, "tope": false, "error": null}
+{"id": 6452711, "rel": "director", "forma": "piensa", "nota": "mal", "tok": 1147, "s": 69.8, "usos": 0, "tope": false, "error": null}
+{"id": 1853188, "rel": "capital of", "forma": "rapido", "nota": "mal", "tok": 30, "s": 3.9, "usos": 0, "tope": false, "error": null}
+{"id": 1853188, "rel": "capital of", "forma": "lista", "nota": "mal", "tok": 69, "s": 5.6, "usos": 0, "tope": false, "error": null}
+{"id": 6300717, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 506, "s": 28.9, "usos": 0, "tope": false, "error": null}
+{"id": 6300717, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 13, "s": 1.0, "usos": 0, "tope": false, "error": null}
+{"id": 6300717, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 13, "s": 2.8, "usos": 0, "tope": false, "error": null}
+{"id": 2904226, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 199, "s": 12.7, "usos": 0, "tope": false, "error": null}
+{"id": 2904226, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 20, "s": 1.4, "usos": 0, "tope": false, "error": null}
+{"id": 2904226, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 116, "s": 8.3, "usos": 0, "tope": false, "error": null}
+{"id": 1853188, "rel": "capital of", "forma": "piensa", "nota": "mal", "tok": 2170, "s": 132.6, "usos": 0, "tope": true, "error": null}
+{"id": 1194907, "rel": "director", "forma": "rapido", "nota": "bien", "tok": 65, "s": 5.6, "usos": 0, "tope": false, "error": null}
+{"id": 1194907, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 600, "s": 38.5, "usos": 0, "tope": false, "error": null}
+{"id": 1194907, "rel": "director", "forma": "lista", "nota": "bien", "tok": 95, "s": 9.2, "usos": 0, "tope": false, "error": null}
+{"id": 1195592, "rel": "mother", "forma": "rapido", "nota": "bien", "tok": 56, "s": 4.8, "usos": 0, "tope": false, "error": null}
+{"id": 1195592, "rel": "mother", "forma": "lista", "nota": "bien", "tok": 175, "s": 10.5, "usos": 0, "tope": false, "error": null}
+{"id": 1195592, "rel": "mother", "forma": "piensa", "nota": "bien", "tok": 566, "s": 35.8, "usos": 0, "tope": false, "error": null}
+{"id": 4632, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 307, "s": 18.0, "usos": 0, "tope": false, "error": null}
+{"id": 4632, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 468, "s": 42.3, "usos": 0, "tope": false, "error": null}
+{"id": 4632, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 2100, "s": 135.5, "usos": 1, "tope": false, "error": null}
+{"id": 2091182, "rel": "producer", "forma": "rapido", "nota": "mal", "tok": 244, "s": 18.2, "usos": 0, "tope": false, "error": null}
+{"id": 2091182, "rel": "producer", "forma": "lista", "nota": "mal", "tok": 206, "s": 14.4, "usos": 0, "tope": false, "error": null}
+{"id": 1323264, "rel": "director", "forma": "piensa", "nota": "mal", "tok": 140, "s": 11.3, "usos": 0, "tope": false, "error": null}
+{"id": 1323264, "rel": "director", "forma": "rapido", "nota": "mal", "tok": 27, "s": 2.2, "usos": 0, "tope": false, "error": null}
+{"id": 1323264, "rel": "director", "forma": "lista", "nota": "mal", "tok": 98, "s": 9.5, "usos": 0, "tope": false, "error": null}
+{"id": 2091182, "rel": "producer", "forma": "piensa", "nota": "mal", "tok": 2176, "s": 144.0, "usos": 1, "tope": true, "error": null}
+{"id": 2181201, "rel": "screenwriter", "forma": "rapido", "nota": "bien", "tok": 421, "s": 26.6, "usos": 0, "tope": false, "error": null}
+{"id": 2181201, "rel": "screenwriter", "forma": "lista", "nota": "bien", "tok": 93, "s": 7.5, "usos": 0, "tope": false, "error": null}
+{"id": 2181201, "rel": "screenwriter", "forma": "piensa", "nota": "bien", "tok": 1053, "s": 73.1, "usos": 0, "tope": false, "error": null}
+{"id": 1635532, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 102, "s": 7.8, "usos": 0, "tope": false, "error": null}
+{"id": 1635532, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 211, "s": 13.5, "usos": 0, "tope": false, "error": null}
+{"id": 1635532, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 714, "s": 48.7, "usos": 0, "tope": false, "error": null}
+{"id": 5214915, "rel": "director", "forma": "rapido", "nota": "bien", "tok": 64, "s": 5.7, "usos": 0, "tope": false, "error": null}
+{"id": 5214915, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 410, "s": 29.1, "usos": 0, "tope": false, "error": null}
+{"id": 5214915, "rel": "director", "forma": "lista", "nota": "bien", "tok": 104, "s": 9.7, "usos": 0, "tope": false, "error": null}
+{"id": 1995480, "rel": "author", "forma": "rapido", "nota": "bien", "tok": 77, "s": 6.3, "usos": 0, "tope": false, "error": null}
+{"id": 1995480, "rel": "author", "forma": "piensa", "nota": "bien", "tok": 198, "s": 16.9, "usos": 0, "tope": false, "error": null}
+{"id": 1995480, "rel": "author", "forma": "lista", "nota": "bien", "tok": 137, "s": 11.6, "usos": 0, "tope": false, "error": null}
+{"id": 695411, "rel": "director", "forma": "rapido", "nota": "mal", "tok": 39, "s": 4.0, "usos": 0, "tope": false, "error": null}
+{"id": 695411, "rel": "director", "forma": "lista", "nota": "mal", "tok": 98, "s": 7.4, "usos": 0, "tope": false, "error": null}
+{"id": 1151837, "rel": "capital", "forma": "piensa", "nota": "bien", "tok": 633, "s": 55.7, "usos": 0, "tope": false, "error": null}
+{"id": 1151837, "rel": "capital", "forma": "rapido", "nota": "bien", "tok": 23, "s": 1.9, "usos": 0, "tope": false, "error": null}
+{"id": 1151837, "rel": "capital", "forma": "lista", "nota": "bien", "tok": 158, "s": 14.0, "usos": 0, "tope": false, "error": null}
+{"id": 695411, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 1693, "s": 130.0, "usos": 1, "tope": false, "error": null}
+{"id": 3194704, "rel": "composer", "forma": "rapido", "nota": "mal", "tok": 100, "s": 7.9, "usos": 0, "tope": false, "error": null}
+{"id": 3194704, "rel": "composer", "forma": "lista", "nota": "bien", "tok": 141, "s": 10.2, "usos": 0, "tope": false, "error": null}
+{"id": 3194704, "rel": "composer", "forma": "piensa", "nota": "bien", "tok": 1003, "s": 66.4, "usos": 0, "tope": false, "error": null}
+{"id": 1649838, "rel": "composer", "forma": "rapido", "nota": "mal", "tok": 71, "s": 6.0, "usos": 0, "tope": false, "error": null}
+{"id": 1649838, "rel": "composer", "forma": "lista", "nota": "mal", "tok": 92, "s": 7.4, "usos": 0, "tope": false, "error": null}
+{"id": 1649838, "rel": "composer", "forma": "piensa", "nota": "mal", "tok": 874, "s": 56.5, "usos": 0, "tope": false, "error": null}
+{"id": 201733, "rel": "screenwriter", "forma": "piensa", "nota": "bien", "tok": 939, "s": 56.9, "usos": 0, "tope": false, "error": null}
+{"id": 201733, "rel": "screenwriter", "forma": "lista", "nota": "bien", "tok": 376, "s": 25.1, "usos": 1, "tope": false, "error": null}
+{"id": 4589572, "rel": "country", "forma": "piensa", "nota": "bien", "tok": 272, "s": 20.9, "usos": 0, "tope": false, "error": null}
+{"id": 4589572, "rel": "country", "forma": "rapido", "nota": "bien", "tok": 53, "s": 3.7, "usos": 0, "tope": false, "error": null}
+{"id": 4589572, "rel": "country", "forma": "lista", "nota": "bien", "tok": 57, "s": 5.9, "usos": 0, "tope": false, "error": null}
+{"id": 1012322, "rel": "father", "forma": "piensa", "nota": "bien", "tok": 700, "s": 49.0, "usos": 1, "tope": false, "error": null}
+{"id": 1012322, "rel": "father", "forma": "rapido", "nota": "bien", "tok": 44, "s": 3.0, "usos": 0, "tope": false, "error": null}
+{"id": 1012322, "rel": "father", "forma": "lista", "nota": "bien", "tok": 108, "s": 10.0, "usos": 0, "tope": false, "error": null}
+{"id": 1710491, "rel": "composer", "forma": "piensa", "nota": "bien", "tok": 1343, "s": 91.1, "usos": 0, "tope": false, "error": null}
+{"id": 1710491, "rel": "composer", "forma": "rapido", "nota": "mal", "tok": 110, "s": 7.5, "usos": 0, "tope": false, "error": null}
+{"id": 1710491, "rel": "composer", "forma": "lista", "nota": "bien", "tok": 266, "s": 21.9, "usos": 0, "tope": false, "error": null}
+{"id": 3730009, "rel": "place of birth", "forma": "piensa", "nota": "bien", "tok": 794, "s": 55.9, "usos": 0, "tope": false, "error": null}
+{"id": 3730009, "rel": "place of birth", "forma": "rapido", "nota": "bien", "tok": 24, "s": 2.1, "usos": 0, "tope": false, "error": null}
+{"id": 3730009, "rel": "place of birth", "forma": "lista", "nota": "bien", "tok": 145, "s": 13.1, "usos": 0, "tope": false, "error": null}
+{"id": 5974475, "rel": "director", "forma": "piensa", "nota": "bien", "tok": 320, "s": 23.5, "usos": 0, "tope": false, "error": null}
+{"id": 5974475, "rel": "director", "forma": "rapido", "nota": "bien", "tok": 37, "s": 2.8, "usos": 0, "tope": false, "error": null}
+{"id": 5974475, "rel": "director", "forma": "lista", "nota": "mal", "tok": 110, "s": 13.6, "usos": 0, "tope": false, "error": null}
+{"id": 5690187, "rel": "mother", "forma": "piensa", "nota": "bien", "tok": 1071, "s": 76.7, "usos": 0, "tope": false, "error": null}
+{"id": 5690187, "rel": "mother", "forma": "rapido", "nota": "mal", "tok": 109, "s": 9.2, "usos": 0, "tope": false, "error": null}
+{"id": 5690187, "rel": "mother", "forma": "lista", "nota": "bien", "tok": 174, "s": 20.0, "usos": 0, "tope": false, "error": null}
+{"id": 1292419, "rel": "mother", "forma": "piensa", "nota": "bien", "tok": 604, "s": 42.4, "usos": 0, "tope": false, "error": null}
+{"id": 1292419, "rel": "mother", "forma": "rapido", "nota": "bien", "tok": 37, "s": 2.8, "usos": 0, "tope": false, "error": null}
+{"id": 1292419, "rel": "mother", "forma": "lista", "nota": "bien", "tok": 28, "s": 5.1, "usos": 0, "tope": false, "error": null}
+{"id": 910070, "rel": "producer", "forma": "piensa", "nota": "bien", "tok": 2112, "s": 160.9, "usos": 0, "tope": true, "error": null}
+{"id": 201733, "rel": "screenwriter", "forma": "rapido", "nota": "sin_respuesta", "tok": 9734, "s": 759.1, "usos": 1, "tope": false, "error": null}
+{"id": 910070, "rel": "producer", "forma": "rapido", "nota": "bien", "tok": 683, "s": 96.6, "usos": 3, "tope": false, "error": null}

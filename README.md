@@ -2,7 +2,7 @@
 
 Un modelo de 35 mil millones de parámetros corriendo en un notebook con 4 GB de memoria de video: **escribe a 29 tokens por segundo y lee a 274**. Partimos en unos 16. Aquí están las opciones exactas, las mediciones, lo que no sirvió y los scripts para repetirlo en otro PC.
 
-> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below.
+> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below. A small follow-up test on whether thinking makes it more accurate is in [`prueba-pensar/`](prueba-pensar/).
 
 ## Resultado
 
@@ -79,6 +79,17 @@ No encontramos diferencia medible entre el motor antiguo y el nuevo, con el mism
 | Preguntas difíciles razonando | 8/8 | 8/8 |
 
 Son pocas preguntas y salen de un uso privado, así que no están en este repositorio. Alcanzan para detectar un daño grande, no uno chico. El tiempo total de ese examen bajó cerca de 16 %, menos que lo que subió la velocidad de escritura.
+
+## ¿Acierta más si piensa?
+
+Prueba chica del 22-12-2026, con una respuesta por forma:
+
+| Prueba | Sin pensar | Pensando |
+|---|---|---|
+| 20 problemas de matemática, con Python en los dos casos | 15/20 | 13/20 (15/20 si se acepta el número sin el formato pedido), con 2,3 veces los tokens |
+| 57 preguntas de datos | 30/57 | 38/57 (p = 0,039; 0,065 si se cambia una nota dudosa) |
+
+En matemática no se vio ventaja y en datos hay un indicio a favor. Son muestras chicas. El plan escrito antes de medir, los programas, los resultados por pregunta y los papers revisados están en [`prueba-pensar/`](prueba-pensar/).
 
 ## Estabilidad
 
