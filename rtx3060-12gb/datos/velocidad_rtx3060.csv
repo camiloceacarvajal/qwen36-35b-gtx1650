@@ -1,0 +1,80 @@
+archivo_fuente,motor,configuracion,tokens_leidos,tokens_escritos,escribe_tok_s,lee_tok_s,aceptacion_mtp_pct,vram_mib,carga_s,resultado,nota
+bench_inicial.json,llama.cpp b13663,--moe-cache-fit,6624,256,29.37,225.0,,10317,15.4,bien,
+bench_inicial.json,llama.cpp b13663,--cpu-moe --moe-cache-mib 6144 --moe-cache-cpu-share 0.97,6624,256,34.48,214.5,,9431,18.1,bien,
+bench_inicial.json,llama.cpp b13663,--cpu-moe --moe-cache-mib 256 --moe-cache-cpu-share 0.97,6624,256,33.7,855.2,,3523,16.3,bien,
+bench_inkling2.json,llama.cpp b13663,ink_16_1024_q8,,,27.33,669.6,0.0,9425,5.6,bien,
+bench_inkling2.json,llama.cpp b13663,ink_18_1536_q8,,,26.45,646.2,0.0,8843,5.7,bien,
+bench_inkling2.json,llama.cpp b13663,ink_20_2048_q8,,,26.84,642.5,0.0,8265,5.2,bien,
+bench_inkling2.json,llama.cpp b13663,ink_22_2560_q8,,,26.52,620.7,0.0,7193,5.1,bien,
+bench_inkling2.json,llama.cpp b13663,ink_cmoe_3072_q8,,,25.47,588.0,0.0,6125,4.6,bien,
+bench_inkling2.json,llama.cpp b13663,ink_20_2048_q8_d2,,,26.84,650.5,0.0,8273,5.1,bien,
+bench_inkling2.json,llama.cpp b13663,ink_20_2048_f16,,,27.52,638.7,0.0,8777,5.7,bien,
+bench_inkling2.json,llama.cpp b13663,ink_20_2048_q8_none,,,26.69,664.0,0.0,8265,16.3,bien,
+bench_inkling_dspark2.json,llama.cpp b13663,ds_20_1024_n2,,,21.8,608.0,40.5,8735,6.6,bien,
+bench_inkling_dspark2.json,llama.cpp b13663,ds_22_1536_n2,,,21.87,590.3,44.7,7667,6.6,bien,
+bench_inkling_dspark2.json,llama.cpp b13663,ds_22_1536_n3,,,18.33,590.5,28.2,7671,6.2,bien,
+bench_inkling_dspark2.json,llama.cpp b13663,ds_cmoe_2048_n2,,,24.07,559.8,50.4,6597,5.6,bien,
+bench_inkling_dspark2.json,llama.cpp b13663,ds_cmoe_2560_n3,,,20.45,566.5,29.9,7109,5.7,bien,
+bench_inkling_dspark2.json,llama.cpp b13663,ds_22_1024_n4,,,14.69,580.3,22.0,7161,6.2,bien,
+bench_inkling_dspark2.json,llama.cpp b13663,ds_22_1536_n7,,,12.73,588.5,15.4,7687,6.1,bien,
+bench_mtp.json,llama.cpp b13663,--n-cpu-moe 31 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97,,,,,,,,fallo,el servidor no partio: 0.10.049.552 E srv  server_run_i: exiting due to model loading error
+bench_mtp.json,llama.cpp b13663,--n-cpu-moe 31 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97 --spec-type draft-mtp --spec-draft-n-max 1,,,,,,,,fallo,el servidor no partio: 0.08.301.657 E srv  server_run_i: exiting due to model loading error
+bench_mtp.json,llama.cpp b13663,--n-cpu-moe 31 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97 --spec-type draft-mtp --spec-draft-n-max 2,,,,,,,,fallo,el servidor no partio: 0.08.210.795 E srv  server_run_i: exiting due to model loading error
+bench_mtp.json,llama.cpp b13663,--n-cpu-moe 31 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97 --spec-type draft-mtp --spec-draft-n-max 3,,,,,,,,fallo,el servidor no partio: 0.08.256.773 E srv  server_run_i: exiting due to model loading error
+bench_mtp.json,llama.cpp b13663,--n-cpu-moe 31 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97 --spec-type draft-mtp --spec-draft-n-max 4,,,,,,,,fallo,el servidor no partio: 0.08.229.754 E srv  server_run_i: exiting due to model loading error
+bench_mtp.json,llama.cpp b13663,--n-cpu-moe 32 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97 --spec-type draft-mtp --spec-draft-n-max 2,,,,,,,,fallo,el servidor no partio: 0.09.120.542 E srv  server_run_i: exiting due to model loading error
+bench_mtp_real.json,llama.cpp b13663,mtp_mmap_30_1536_off,,,49.62,1320.2,0.0,9363,11.3,bien,
+bench_mtp_real.json,llama.cpp b13663,mtp_mmap_30_1536_d2,,,63.94,1245.4,69.2,10423,7.1,bien,
+bench_mtp_real.json,llama.cpp b13663,mtp_mmap_30_1536_d3,,,61.14,1207.4,60.6,10425,7.1,bien,
+bench_mtp_real.json,llama.cpp b13663,mtp_mmap_32_2048_d2,,,68.06,1196.0,76.2,10007,7.1,bien,
+bench_mtp_real.json,llama.cpp b13663,mtp_mmap_34_3072_d2,,,67.57,1156.4,68.1,10121,7.1,bien,
+bench_mtp_real.json,llama.cpp b13663,mtp_mmap_28_512_d2,,,59.16,1347.5,69.6,10327,7.2,bien,
+bench_mtp_real.json,llama.cpp b13663,mtp_none_30_1536_d2,,,62.87,1403.7,74.1,10433,27.6,bien,
+bench_opt_nomtp.json,llama.cpp b13663,-np 1 -ub 2048 --n-cpu-moe 30 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97,6624,256,48.83,1388.4,,10023,54.3,bien,
+bench_opt_nomtp.json,llama.cpp b13663,-np 1 -ub 2048 -ctk q8_0 -ctv q8_0 --n-cpu-moe 30 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97,6624,256,46.6,1404.8,,9805,38.4,bien,
+bench_opt_nomtp.json,llama.cpp b13663,-np 1 -ub 2048 -ctk q8_0 -ctv q8_0 --n-cpu-moe 32 --moe-cache-mib 2560 --moe-cache-cpu-share 0.97,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_opt_nomtp.json,llama.cpp b13663,-np 1 -ub 2048 --n-cpu-moe 30 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97 --spec-type ngram-mod,6624,256,45.28,1421.3,,10047,45.2,bien,
+bench_opt_nomtp.json,llama.cpp b13663,-np 1 -ub 4096 --n-cpu-moe 30 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97,6624,256,49.56,1422.3,,10023,65.4,bien,
+bench_opt_nomtp.json,llama.cpp b13663,-np 1 -ub 1024 --n-cpu-moe 30 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97,6624,256,48.39,1007.7,,9877,37.0,bien,
+bench_sweep2.json,llama.cpp b13663,--n-cpu-moe 26,6624,256,37.34,801.5,,9881,7.7,bien,
+bench_sweep2.json,llama.cpp b13663,--n-cpu-moe 25,6624,256,34.31,765.9,,10347,8.6,bien,
+bench_sweep2.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97,6624,256,48.52,1108.0,,9995,12.2,bien,
+bench_sweep2.json,llama.cpp b13663,--cpu-moe --moe-cache-mib 1024 --moe-cache-cpu-share 0.97,6624,256,39.49,861.8,,4313,10.7,bien,
+bench_sweep2.json,llama.cpp b13663,--cpu-moe --moe-cache-mib 256 --moe-cache-cpu-share 0.97 -t 16,,,,,,,,fallo,"el servidor no partio: 0.04.720.895 E   cudaMemcpyAsync((char *) tensor->data + offset, data, size, cudaMemcpyHostToDevi"
+bench_sweep3.json,llama.cpp b13663,--n-cpu-moe 27 --moe-cache-mib 512 --moe-cache-cpu-share 0.97,6624,256,45.93,1164.1,,9947,7.7,bien,
+bench_sweep3.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep3.json,llama.cpp b13663,--n-cpu-moe 29 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep3.json,llama.cpp b13663,--n-cpu-moe 30 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep3.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 -t 12,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep3.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 -t 6,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep4.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 -t 8,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep4.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 -t 12,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep4.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 -t 16,,,,,,,,fallo,el servidor no partio: CUDA error: out of memory
+bench_sweep4.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 -t 6,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep4.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 --load-mode none -t 8,6624,256,44.59,1254.9,,9989,19.7,bien,
+bench_sweep4.json,llama.cpp b13663,--n-cpu-moe 29 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 -t 8,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep4.json,llama.cpp b13663,--n-cpu-moe 30 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97 -t 8,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep5_none.json,llama.cpp b13663,--n-cpu-moe 27 --moe-cache-mib 768 --moe-cache-cpu-share 0.97 --load-mode none -t 8,6624,256,46.6,1385.7,,10197,23.4,bien,
+bench_sweep5_none.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1280 --moe-cache-cpu-share 0.97 --load-mode none -t 8,6624,256,48.36,1408.6,,10245,24.0,bien,
+bench_sweep5_none.json,llama.cpp b13663,--n-cpu-moe 29 --moe-cache-mib 1536 --moe-cache-cpu-share 0.97 --load-mode none -t 8,6624,256,48.9,1394.8,,10037,24.3,bien,
+bench_sweep5_none.json,llama.cpp b13663,--n-cpu-moe 30 --moe-cache-mib 2048 --moe-cache-cpu-share 0.97 --load-mode none -t 8,6624,256,50.44,1381.1,,10085,24.0,bien,
+bench_sweep5_none.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 --load-mode none -t 12,6624,256,44.89,1454.5,,9989,20.9,bien,
+bench_sweep5_none.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 --load-mode none -t 16,6624,256,45.81,1463.5,,9989,23.1,bien,
+bench_sweep5_none.json,llama.cpp b13663,--n-cpu-moe 28 --moe-cache-mib 1024 --moe-cache-cpu-share 0.97 --load-mode none -t 6,6624,256,46.7,1476.1,,9989,22.9,bien,
+bench_sweep6_curve.json,llama.cpp b13663,--n-cpu-moe 31 --moe-cache-mib 2560 --moe-cache-cpu-share 0.97 --load-mode none -t 8,,,,,,,,fallo,el servidor no partio: E CUDA error: out of memory
+bench_sweep6_curve.json,llama.cpp b13663,--n-cpu-moe 32 --moe-cache-mib 3072 --moe-cache-cpu-share 0.97 --load-mode none -t 8,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep6_curve.json,llama.cpp b13663,--n-cpu-moe 34 --moe-cache-mib 4096 --moe-cache-cpu-share 0.97 --load-mode none -t 8,6624,256,58.1,1171.0,,10287,35.8,bien,
+bench_sweep6_curve.json,llama.cpp b13663,--n-cpu-moe 36 --moe-cache-mib 5120 --moe-cache-cpu-share 0.97 --load-mode none -t 8,6624,256,56.31,1171.8,,10351,29.4,bien,
+bench_sweep6_curve.json,llama.cpp b13663,--cpu-moe --moe-cache-mib 6144 --moe-cache-cpu-share 0.97 --load-mode none -t 8,,,,,,,,fallo,el servidor no partio: cudaEventSynchronize((cudaEvent_t)event->context)
+bench_sweep6_curve.json,llama.cpp b13663,--cpu-moe --moe-cache-mib 4096 --moe-cache-cpu-share 0.97 --load-mode none -t 8,,,,,,,,fallo,el servidor no partio: D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error
+bench_sweep7_final.json,llama.cpp b13663,--n-cpu-moe 34 --moe-cache-mib 3840 --moe-cache-cpu-share 0.90 --load-mode none -t 8,6624,256,58.35,1156.9,,10031,29.0,bien,
+bench_sweep7_final.json,llama.cpp b13663,--n-cpu-moe 34 --moe-cache-mib 3840 --moe-cache-cpu-share 0.95 --load-mode none -t 8,,,,,,,,fallo,el servidor no partio: 0.04.438.090 E srv  server_run_i: exiting due to model loading error
+bench_sweep7_final.json,llama.cpp b13663,--n-cpu-moe 34 --moe-cache-mib 3840 --moe-cache-cpu-share 0.97 --load-mode none -t 8,,,,,,,,fallo,el servidor no partio: 0.41.941.931 E srv  server_run_i: exiting due to model loading error
+bench_sweep7_final.json,llama.cpp b13663,--n-cpu-moe 34 --moe-cache-mib 3840 --moe-cache-cpu-share 0.99 --load-mode none -t 8,,,,,,,,fallo,el servidor no partio: 0.04.429.033 E srv  server_run_i: exiting due to model loading error
+rs_inkling_mtp0.json,RustingStrata v1.8.8 (mtp=0),Inkling-2-Mini-UD-Q4_K_M.gguf bench pp=4096,4096,256,35.8,483.9,,,,bien,expert_hit=100.0% resident=3150/9216
+rs_qwen36_mtp0.json,RustingStrata v1.8.8 (mtp=0),Qwen3.6-35B-A3B-MTP-UD-Q4_K_M.gguf bench pp=4096,4096,256,78.3,1415.0,,,,bien,expert_hit=92.5% resident=4309/10240
+rs_qwen36_mtp0.json,RustingStrata v1.8.8 (mtp=0),Qwen3.6-35B-A3B-MTP-UD-Q4_K_M.gguf bench pp=6624,6624,256,78.4,1702.7,,,,bien,expert_hit=92.5% resident=4309/10240
+rs_qwen36_mtp1.json,RustingStrata v1.8.8 (mtp=1),Qwen3.6-35B-A3B-MTP-UD-Q4_K_M.gguf bench pp=4096,4096,256,107.0,1773.0,100.0,,,bien,expert_hit=91.8% resident=4233/10496
+rs_qwen36_mtp1.json,RustingStrata v1.8.8 (mtp=1),Qwen3.6-35B-A3B-MTP-UD-Q4_K_M.gguf bench pp=6624,6624,256,109.8,1732.8,100.0,,,bien,expert_hit=91.8% resident=4233/10496
+rs_qwen36_mtp2.json,RustingStrata v1.8.8 (mtp=2),Qwen3.6-35B-A3B-MTP-UD-Q4_K_M.gguf bench pp=4096,4096,256,127.8,1658.2,100.0,,,bien,expert_hit=91.9% resident=4202/10496
+rs_qwen36_mtp2.json,RustingStrata v1.8.8 (mtp=2),Qwen3.6-35B-A3B-MTP-UD-Q4_K_M.gguf bench pp=6624,6624,256,123.1,1674.5,100.0,,,bien,expert_hit=91.9% resident=4202/10496

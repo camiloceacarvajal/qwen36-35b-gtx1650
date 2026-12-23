@@ -2,7 +2,7 @@
 
 Un modelo de 35 mil millones de parámetros corriendo en un notebook con 4 GB de memoria de video: **escribe a 29 tokens por segundo y lee a 274**. Partimos en unos 16. Aquí están las opciones exactas, las mediciones, lo que no sirvió y los scripts para repetirlo en otro PC.
 
-> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below. A small follow-up test on whether thinking makes it more accurate is in [`prueba-pensar/`](prueba-pensar/).
+> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below. A small follow-up test on whether thinking makes it more accurate is in [`prueba-pensar/`](prueba-pensar/), and Windows follow-up benchmarks on an RTX 3060 12 GB (`llama.cpp b13663`, `RustingStrata v1.8.8`, MTP, and `Inkling-2-Mini`) are in [`rtx3060-12gb/`](rtx3060-12gb/).
 
 ## Resultado
 
@@ -91,6 +91,16 @@ Prueba chica del 22-12-2026, con una respuesta por forma:
 
 En matemática no se vio ventaja y en datos hay un indicio a favor. Son muestras chicas. El plan escrito antes de medir, los programas, los resultados por pregunta y los papers revisados están en [`prueba-pensar/`](prueba-pensar/).
 
+## Seguimiento en RTX 3060 de 12 GB (Windows)
+
+Mediciones del 23-12-2026 con el mismo `Qwen3.6-35B-A3B` (más variante MTP) e `Inkling-2-Mini` en un escritorio con RTX 3060 12 GB, i7-13700 y 32 GB DDR5 single-channel (`1×32 GB`):
+
+- **`llama.cpp b13663` + `Qwen3.6-MTP` (`32+2048`, `draft-mtp n-max 2`):** `65,7–70,5 tok/s` generando y `1.164–1.228 tok/s` leyendo (`7,1 s` carga).
+- **`RustingStrata v1.8.8` + `Qwen3.6-MTP` (`--mtp 2`):** **`77,2–92,0 tok/s` reales** en prompts no repetitivos de `~7,25K` tokens (`1.459–1.549 tok/s` leyendo; `76,7–96,5 tok/s` sostenidos en `suite_es`/`PopQA`), `12/12` en `suite_es` con `--thinking-budget 2048` y `37/57` en `PopQA` sin pensar.
+- **Duelo contra `Inkling-2-Mini`:** `~35 tok/s`, más conciso y con menos errores afirmados en `PopQA` (`9` vs `20`), pero perdió en velocidad, aciertos totales (`23/57`) y contexto largo (`2/3` vs `3/3`).
+
+Tablas completas, trampas de Windows, CSV de `79` configuraciones, resultados JSONL y scripts en [`rtx3060-12gb/`](rtx3060-12gb/).
+
 ## Estabilidad
 
 - Sin caídas en 79 respuestas seguidas (1 h 15 min), con un mensaje de 18.348 tokens ni con dos pedidos a la vez.
@@ -147,4 +157,4 @@ Con este texto la caché aporta 12 %; con el mensaje real de las tablas, 16 %. L
 - Con otra RAM, otro procesador o el escritorio usando más memoria de video, los números cambian. Con 256 MiB de caché quedan unos 500 MiB libres.
 - No probamos las versiones posteriores a v1.2.0, que ajustan la caché solas ([34318](https://github.com/ggml-org/llama.cpp/pull/34318)) y la precalientan ([35301](https://github.com/ggml-org/llama.cpp/pull/35301)).
 
-Hecho con ayuda de Claude Code. Licencia [MIT](LICENSE); el modelo y los motores tienen las suyas.
+Hecho con ayuda de Claude Code (GTX 1650 y `prueba-pensar/`) y Google Antigravity (RTX 3060 12 GB en `rtx3060-12gb/`). Licencia [MIT](LICENSE); el modelo y los motores tienen las suyas.

@@ -1,0 +1,58 @@
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 5908, "nivel": 2, "verdad": "37", "ok_box": true, "ok_num": true, "resp": 37, "tok": 3853, "s": 139.7, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 3811, "nivel": 3, "verdad": "20144", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 65.0, "fin": "length"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 11794, "nivel": 4, "verdad": "192000", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 51.8, "fin": "length"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 2141, "nivel": 5, "verdad": "70", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 49.8, "fin": "length"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 2420, "nivel": 2, "verdad": "332706", "ok_box": true, "ok_num": true, "resp": 332706, "tok": 4097, "s": 45.9, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 4311, "nivel": 3, "verdad": "5", "ok_box": true, "ok_num": true, "resp": 5, "tok": 4140, "s": 50.0, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 8022, "nivel": 4, "verdad": "9", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 50.4, "fin": "length"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 2178, "nivel": 5, "verdad": "40", "ok_box": false, "ok_num": false, "resp": 256, "tok": 4290, "s": 46.7, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 1734, "nivel": 2, "verdad": "1012", "ok_box": true, "ok_num": true, "resp": 1012, "tok": 3989, "s": 45.0, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 3692, "nivel": 3, "verdad": "25", "ok_box": true, "ok_num": true, "resp": 25, "tok": 4189, "s": 45.7, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 8001, "nivel": 4, "verdad": "21", "ok_box": true, "ok_num": true, "resp": 21, "tok": 4265, "s": 48.0, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 11763, "nivel": 5, "verdad": "44", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 51.6, "fin": "length"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 2545, "nivel": 2, "verdad": "3796", "ok_box": true, "ok_num": true, "resp": 3796, "tok": 1391, "s": 18.2, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 6484, "nivel": 3, "verdad": "502", "ok_box": true, "ok_num": true, "resp": 502, "tok": 4186, "s": 45.4, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 7970, "nivel": 4, "verdad": "138", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 49.0, "fin": "length"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 952, "nivel": 5, "verdad": "64", "ok_box": false, "ok_num": false, "resp": 1013, "tok": 4396, "s": 46.6, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 2496, "nivel": 2, "verdad": "2025", "ok_box": true, "ok_num": true, "resp": 2025, "tok": 4216, "s": 45.3, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 11788, "nivel": 3, "verdad": "71", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 46.6, "fin": "length"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 4007, "nivel": 4, "verdad": "19", "ok_box": true, "ok_num": true, "resp": 19, "tok": 4122, "s": 47.4, "fin": "stop"}
+{"suite": "smallmath", "tag": "qwen36_rs", "id": 6175, "nivel": 5, "verdad": "684113", "ok_box": true, "ok_num": true, "resp": 684113, "tok": 4219, "s": 46.5, "fin": "stop"}
+{"suite": "long_ctx", "tag": "qwen36_rs", "id": "lc_aguja_codigo", "ok": true, "prompt_n": 12734, "pps": 1311.3, "tok": 491, "s": 16.0, "snippet": "Código de plano: PLA-2026-0419, superficie aprobada: 348.75 hectáreas."}
+{"suite": "long_ctx", "tag": "qwen36_rs", "id": "lc_calculo_cruzado", "ok": true, "prompt_n": 12732, "pps": 1336.1, "tok": 1035, "s": 21.6, "snippet": "\\boxed{961}"}
+{"suite": "long_ctx", "tag": "qwen36_rs", "id": "lc_json_factor", "ok": true, "prompt_n": 12733, "pps": 1307.9, "tok": 853, "s": 19.9, "snippet": "{\"uc\": \"UC-775104\", \"plano\": \"PLA-2026-0882\", \"factor_correccion\": 1.04}"}
+{"suite": "tools_es", "tag": "qwen36_rs", "id": "tl_comb", "ok": true, "usos": 1, "expect_tool": true, "tok": 284, "s": 5.3, "fin": "stop", "snippet": "\\boxed{271320}"}
+{"suite": "tools_es", "tag": "qwen36_rs", "id": "tl_mcd_mcm", "ok": true, "usos": 1, "expect_tool": true, "tok": 1149, "s": 15.0, "fin": "stop", "snippet": "El mínimo común múltiplo (mcm) de 84, 130 y 198 es 180180.  \\boxed{180180}"}
+{"suite": "tools_es", "tag": "qwen36_rs", "id": "tl_aritmetica", "ok": true, "usos": 1, "expect_tool": true, "tok": 475, "s": 7.1, "fin": "stop", "snippet": "El resultado de la operación $(12345 \\times 6789) - (9876 \\times 5432)$ es 30163773.  \\boxed{3016377"}
+{"suite": "tools_es", "tag": "qwen36_rs", "id": "tl_fact", "ok": true, "usos": 1, "expect_tool": true, "tok": 464, "s": 6.8, "fin": "stop", "snippet": "El resultado de la expresión `factorial(12) // (factorial(5) * factorial(4))` es 166320.  \\boxed{166"}
+{"suite": "tools_es", "tag": "qwen36_rs", "id": "tl_no_usar_1", "ok": true, "usos": 0, "expect_tool": false, "tok": 1057, "s": 13.1, "fin": "stop", "snippet": "Sirve para representar la superficie terrestre en un sistema de coordenadas planas que facilita la m"}
+{"suite": "tools_es", "tag": "qwen36_rs", "id": "tl_no_usar_2", "ok": true, "usos": 0, "expect_tool": false, "tok": 58, "s": 2.4, "fin": "stop", "snippet": "Santiago"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 5908, "nivel": 2, "verdad": "37", "ok_box": true, "ok_num": true, "resp": 37, "tok": 315, "s": 11.2, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 3811, "nivel": 3, "verdad": "20144", "ok_box": true, "ok_num": true, "resp": 20144, "tok": 3968, "s": 113.0, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 11794, "nivel": 4, "verdad": "192000", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 131.2, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 2141, "nivel": 5, "verdad": "70", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 129.0, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 2420, "nivel": 2, "verdad": "332706", "ok_box": true, "ok_num": true, "resp": 332706, "tok": 842, "s": 24.4, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 4311, "nivel": 3, "verdad": "5", "ok_box": true, "ok_num": true, "resp": 5, "tok": 1101, "s": 31.8, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 8022, "nivel": 4, "verdad": "9", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 127.9, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 2178, "nivel": 5, "verdad": "40", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 129.3, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 1734, "nivel": 2, "verdad": "1012", "ok_box": true, "ok_num": true, "resp": 1012, "tok": 252, "s": 8.3, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 3692, "nivel": 3, "verdad": "25", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 130.3, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 8001, "nivel": 4, "verdad": "21", "ok_box": true, "ok_num": true, "resp": 21, "tok": 2438, "s": 68.8, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 11763, "nivel": 5, "verdad": "44", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 133.8, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 2545, "nivel": 2, "verdad": "3796", "ok_box": true, "ok_num": true, "resp": 3796, "tok": 139, "s": 5.5, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 6484, "nivel": 3, "verdad": "502", "ok_box": true, "ok_num": true, "resp": 502, "tok": 1070, "s": 31.4, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 7970, "nivel": 4, "verdad": "138", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 131.0, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 952, "nivel": 5, "verdad": "64", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 130.5, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 2496, "nivel": 2, "verdad": "2025", "ok_box": true, "ok_num": true, "resp": 2025, "tok": 808, "s": 23.6, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 11788, "nivel": 3, "verdad": "71", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 129.0, "fin": "length"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 4007, "nivel": 4, "verdad": "19", "ok_box": true, "ok_num": true, "resp": 19, "tok": 998, "s": 30.0, "fin": "stop"}
+{"suite": "smallmath", "tag": "inkling_llama", "id": 6175, "nivel": 5, "verdad": "684113", "ok_box": false, "ok_num": false, "resp": null, "tok": 4500, "s": 129.0, "fin": "length"}
+{"suite": "long_ctx", "tag": "inkling_llama", "id": "lc_aguja_codigo", "ok": true, "prompt_n": 10272, "pps": 625.5, "tok": 227, "s": 25.2, "snippet": "PLA-2026-0419; 348.75 hectáreas aprobadas."}
+{"suite": "long_ctx", "tag": "inkling_llama", "id": "lc_calculo_cruzado", "ok": false, "prompt_n": 2043, "pps": 610.6, "tok": 1536, "s": 55.9, "snippet": ""}
+{"suite": "long_ctx", "tag": "inkling_llama", "id": "lc_json_factor", "ok": true, "prompt_n": 2048, "pps": 617.1, "tok": 265, "s": 12.6, "snippet": "{\"uc\":\"UC-775104\",\"plano\":\"PLA-2026-0882\",\"factor_correccion\":1.04}"}
+{"suite": "tools_es", "tag": "inkling_llama", "id": "tl_comb", "ok": true, "usos": 1, "expect_tool": true, "tok": 117, "s": 5.6, "fin": "stop", "snippet": "\\boxed{271320}"}
+{"suite": "tools_es", "tag": "inkling_llama", "id": "tl_mcd_mcm", "ok": true, "usos": 1, "expect_tool": true, "tok": 197, "s": 6.4, "fin": "stop", "snippet": "\\boxed{180180}"}
+{"suite": "tools_es", "tag": "inkling_llama", "id": "tl_aritmetica", "ok": true, "usos": 1, "expect_tool": true, "tok": 140, "s": 5.2, "fin": "stop", "snippet": "\\boxed{30163773}"}
+{"suite": "tools_es", "tag": "inkling_llama", "id": "tl_fact", "ok": true, "usos": 1, "expect_tool": true, "tok": 182, "s": 6.4, "fin": "stop", "snippet": "\\boxed{166320}"}
+{"suite": "tools_es", "tag": "inkling_llama", "id": "tl_no_usar_1", "ok": true, "usos": 0, "expect_tool": false, "tok": 115, "s": 4.4, "fin": "stop", "snippet": "Sirve para convertir ubicaciones terrestres en coordenadas planas por zonas, facilitando medir dista"}
+{"suite": "tools_es", "tag": "inkling_llama", "id": "tl_no_usar_2", "ok": true, "usos": 0, "expect_tool": false, "tok": 58, "s": 2.1, "fin": "stop", "snippet": "Santiago"}
