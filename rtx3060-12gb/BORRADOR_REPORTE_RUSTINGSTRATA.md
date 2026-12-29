@@ -118,8 +118,9 @@ rustingstrata-windows-x86_64.exe bench --model Qwen4-35B-A3B-UD-IQ4_XS-00001-of-
 - *`UD-IQ4_XS`: decode medio **`72,9 tok/s`** (`40,2–92,5`), expert hit rate medio **`91,1 %`**, MTP aceptados **`77,4 %`** (`100 %` pico), 0 errores.*
 *)*
 
-### Nota adicional de calibración (`UD-Q4_K_XL`)
-- `strata calibrate --pp 512,2048 --tg 64 --samples 6 --reps 1` eligió `chunk=4096, mtp=1, short=32, avx_vnni=1, threads=16` (`score 1.124` vs baseline `mtp=0`, `draft 70,7 %`).
+### Nota adicional de calibración (`UD-Q4_K_XL` y `UD-IQ4_XS`)
+- `UD-Q4_K_XL` (`strata calibrate --ctx 24576 --kv q8 --cache-ram 1024 --pp 512,2048 --tg 64 --samples 6 --reps 1`): eligió `chunk=4096, mtp=1, short=32, avx_vnni=1, threads=16` (`score 1.124` vs baseline `mtp=0`, `draft 70,7 %`).
+- `UD-IQ4_XS` (mismo comando): eligió **`threads=8`** (los 8 *P-cores* del i7-13700 superaron en >2 % a los 16 hilos, `score 1.275`), `chunk=4096, mtp=1, short=32, avx_vnni=1` (`draft 67,1 %`).
 
 ---
 
