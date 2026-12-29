@@ -1,8 +1,8 @@
 # Qwen3.6-35B-A3B en un notebook con GTX 1650 de 4 GB
 
-Un modelo de 35 mil millones de parámetros corriendo en un notebook con 4 GB de memoria de video: **escribe a 29 tokens por segundo y lee a 274**. Partimos en unos 16. Aquí están las opciones exactas, las mediciones, lo que no sirvió y los scripts para repetirlo en otro PC.
+Un modelo de 35 mil millones de parámetros corriendo en un notebook con 4 GB de memoria de video: **escribe a 29 tokens por segundo y lee a 274** con llama.cpp, y a unos 34 con RustingStrata. Partimos en unos 16. Aquí están las opciones exactas, las mediciones, lo que no sirvió y los scripts para repetirlo en otro PC.
 
-> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below. A small follow-up test on whether thinking makes it more accurate is in [`prueba-pensar/`](prueba-pensar/), and Windows follow-up benchmarks on an RTX 3060 12 GB (`llama.cpp b13663`, `RustingStrata v1.8.8`, MTP, and `Inkling-2-Mini`) are in [`rtx3060-12gb/`](rtx3060-12gb/).
+> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below. A small follow-up test on whether thinking makes it more accurate is in [`prueba-pensar/`](prueba-pensar/), and Windows follow-up benchmarks on an RTX 3060 12 GB (`llama.cpp b13663`, `RustingStrata v1.8.8`, MTP, and `Inkling-2-Mini`) are in [`rtx3060-12gb/`](rtx3060-12gb/). Update, Dec 25–28: on the same GTX 1650, RustingStrata 1.8.8 reaches 34.4 tok/s with the same file (llama.cpp: 27–28 in the same session), and Qwen4-35B-A3B GSQ-RCO Q3_K (38.4 GB, larger than RAM) runs at 32.3 tok/s with MTP; see [`qwen4-y-rustingstrata/`](qwen4-y-rustingstrata/).
 
 ## Resultado
 
@@ -15,7 +15,7 @@ Un modelo de 35 mil millones de parámetros corriendo en un notebook con 4 GB de
 
 Las tres últimas filas usan el mismo mensaje de 6.597 tokens y 256 tokens de respuesta, con 4, 2 y 4 mediciones; dentro de cada fila variaron menos de 0,6 tok/s. La primera es del día anterior, con un solo turno (`-np 1`) y un mensaje de unos 6.600 tokens: dio entre 14,9 y 17,6.
 
-La velocidad viene del trabajo de los autores de [llama.cpp](https://github.com/ggml-org/llama.cpp), sobre todo de los cambios [33473](https://github.com/ggml-org/llama.cpp/pull/33473) (caché de expertos) y [34267](https://github.com/ggml-org/llama.cpp/pull/34267) (reparto con la CPU). Lo nuestro fue elegir, ajustar y medir la combinación para este PC.
+La velocidad viene del trabajo de los autores de [llama.cpp](https://github.com/ggml-org/llama.cpp), sobre todo de los cambios [29887](https://github.com/ggml-org/llama.cpp/pull/29887) y [33473](https://github.com/ggml-org/llama.cpp/pull/33473) (caché de expertos) y [30966](https://github.com/ggml-org/llama.cpp/pull/30966) (reparto con la CPU). Lo nuestro fue elegir, ajustar y medir la combinación para este PC.
 
 ## El PC
 
@@ -91,6 +91,21 @@ Prueba chica del 22-12-2026, con una respuesta por forma:
 
 En matemática no se vio ventaja y en datos hay un indicio a favor. Son muestras chicas. El plan escrito antes de medir, los programas, los resultados por pregunta y los papers revisados están en [`prueba-pensar/`](prueba-pensar/).
 
+## RustingStrata y Qwen4 en este mismo PC
+
+Mediciones del 25 al 28-12-2026, con mensajes de 4.500 a 7.400 tokens:
+
+| Modelo y motor | Escribe (tok/s) | Lee (tok/s) |
+|---|---|---|
+| Qwen3.6 UD-Q4_K_M, llama.cpp v1.2.0 (repetido esos días) | 27–28 | 279–284 |
+| **Qwen3.6 UD-Q4_K_M, [RustingStrata](https://github.com/RustingStudio/RustingStrata) 1.8.8** | **34,4** | **325–340** |
+| Qwen4 GSQ-RCO Q3_K (38,4 GB, no cabe en la RAM), RustingStrata 1.8.8 con MTP | 32,3 | 282 |
+
+- **Con el mismo modelo, RustingStrata escribe cerca de 20 % más rápido** y no se vio pérdida de aciertos: 80 de 120 preguntas de datos con cada motor.
+- **Programación, 22 encargos hechos dos veces:** Qwen4 resolvió 33 de 44 y Qwen3.6 24 de 44, con una oportunidad de corregir. La ventaja de Qwen4 es probable, no demostrada (p = 0,07).
+
+Opciones, trampas, encargos y resultados en [`qwen4-y-rustingstrata/`](qwen4-y-rustingstrata/). Arrancador: [`scripts/arrancar-rustingstrata.sh`](scripts/arrancar-rustingstrata.sh).
+
 ## Seguimiento en RTX 3060 de 12 GB (Windows)
 
 Mediciones del 23-12-2026 con el mismo `Qwen3.6-35B-A3B` (más variante MTP) e `Inkling-2-Mini` en un escritorio con RTX 3060 12 GB, i7-13700 y 32 GB DDR5 single-channel (`1×32 GB`):
@@ -112,7 +127,10 @@ Tablas completas, trampas de Windows, CSV de `79` configuraciones, resultados JS
 - **`--spec-type ngram-mod`:** 24,1 contra unos 31.
 - **Caché de 600 MiB con `-ub 1024`:** escribe igual y lee más lento.
 - **Recuantizar el modelo a medida (19,8 GB):** 27,8 tok/s con el motor antiguo, pero 23 de 43 respuestas correctas contra 31 de 43. Puede ser azar (Fisher, p = 0,12), pero no valía el riesgo y se descartó.
-- **[Qwen4-35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) UD-Q4_K_M:** funciona a 21 tok/s, sin la caché ajustada. Sin razonar acertó 36 de 43 contra 31 de 43 (puede ser azar, p = 0,30), y tardó el doble por respuesta porque escribe el doble. Razonando empataron en 8 de 8.
+- **[Qwen4-35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) UD-Q4_K_M:** funciona a 21 tok/s, sin la caché ajustada. Sin razonar acertó 36 de 43 contra 31 de 43 (puede ser azar, p = 0,30), y tardó el doble por respuesta porque escribe el doble. Razonando empataron en 8 de 8. Otra versión de Qwen4 sí resultó práctica: está en [`qwen4-y-rustingstrata/`](qwen4-y-rustingstrata/).
+- **llama.cpp b13712, más nuevo que v1.2.0:** igual de rápido (27,4 y 282, contra 27,4 y 284).
+- **Fijar los hilos a los núcleos (`-C 0x555 --cpu-strict 1`) o `OMP_WAIT_POLICY=active`:** 27,8 a 28,7, contra 28,0 a 28,6 sin tocar nada.
+- **`presence_penalty` 1,5 en preguntas de datos:** 72 aciertos con él y 72 sin él (cambiaron 7 a favor y 7 en contra).
 
 ## Comparado con otros casos publicados
 
@@ -153,8 +171,8 @@ Con este texto la caché aporta 12 %; con el mensaje real de las tablas, 16 %. L
 
 ## Límites
 
-- Es un solo PC y casi todo se midió en un día, con el equipo enchufado y en reposo.
+- Es un solo PC y cada tabla se midió en uno o dos días, con el equipo enchufado y en reposo.
 - Con otra RAM, otro procesador o el escritorio usando más memoria de video, los números cambian. Con 256 MiB de caché quedan unos 500 MiB libres.
-- No probamos las versiones posteriores a v1.2.0, que ajustan la caché solas ([34318](https://github.com/ggml-org/llama.cpp/pull/34318)) y la precalientan ([35301](https://github.com/ggml-org/llama.cpp/pull/35301)).
+- De las versiones de llama.cpp posteriores a v1.2.0 solo probamos b13712 en este PC, con las mismas opciones. El ajuste automático de la caché ([34318](https://github.com/ggml-org/llama.cpp/pull/34318)) no lo probamos aquí.
 
-Hecho con ayuda de Claude Code (GTX 1650 y `prueba-pensar/`) y Google Antigravity (RTX 3060 12 GB en `rtx3060-12gb/`). Licencia [MIT](LICENSE); el modelo y los motores tienen las suyas.
+Hecho con ayuda de Claude Code (GTX 1650, `prueba-pensar/` y `qwen4-y-rustingstrata/`) y Google Antigravity (RTX 3060 12 GB en `rtx3060-12gb/`). Licencia [MIT](LICENSE); el modelo y los motores tienen las suyas.

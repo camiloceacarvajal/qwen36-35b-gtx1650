@@ -1,0 +1,44 @@
+{"id": "caida", "tipo": "finanzas", "sem": 1, "vueltas": [{"ok": false, "s": 35.8, "tok": 1000, "fin": "stop"}, {"ok": true, "s": 26.7, "tok": 669, "fin": "stop"}]}
+{"id": "reparto", "tipo": "finanzas", "sem": 1, "vueltas": [{"ok": true, "s": 26.2, "tok": 718, "fin": "stop"}]}
+{"id": "fifo", "tipo": "finanzas", "sem": 1, "vueltas": [{"ok": true, "s": 34.1, "tok": 979, "fin": "stop"}]}
+{"id": "numeros", "tipo": "texto", "sem": 1, "vueltas": [{"ok": false, "s": 39.6, "tok": 1128, "fin": "stop"}, {"ok": false, "s": 40.2, "tok": 932, "fin": "stop"}]}
+{"id": "rut", "tipo": "texto", "sem": 1, "vueltas": [{"ok": false, "s": 34.6, "tok": 971, "fin": "stop"}, {"ok": false, "s": 28.5, "tok": 732, "fin": "stop"}]}
+{"id": "gms", "tipo": "gis", "sem": 1, "vueltas": [{"ok": false, "s": 54.5, "tok": 1517, "fin": "stop"}, {"ok": false, "s": 58.5, "tok": 1505, "fin": "stop"}]}
+{"id": "simplifica", "tipo": "gis", "sem": 1, "vueltas": [{"ok": true, "s": 30.3, "tok": 845, "fin": "stop"}]}
+{"id": "dentro", "tipo": "gis", "sem": 1, "vueltas": [{"ok": false, "s": 43.7, "tok": 1261, "fin": "stop"}, {"ok": false, "s": 48.6, "tok": 1261, "fin": "stop"}]}
+{"id": "cache", "tipo": "estructuras", "sem": 1, "vueltas": [{"ok": true, "s": 19.0, "tok": 494, "fin": "stop"}]}
+{"id": "orden", "tipo": "estructuras", "sem": 1, "vueltas": [{"ok": false, "s": 34.9, "tok": 985, "fin": "stop"}, {"ok": false, "s": 35.8, "tok": 947, "fin": "stop"}]}
+{"id": "expresion", "tipo": "texto", "sem": 1, "vueltas": [{"ok": false, "s": 71.9, "tok": 2082, "fin": "stop"}, {"ok": false, "s": 79.7, "tok": 2082, "fin": "stop"}]}
+{"id": "habiles", "tipo": "fechas", "sem": 1, "vueltas": [{"ok": false, "s": 30.2, "tok": 836, "fin": "stop"}, {"ok": false, "s": 29.8, "tok": 772, "fin": "stop"}]}
+{"id": "adelanto", "tipo": "corregir", "sem": 1, "vueltas": [{"ok": true, "s": 17.2, "tok": 431, "fin": "stop"}]}
+{"id": "concurrente", "tipo": "corregir", "sem": 1, "vueltas": [{"ok": true, "s": 9.3, "tok": 190, "fin": "stop"}]}
+{"id": "sql_ultimo", "tipo": "sql", "sem": 1, "vueltas": [{"ok": true, "s": 13.2, "tok": 328, "fin": "stop"}]}
+{"id": "sql_racha", "tipo": "sql", "sem": 1, "vueltas": [{"ok": false, "s": 10.6, "tok": 263, "fin": "stop"}, {"ok": true, "s": 11.9, "tok": 257, "fin": "stop"}]}
+{"id": "diferencias", "tipo": "estructuras", "sem": 1, "vueltas": [{"ok": false, "s": 38.0, "tok": 1041, "fin": "stop"}, {"ok": false, "s": 32.8, "tok": 827, "fin": "stop"}]}
+{"id": "json_en_texto", "tipo": "texto", "sem": 1, "vueltas": [{"ok": true, "s": 16.2, "tok": 426, "fin": "stop"}]}
+{"id": "ema", "tipo": "numerico", "sem": 1, "vueltas": [{"ok": false, "s": 15.8, "tok": 406, "fin": "stop"}, {"ok": true, "s": 18.7, "tok": 442, "fin": "stop"}]}
+{"id": "cuadro", "tipo": "gis", "sem": 1, "vueltas": [{"ok": false, "s": 38.1, "tok": 1064, "fin": "stop"}, {"ok": false, "s": 41.7, "tok": 1063, "fin": "stop"}]}
+{"id": "parche", "tipo": "texto", "sem": 1, "vueltas": [{"ok": false, "s": 146.2, "tok": 4239, "fin": "stop"}, {"ok": false, "s": 54.2, "tok": 1388, "fin": "stop"}]}
+{"id": "eventos", "tipo": "estructuras", "sem": 1, "vueltas": [{"ok": false, "s": 36.5, "tok": 1014, "fin": "stop"}, {"ok": false, "s": 42.8, "tok": 997, "fin": "stop"}]}
+{"id": "caida", "tipo": "finanzas", "sem": 2, "vueltas": [{"ok": true, "s": 31.6, "tok": 864, "fin": "stop"}]}
+{"id": "reparto", "tipo": "finanzas", "sem": 2, "vueltas": [{"ok": true, "s": 29.4, "tok": 806, "fin": "stop"}]}
+{"id": "fifo", "tipo": "finanzas", "sem": 2, "vueltas": [{"ok": false, "s": 54.0, "tok": 1587, "fin": "stop"}, {"ok": true, "s": 26.8, "tok": 683, "fin": "stop"}]}
+{"id": "numeros", "tipo": "texto", "sem": 2, "vueltas": [{"ok": false, "s": 62.7, "tok": 1809, "fin": "stop"}, {"ok": false, "s": 73.6, "tok": 1923, "fin": "stop"}]}
+{"id": "rut", "tipo": "texto", "sem": 2, "vueltas": [{"ok": true, "s": 32.3, "tok": 824, "fin": "stop"}]}
+{"id": "gms", "tipo": "gis", "sem": 2, "vueltas": [{"ok": false, "s": 55.3, "tok": 1555, "fin": "stop"}, {"ok": false, "s": 53.7, "tok": 1420, "fin": "stop"}]}
+{"id": "simplifica", "tipo": "gis", "sem": 2, "vueltas": [{"ok": false, "s": 24.3, "tok": 647, "fin": "stop"}, {"ok": true, "s": 21.7, "tok": 419, "fin": "stop"}]}
+{"id": "dentro", "tipo": "gis", "sem": 2, "vueltas": [{"ok": true, "s": 47.4, "tok": 1343, "fin": "stop"}]}
+{"id": "cache", "tipo": "estructuras", "sem": 2, "vueltas": [{"ok": true, "s": 17.8, "tok": 457, "fin": "stop"}]}
+{"id": "orden", "tipo": "estructuras", "sem": 2, "vueltas": [{"ok": false, "s": 30.3, "tok": 824, "fin": "stop"}, {"ok": false, "s": 32.7, "tok": 832, "fin": "stop"}]}
+{"id": "expresion", "tipo": "texto", "sem": 2, "vueltas": [{"ok": false, "s": 46.1, "tok": 1337, "fin": "stop"}, {"ok": false, "s": 50.9, "tok": 1348, "fin": "stop"}]}
+{"id": "habiles", "tipo": "fechas", "sem": 2, "vueltas": [{"ok": false, "s": 17.0, "tok": 426, "fin": "stop"}, {"ok": true, "s": 16.9, "tok": 402, "fin": "stop"}]}
+{"id": "adelanto", "tipo": "corregir", "sem": 2, "vueltas": [{"ok": true, "s": 24.0, "tok": 625, "fin": "stop"}]}
+{"id": "concurrente", "tipo": "corregir", "sem": 2, "vueltas": [{"ok": true, "s": 9.1, "tok": 178, "fin": "stop"}]}
+{"id": "sql_ultimo", "tipo": "sql", "sem": 2, "vueltas": [{"ok": true, "s": 14.2, "tok": 360, "fin": "stop"}]}
+{"id": "sql_racha", "tipo": "sql", "sem": 2, "vueltas": [{"ok": false, "s": 11.3, "tok": 282, "fin": "stop"}, {"ok": false, "s": 12.7, "tok": 282, "fin": "stop"}]}
+{"id": "diferencias", "tipo": "estructuras", "sem": 2, "vueltas": [{"ok": false, "s": 39.3, "tok": 1091, "fin": "stop"}, {"ok": false, "s": 40.0, "tok": 1016, "fin": "stop"}]}
+{"id": "json_en_texto", "tipo": "texto", "sem": 2, "vueltas": [{"ok": true, "s": 20.1, "tok": 526, "fin": "stop"}]}
+{"id": "ema", "tipo": "numerico", "sem": 2, "vueltas": [{"ok": false, "s": 14.2, "tok": 356, "fin": "stop"}, {"ok": false, "s": 16.9, "tok": 366, "fin": "stop"}]}
+{"id": "cuadro", "tipo": "gis", "sem": 2, "vueltas": [{"ok": false, "s": 36.1, "tok": 991, "fin": "stop"}, {"ok": true, "s": 39.1, "tok": 1033, "fin": "stop"}]}
+{"id": "parche", "tipo": "texto", "sem": 2, "vueltas": [{"ok": false, "s": 62.0, "tok": 1770, "fin": "stop"}, {"ok": false, "s": 106.2, "tok": 2907, "fin": "stop"}]}
+{"id": "eventos", "tipo": "estructuras", "sem": 2, "vueltas": [{"ok": false, "s": 28.3, "tok": 757, "fin": "stop"}, {"ok": false, "s": 34.4, "tok": 778, "fin": "stop"}]}

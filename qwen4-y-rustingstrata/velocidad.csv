@@ -1,0 +1,97 @@
+fecha,motor,modelo,opciones,tarea,tokens_leidos,tokens_escritos,escribe_tok_s,lee_tok_s
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7390,256,27.0,283.4
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7383,256,27.9,282.6
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7417,256,27.8,283.3
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7390,256,27.8,283.8
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7383,256,27.7,282.0
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7417,256,27.9,283.4
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh con LLAMA_MOE_CACHE_IN_GRAPH=0,texto-largo,7390,256,27.7,283.4
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh con LLAMA_MOE_CACHE_IN_GRAPH=0,texto-largo,7383,256,26.0,282.2
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh con LLAMA_MOE_CACHE_IN_GRAPH=0,texto-largo,7417,256,27.2,281.7
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7390,256,25.7,281.1
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7383,256,26.9,278.0
+2026-12-25,llama.cpp b13712,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7417,256,27.1,282.3
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7390,256,26.0,284.1
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7383,256,26.7,281.3
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7417,256,27.8,283.9
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 512,texto-largo,7390,256,31.1,141.2
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 512,texto-largo,7383,256,30.1,145.2
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 512,texto-largo,7417,256,31.5,142.3
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 1024,texto-largo,7390,256,31.5,221.9
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 1024,texto-largo,7383,256,30.7,216.0
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 1024,texto-largo,7417,256,32.6,224.7
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048,texto-largo,7390,256,29.5,330.8
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048,texto-largo,7383,256,31.3,326.2
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048,texto-largo,7417,256,28.8,333.8
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 512 --vram-margin 256,texto-largo,7390,256,32.4,148.5
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 512 --vram-margin 256,texto-largo,7383,256,34.4,145.4
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 512 --vram-margin 256,texto-largo,7417,256,34.6,149.2
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7390,256,27.6,284.3
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7383,256,27.4,284.0
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,texto-largo,7417,256,27.4,283.7
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,texto-largo,7390,256,32.5,330.9
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,texto-largo,7383,256,32.7,335.8
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,texto-largo,7417,256,32.6,336.8
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 128,texto-largo,7390,256,32.1,333.6
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 128,texto-largo,7383,256,30.5,322.1
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 128,texto-largo,7417,256,27.0,322.7
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv-host all,texto-largo,7390,256,18.1,320.6
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv-host all,texto-largo,7383,256,17.0,321.8
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv-host all,texto-largo,7417,256,19.3,324.7
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,texto-largo,7390,256,34.3,334.8
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,texto-largo,7383,256,34.6,340.1
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,texto-largo,7417,256,34.4,343.5
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk dynamic --vram-margin 256,texto-largo,7390,256,30.8,437.7
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk dynamic --vram-margin 256,texto-largo,7383,256,28.9,436.3
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk dynamic --vram-margin 256,texto-largo,7417,256,31.4,436.3
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --pin,texto-largo,7390,256,23.1,303.0
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --pin,texto-largo,7383,256,23.0,301.7
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --pin,texto-largo,7417,256,23.8,312.7
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,codigo-cpp,5457,400,28.7,
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,doc-ingles,6093,400,26.9,292.1
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,readme-es,4522,400,28.0,263.2
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,corta-python,51,400,28.4,
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,corta-texto,46,400,28.6,
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,historia,29,400,31.8,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,codigo-cpp,5457,400,31.2,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,doc-ingles,6093,400,30.2,339.0
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,readme-es,4522,400,30.2,287.7
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,corta-python,51,400,30.1,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,corta-texto,46,400,31.2,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256,historia,29,400,33.1,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,codigo-cpp,5457,400,34.5,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,doc-ingles,6093,400,34.3,340.8
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,readme-es,4522,400,34.4,309.1
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,corta-python,51,400,32.4,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,corta-texto,46,400,34.6,
+2026-12-25,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--mtp 0 --chunk 2048 --vram-margin 256 --kv q8,historia,29,400,36.3,
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,codigo-cpp,5457,400,28.9,
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,doc-ingles,6093,400,28.3,291.2
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,readme-es,4522,400,28.9,267.3
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,corta-python,51,400,28.4,
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,corta-texto,46,400,26.7,
+2026-12-25,llama.cpp v1.2.0,Qwen3.6 UD-Q4_K_M,opciones de arrancar.sh,historia,29,400,30.4,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 2048 --vram-margin 256 --kv q8,codigo-cpp,5468,400,27.9,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 2048 --vram-margin 256 --kv q8,doc-ingles,6104,400,26.3,347.7
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 2048 --vram-margin 256 --kv q8,readme-es,4533,400,25.9,332.6
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 2048 --vram-margin 256 --kv q8,corta-python,62,400,22.0,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 2048 --vram-margin 256 --kv q8,corta-texto,57,400,27.0,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 2048 --vram-margin 256 --kv q8,historia,40,400,26.4,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all --mtp 1,codigo-cpp,5468,400,31.2,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all --mtp 1,doc-ingles,6104,400,32.9,284.4
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all --mtp 1,readme-es,4533,400,31.3,280.4
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all --mtp 1,corta-python,62,400,34.7,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all --mtp 1,corta-texto,57,400,34.2,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all --mtp 1,historia,40,400,31.7,
+2026-12-27,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--chunk 2048 --vram-margin 256 --kv q8,codigo-cpp,5457,400,32.5,
+2026-12-27,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--chunk 2048 --vram-margin 256 --kv q8,doc-ingles,6093,400,33.3,301.0
+2026-12-27,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--chunk 2048 --vram-margin 256 --kv q8,readme-es,4522,400,32.8,290.8
+2026-12-27,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--chunk 2048 --vram-margin 256 --kv q8,corta-python,51,400,29.3,
+2026-12-27,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--chunk 2048 --vram-margin 256 --kv q8,corta-texto,46,400,33.2,
+2026-12-27,RustingStrata 1.8.8,Qwen3.6 UD-Q4_K_M,--chunk 2048 --vram-margin 256 --kv q8,historia,29,400,34.9,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all,codigo-cpp,5468,400,27.5,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all,doc-ingles,6104,400,28.0,285.2
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all,readme-es,4533,400,27.6,282.5
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all,corta-python,62,400,27.8,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all,corta-texto,57,400,28.9,
+2026-12-27,RustingStrata 1.8.8,Qwen4 GSQ-RCO Q3_K,--chunk 1024 --vram-margin 256 --kv q8 --kv-host all,historia,40,400,29.6,
