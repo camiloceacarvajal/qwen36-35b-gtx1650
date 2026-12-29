@@ -1,8 +1,8 @@
 # Seguimiento en RTX 3060 de 12 GB (Windows): `RustingStrata`, MTP, `Inkling-2-Mini` e inteligencia
 
-Pruebas realizadas el 23-12-2026 en un equipo de escritorio con **12 GB de VRAM** y **32 GB DDR5 en un solo módulo (single-channel)**, usando los mismos `20` problemas de `SmallMath` y las mismas `57` preguntas de `PopQA` de [`../prueba-pensar/`](../prueba-pensar/), además de una suite verificable en español, contexto largo (`~10,3–12,7K` tokens) y llamadas reales a herramientas.
+Pruebas realizadas el 23-12-2026 (y actualización `RustingStrata v1.9.1` el 29-12-2026) en un equipo de escritorio con **12 GB de VRAM** y **32 GB DDR5 en un solo módulo (single-channel)**, usando los mismos `20` problemas de `SmallMath` y las mismas `57` preguntas de `PopQA` de [`../prueba-pensar/`](../prueba-pensar/), además de una suite verificable en español, contexto largo (`~10,3–12,7K` tokens) y llamadas reales a herramientas.
 
-> **In English:** Follow-up benchmarks on a Windows desktop (RTX 3060 12 GB, i7-13700, 32 GB single-channel DDR5-5600, 41.6 GB commit limit). With `Qwen3.6-35B-A3B-MTP` (`UD-Q4_K_M`, 21.11 GiB), `llama.cpp b13663` jumped from 29.4 tok/s (`--moe-cache-fit`, which defaults `cpu-share=0`) to 58.1 tok/s without MTP and 65.7–70.5 tok/s with `draft-mtp n-max 2` (7.1 s load). Switching to `RustingStrata v1.8.8` (CUDA `sm_86`) reached **77.2–92.0 tok/s real decode and 1,459–1,549 tok/s prefill** on non-repetitive ~7.25K-token runs (76.7–96.5 tok/s sustained on `suite_es`/`PopQA`, 12/12 `suite_es` with `--thinking-budget 2048`, 37/57 `PopQA` no-thinking, 3/3 `long_ctx`, 6/6 `tools_es`). `Inkling-2-Mini` (15.47 GiB) ran at ~35 tok/s and was 3–5× more concise with 2.2× fewer hallucinated assertions on `PopQA`, but scored lower overall (23/57) and lost on speed and long context.
+> **In English:** Follow-up benchmarks on a Windows desktop (RTX 3060 12 GB, i7-13700, 32 GB single-channel DDR5-5600, 41.6 GB commit limit). With `Qwen3.6-35B-A3B-MTP` (`UD-Q4_K_M`, 21.11 GiB), `llama.cpp b13663` jumped from 29.4 tok/s (`--moe-cache-fit`, which defaults `cpu-share=0`) to 58.1 tok/s without MTP and 65.7–70.5 tok/s with `draft-mtp n-max 2` (7.1 s load). Switching to `RustingStrata v1.8.8` (CUDA `sm_86`) reached **77.2–92.0 tok/s real decode and 1,459–1,549 tok/s prefill** on non-repetitive ~7.25K-token runs (76.7–96.5 tok/s sustained on `suite_es`/`PopQA`, 12/12 `suite_es` with `--thinking-budget 2048`, 37/57 `PopQA` no-thinking, 3/3 `long_ctx`, 6/6 `tools_es`). **Update, Dec 29:** upgrading to **`RustingStrata v1.9.1` with `--kv q8 --chunk 2048 --mtp 2` at `ctx=24576`** on non-repetitive Spanish technical prose (`--prompt-file`, 4K tokens) increased decode from **49.3 → 84.4 tok/s mean (100.1 peak, +71.2 %)** and packed **+236 extra MoE experts into VRAM** (4,007 → 4,243 / 10,496); in live `serve` HTTP tests, shared system-prompt caching hit **99.0 %** (3,686/3,723 cached tokens, 2.91 s total, **84.2 tok/s** decode) with valid JSON tool calling (`HTTP 200`, 10.8 GiB VRAM). `Inkling-2-Mini` (15.47 GiB) ran at ~35 tok/s and was 3–5× more concise with 2.2× fewer hallucinated assertions on `PopQA`, but scored lower overall (23/57) and lost on speed and long context.
 
 ## El PC
 
@@ -13,7 +13,8 @@ Pruebas realizadas el 23-12-2026 en un equipo de escritorio con **12 GB de VRAM*
 
 ## Motores y modelos probados
 
-- **`RustingStrata v1.8.8`** (`rustingstrata-windows-x86_64.exe`, `36,8 MiB`, SHA-256 `7f9540076886255edeb8fc82a15295bb688ce1fd23b2cc4015673e353f1d4e5a`) + `nvidia-cuda-nvrtc-cu12==12.9.86` aislado.
+- **`RustingStrata v1.9.1`** (`rustingstrata-windows-x86_64.exe`, `40,16 MB`, SHA-256 `2c9495752fb9afd13d2b0034706c8fe5ac28a8776c359c9dffeef1dbae8821cc`) + `nvidia-cuda-nvrtc-cu12==12.9.86` aislado (**versión nativa activa en Windows**).
+- **`RustingStrata v1.8.8`** (`rustingstrata-windows-x86_64.exe`, `36,8 MiB`, SHA-256 `7f9540076886255edeb8fc82a15295bb688ce1fd23b2cc4015673e353f1d4e5a`, base comparativa).
 - **`llama.cpp 1.2.0-dev` (`b13663`, Windows CUDA 12.4)**.
 - **`Qwen3.6-35B-A3B-MTP-UD-Q4_K_M.gguf`** (`21,11 GiB`, SHA-256 `0b21525e972670ed59e1812e170b27c26355381f0656ecc4e25617ece7dac58b`).
 - **`Qwen3.6-35B-A3B-UD-Q4_K_M.gguf`** (`20,61 GiB`, SHA-256 `ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61`).
@@ -34,7 +35,27 @@ Pruebas realizadas el 23-12-2026 en un equipo de escritorio con **12 GB de VRAM*
 | `llama.cpp b13663` (`16+2048`, `-ctk/-ctv q8_0`) | `Inkling-2-Mini` | `34,8–35,2` | `~660` | `5,1–5,7 s` |
 | `RustingStrata v1.8.8` (`--mtp 0`, `bench` 4K) | `Inkling-2-Mini` | `35,8` | `484` | `3.150/9.216` exp. |
 
-*Nota honesta sobre `bench` de `RustingStrata` con MTP:* con texto sintético repetitivo (`rs_qwen36_mtp1.json` y `rs_qwen36_mtp2.json`) MTP aceptó `100 %` (`107–109,8 tok/s` con `--mtp 1` y `123,1–127,8 tok/s` con `--mtp 2`). Para uso real conviene mirar los valores de **`serve` no repetitivo (`77,2–92,0 tok/s`)** y sostenidos (`76,7–96,5 tok/s`).
+*Nota honesta sobre `bench` de `RustingStrata` con MTP:* con texto sintético repetitivo (`rs_qwen36_mtp1.json` y `rs_qwen36_mtp2.json`) MTP aceptó `100 %` (`107–109,8 tok/s` con `--mtp 1` y `123,1–127,8 tok/s` con `--mtp 2`). Para uso real conviene mirar los valores de **`serve` no repetitivo (`77,2–92,0 tok/s`)**, los sostenidos (`76,7–96,5 tok/s`) y la serie con `--prompt-file` real en `v1.9.1` abajo.
+
+## Actualización 29-12-2026: `RustingStrata v1.9.1` + `--kv q8 --chunk 2048` a `ctx=24576`
+
+Tras los hallazgos de [`../qwen4-y-rustingstrata/`](../qwen4-y-rustingstrata/) en la GTX 1650 (`--kv q8` y `--chunk 2048`), se midió `RustingStrata v1.8.8` vs **`v1.9.1`** en esta misma RTX 3060 de 12 GB usando el contexto operativo real del agente (**`--ctx 24576`**, `--mtp 2`) y `bench --prompt-file` con prosa técnica real en español (`pp=4096`, `tg=256`, `reps=2`; sin repetir el texto sintético por defecto):
+
+| Motor y opciones (`ctx=24576`, `--mtp 2`) | Decode media (pico) | Prefill | Expertos en GPU (de `10.496`) | Mejora vs `v1.8.8` |
+|---|---:|---:|---:|---:|
+| `v1.8.8` base (`kv=f16`, `chunk=4096`) | `49,3` (`63,1`) tok/s | `813,6` tok/s | `4.007` | base |
+| `v1.9.1` base (`kv=f16`, `chunk=4096`) | `59,4` (`68,3`) tok/s | `1.400,8` tok/s | `3.977` | `+20,5 %` decode / `+72 %` prefill |
+| `v1.9.1` + `--kv q8` (`chunk=4096`) | `75,2` (`79,3`) tok/s | **`1.652,3`** tok/s | `4.110` (`+103`) | `+52,5 %` decode / `+103 %` prefill |
+| **`v1.9.1` + `--kv q8 --chunk 2048` (Ganador)** | **`84,4` (`100,1`) tok/s** | **`1.211,0`** tok/s | **`4.243` (`+236`)** | **`+71,2 %` decode / `+49 %` prefill** |
+| `v1.9.1` + `--kv q8 --chunk 1024` | `81,8` (`85,6`) tok/s | `793,1` tok/s | `4.305` (`+298`) | menor decode y `-35 %` prefill |
+
+- **Por qué `--kv q8 --chunk 2048` rindió tanto a `ctx=24576`:** cuantizar la caché KV a `q8` y bajar el *chunk* de prefill de `4096` a `2048` reduce el *scratch* de VRAM y permite alojar **`+236` expertos MoE adicionales** directamente en los 12 GB de la RTX 3060 (`4.007 → 4.243`). Bajar más a `1024` sacrifica prefill (`-35 %`) sin mejorar el decode.
+- **Sin `--vram-margin`:** siguiendo la lección de `qwen4-y-rustingstrata/` (donde `--vram-margin 256` dio HTTP 500 con herramientas), se mantiene desactivado.
+- **Validación en `serve` HTTP real (`--ctx 24576 --kv q8 --chunk 2048 --mtp 2 --jinja`, sin pensar, `temp=0`):**
+  - **1.ª consulta (fría, `3.724` tokens de *system prompt*):** `HTTP 200`, **`74,6 tok/s`** reales (`MTP 115/149 = 77,2 %`).
+  - **2.ª consulta (caché compartida de *system prompt* en `v1.9.1`):** `HTTP 200`, **`3.686 / 3.723` tokens cacheados (`99,0 %` hit)**, **`2,91 s`** de punta a punta y **`84,2 tok/s`** reales (`MTP 96/124 = 77,4 %`).
+  - **Llamada real a herramientas (`tools` JSON):** `HTTP 200` en `5,60 s`, argumentos JSON válidos, cero errores 500.
+  - **VRAM medida con `nvidia-smi` bajo carga (`ctx=24576`):** `10.815 MiB / 12.288 MiB` (`1.301 MiB` libres).
 
 ## Lo que NO funcionó o trampas encontradas en Windows
 
@@ -105,8 +126,8 @@ Pruebas realizadas el 23-12-2026 en un equipo de escritorio con **12 GB de VRAM*
 ## Contenido y reproducción
 
 - [`datos/velocidad_rtx3060.csv`](datos/velocidad_rtx3060.csv) — `79` filas consolidadas desde las mediciones en `llama.cpp b13663` y `RustingStrata v1.8.8` (incluidas fallidas).
-- [`datos/`](datos/) — JSON crudos de `RustingStrata` (`rs_*.json`) y resultados por pregunta (`eval_mtp_resultados.jsonl`, `eval_inkling_resultados.jsonl`, `eval_rs_q36.jsonl`, `eval_rs_tb.jsonl`, `duelo_resultados.jsonl`).
-- [`scripts/arrancar_strata.ps1`](scripts/arrancar_strata.ps1) — lanzador recomendado (`RustingStrata v1.8.8`, `--ctx 24576 --mtp 2 --thinking-budget 2048 --jinja`).
+- [`datos/`](datos/) — JSON crudos de `RustingStrata` (`rs_*.json`, `rs188_ctx24576_*.json`, `rs191_ctx24576_*.json`) y resultados por pregunta (`eval_mtp_resultados.jsonl`, `eval_inkling_resultados.jsonl`, `eval_rs_q36.jsonl`, `eval_rs_tb.jsonl`, `duelo_resultados.jsonl`).
+- [`scripts/arrancar_strata.ps1`](scripts/arrancar_strata.ps1) — lanzador nativo recomendado (`RustingStrata v1.9.1`, `--ctx 24576 --kv q8 --chunk 2048 --mtp 2 --thinking-budget 2048 --jinja`).
 - [`scripts/arrancar.ps1`](scripts/arrancar.ps1) — alternativa `llama.cpp b13663` (`-Modo mtp | estable | rapido | cpu-moe | auto`).
 - [`scripts/eval_inteligencia.py`](scripts/eval_inteligencia.py) y [`scripts/eval_duelo.py`](scripts/eval_duelo.py) — suites ejecutadas (requieren bajar `muestra.json` / `hechos.json` aparte y apuntar `--repo-res` a `../prueba-pensar/res`).
 

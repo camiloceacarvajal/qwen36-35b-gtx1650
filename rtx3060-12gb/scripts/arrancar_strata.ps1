@@ -1,6 +1,8 @@
 param(
     [int]$Contexto = 24576,
     [int]$Mtp = 2,
+    [string]$Kv = "q8",
+    [int]$Chunk = 2048,
     [int]$ThinkingBudget = 2048,
     [switch]$SinPensar,
     [string]$Addr = "127.0.0.1:8090",
@@ -25,6 +27,8 @@ $cmdArgs = @(
     "--gpu",
     "--backend", "cuda",
     "--ctx", "$Contexto",
+    "--kv", $Kv,
+    "--chunk", "$Chunk",
     "--mtp", "$Mtp",
     "--jinja",
     "--addr", $Addr
@@ -40,7 +44,7 @@ if ($ExtraArgs.Count -gt 0) {
     $cmdArgs += $ExtraArgs
 }
 
-Write-Host "Iniciando RustingStrata (Qwen3.6-35B-A3B-MTP, ctx=$Contexto, mtp=$Mtp) en http://$Addr/v1 ..." -ForegroundColor Cyan
+Write-Host "Iniciando RustingStrata v1.9.1 (Qwen3.6-35B-A3B-MTP, ctx=$Contexto, kv=$Kv, chunk=$Chunk, mtp=$Mtp) en http://$Addr/v1 ..." -ForegroundColor Cyan
 Write-Host "Chat web incluido en http://$Addr/" -ForegroundColor Gray
 Write-Host "$exe $($cmdArgs -join ' ')" -ForegroundColor DarkGray
 
