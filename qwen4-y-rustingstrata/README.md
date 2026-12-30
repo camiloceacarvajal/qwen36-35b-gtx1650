@@ -1,6 +1,6 @@
 # RustingStrata y Qwen4 en la GTX 1650 de 4 GB
 
-Mediciones del 25 al 28 de diciembre de 2026 en el mismo notebook del [README principal](../README.md): GTX 1650 de 4 GB, Ryzen 5 4600H y 32 GB de RAM. Motor: [RustingStrata](https://github.com/RustingStudio/RustingStrata) 1.8.8.
+Mediciones del 25 al 28 de diciembre de 2026 en el mismo notebook del [README principal](../README.md): GTX 1650 de 4 GB, Ryzen 5 4600H y 32 GB de RAM. Motor: [RustingStrata](https://github.com/RustingStudio/RustingStrata) 1.8.8, salvo en la [actualización a la 1.9.1](#actualización-29-12-rustingstrata-191). Uses RustingStrata by Vasyl Trefilov.
 
 ## Qwen3.6: el mismo archivo, otro motor
 
@@ -31,7 +31,24 @@ Archivo Q3_K de [ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/
 
 - MTP predice un token por adelantado; se aceptó el 75,8 % a temperatura 0.
 - Aquí `--kv-host all` ayuda, al revés que en Qwen3.6, porque libera memoria de video para el resto. `--chunk 1024` sin esa opción no cargó.
-- La tabla usa `--vram-margin 256`. **En uso normal conviene quitarlo:** con esa opción y herramientas dio error 500 dos veces; sin ella, ninguna falla en 146 preguntas.
+- La tabla usa `--vram-margin 256`. **Con la 1.8.8 conviene quitarlo en uso normal:** con esa opción y herramientas dio error 500 dos veces; sin ella, ninguna falla en 146 preguntas. La 1.9.1 no falló.
+
+## Actualización 29-12: RustingStrata 1.9.1
+
+Mismas opciones en las dos versiones y mensajes cortos, salvo en la fila de seis tareas. Medianas:
+
+| Prueba | 1.8.8 (tok/s) | 1.9.1 (tok/s) |
+|---|---|---|
+| Qwen4 sin `--vram-margin`, 3 textos de 256 tokens | 32,6 (93 expertos en la tarjeta) | 29,7 y 30,3 (11 expertos) |
+| Qwen4 con `--vram-margin 384` | — | 31,1 (82) |
+| Qwen4 con `--vram-margin 256` | — | 32,6 (187) |
+| Qwen4, seis tareas de 400 tokens (1.8.8 sin margen, 1.9.1 con 256) | 30,8 | 31,3 |
+| Qwen3.6 con `--kv q8 --chunk 2048 --vram-margin 256`, dos corridas | 36,4 y 36,9 (400) | 33,4 y 35,6 (369) |
+
+- **Con Qwen4, agrega `--vram-margin 256`.** Sin esa opción la 1.9.1 deja menos expertos en la tarjeta y escribe más lento.
+- **Error 500:** con margen 256 y herramientas, la 1.8.8 falló en la quinta pregunta por falta de memoria de video. La 1.9.1 respondió 48 preguntas sin fallas.
+- **Qwen3.6 escribe cerca de 6 % menos** con la 1.9.1. Son dos corridas por versión: es un indicio.
+- Un resultado parecido con otra tarjeta está en el reporte [656](https://github.com/RustingStudio/RustingStrata/issues/656).
 
 ## ¿Cuál programa mejor?
 
@@ -72,8 +89,8 @@ Los programas del modelo corren aislados con el [ejecutor de `prueba-pensar/`](.
 STRATA=/ruta/rustingstrata MODELO=/ruta/modelo.gguf ../scripts/arrancar-rustingstrata.sh qwen4   # o qwen36
 ```
 
-- **Versión:** la 1.8.9 no parte en esta tarjeta ([636](https://github.com/RustingStudio/RustingStrata/issues/636)). Las notas de la 1.9.0 dicen que quedó corregido; aquí no lo hemos probado.
-- **NVRTC:** 1.8.8 necesita la 12.9. Si el sistema trae una anterior, indica la carpeta con `NVRTC=`.
+- **Versión:** la 1.8.9 no parte en esta tarjeta ([636](https://github.com/RustingStudio/RustingStrata/issues/636)). La 1.9.1 sí parte.
+- **NVRTC:** 1.8.8 necesita la 12.9; la 1.9.1 la probamos solo con esa. Si el sistema trae una anterior, indica la carpeta con `NVRTC=`.
 - **Primera partida:** compila durante unos 5 minutos y medio. Al partir también consulta GitHub.
 - **`--auto-unload`:** avisa que descargó el modelo, pero dejó unos 3.370 MiB ocupados. Para liberar la tarjeta hay que cerrar el proceso.
 
@@ -81,4 +98,4 @@ STRATA=/ruta/rustingstrata MODELO=/ruta/modelo.gguf ../scripts/arrancar-rustings
 
 - Un solo PC y pocas repeticiones. En las comparaciones entre modelos cambian el modelo y el formato a la vez.
 - Los encargos de programación los escribimos nosotros: sirven para comparar estos dos modelos, no contra pruebas publicadas.
-- [`velocidad.csv`](velocidad.csv) trae las 96 mediciones de las dos tablas de velocidad. Se publican sin el texto usado; la columna de lectura queda vacía cuando el mensaje era corto o ya estaba leído.
+- [`velocidad.csv`](velocidad.csv) trae las 135 mediciones de las tablas de velocidad. Se publican sin el texto usado; la columna de lectura queda vacía cuando el mensaje era corto o ya estaba leído.

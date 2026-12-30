@@ -103,6 +103,7 @@ Mediciones del 25 al 28-12-2026, con mensajes de 4.500 a 7.400 tokens:
 
 - **Con el mismo modelo, RustingStrata escribe cerca de 20 % más rápido** y no se vio pérdida de aciertos: 80 de 120 preguntas de datos con cada motor.
 - **Programación, 22 encargos hechos dos veces:** Qwen4 resolvió 33 de 44 y Qwen3.6 24 de 44, con una oportunidad de corregir. La ventaja de Qwen4 es probable, no demostrada (p = 0,07).
+- **Versión 1.9.1 (29-12):** ya parte en esta tarjeta y no repitió el error 500 con herramientas. No es más rápida: Qwen4 quedó igual y Qwen3.6 escribió cerca de 6 % menos.
 
 Opciones, trampas, encargos y resultados en [`qwen4-y-rustingstrata/`](qwen4-y-rustingstrata/). Arrancador: [`scripts/arrancar-rustingstrata.sh`](scripts/arrancar-rustingstrata.sh).
 
