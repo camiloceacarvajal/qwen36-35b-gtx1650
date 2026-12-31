@@ -1,0 +1,558 @@
+{
+  "started_at": "2026-12-30T13:03:05",
+  "config": "RustingStrata v1.9.1 | ctx=131072 | kv=q4 | chunk=2048 | mtp=2 | cache-ram=512",
+  "models": {
+    "UD-IQ4_XS": {
+      "tag": "UD-IQ4_XS",
+      "model_path": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "hw_samples": [
+        {
+          "phase": "after_boot",
+          "ram_free_gib": 17.29,
+          "ram_used_gib": 14.42,
+          "commit_free_gib": 15.78,
+          "ram_load_pct": 45,
+          "vram_used_mib": 111,
+          "vram_free_mib": 12005,
+          "gpu_temp_c": 73,
+          "gpu_util_pct": 2
+        },
+        {
+          "phase": "after_smallmath40",
+          "ram_free_gib": 2.08,
+          "ram_used_gib": 29.63,
+          "commit_free_gib": 3.94,
+          "ram_load_pct": 93,
+          "vram_used_mib": 10933,
+          "vram_free_mib": 1183,
+          "gpu_temp_c": 85,
+          "gpu_util_pct": 84
+        },
+        {
+          "phase": "after_popqa120",
+          "ram_free_gib": 3.23,
+          "ram_used_gib": 28.49,
+          "commit_free_gib": 4.21,
+          "ram_load_pct": 89,
+          "vram_used_mib": 10933,
+          "vram_free_mib": 1183,
+          "gpu_temp_c": 90,
+          "gpu_util_pct": 90
+        },
+        {
+          "phase": "after_code_mbn12",
+          "ram_free_gib": 1.21,
+          "ram_used_gib": 30.5,
+          "commit_free_gib": 4.24,
+          "ram_load_pct": 96,
+          "vram_used_mib": 10933,
+          "vram_free_mib": 1183,
+          "gpu_temp_c": 89,
+          "gpu_util_pct": 89
+        },
+        {
+          "phase": "after_long128k",
+          "ram_free_gib": 2.26,
+          "ram_used_gib": 29.45,
+          "commit_free_gib": 3.4,
+          "ram_load_pct": 92,
+          "vram_used_mib": 10965,
+          "vram_free_mib": 1151,
+          "gpu_temp_c": 89,
+          "gpu_util_pct": 88
+        },
+        {
+          "phase": "after_agent_mbn12",
+          "ram_free_gib": 1.3,
+          "ram_used_gib": 30.42,
+          "commit_free_gib": 2.99,
+          "ram_load_pct": 95,
+          "vram_used_mib": 10965,
+          "vram_free_mib": 1151,
+          "gpu_temp_c": 84,
+          "gpu_util_pct": 84
+        }
+      ],
+      "bench_128k": {
+        "rc": 0,
+        "wall_s": 118.9,
+        "gpu_mem": "3909 MB for weights and state (KV 721 MB for 131200 tokens, prefill 629 MB); plus 4038 of 10496 experts on the GPU in 6605 MB",
+        "resident": 4038,
+        "total_exp": 10496,
+        "hit_rate_pct": 96.5,
+        "results": [
+          {
+            "pp": 512,
+            "pp_s": 463.6,
+            "tg_s": 95.6
+          },
+          {
+            "pp": 8192,
+            "pp_s": 1376.8,
+            "tg_s": 113.9
+          },
+          {
+            "pp": 32768,
+            "pp_s": 1201.8,
+            "tg_s": 109.1
+          },
+          {
+            "pp": 65536,
+            "pp_s": 980.5,
+            "tg_s": 100.6
+          }
+        ]
+      },
+      "boot_s": 0.6,
+      "smallmath40": {
+        "ok_num": 24,
+        "ok_box": 24,
+        "total": 40,
+        "by_level": {
+          "2": 9,
+          "3": 10,
+          "4": 4,
+          "5": 1
+        },
+        "tokens": 98900,
+        "elapsed_s": 1305.4,
+        "tok_s_eff": 75.8
+      },
+      "popqa120": {
+        "total": 120,
+        "repo": {
+          "no_sabe": 27,
+          "bien": 73,
+          "mal": 20
+        },
+        "estricta": {
+          "no_sabe": 27,
+          "bien": 64,
+          "mal": 29
+        },
+        "precision_al_responder_pct": 68.8,
+        "tokens": 34435,
+        "elapsed_s": 540.1
+      },
+      "long128k_6": {
+        "ok": 6,
+        "total": 6,
+        "elapsed_s": 430.2,
+        "details": [
+          {
+            "model": "UD-IQ4_XS",
+            "suite": "long128k_6",
+            "id": "LC_42K_N1",
+            "ok": true,
+            "prompt_tok": 41688,
+            "cached_tok": 13,
+            "pp_s": 787.0,
+            "tok_s": 73.7,
+            "tok": 223,
+            "elapsed_s": 56.07,
+            "err": "",
+            "ts": "2026-12-30T13:43:25"
+          },
+          {
+            "model": "UD-IQ4_XS",
+            "suite": "long128k_6",
+            "id": "LC_42K_N2",
+            "ok": true,
+            "prompt_tok": 41624,
+            "cached_tok": 13,
+            "pp_s": 779.4,
+            "tok_s": 77.2,
+            "tok": 174,
+            "elapsed_s": 55.72,
+            "err": "",
+            "ts": "2026-12-30T13:44:21"
+          },
+          {
+            "model": "UD-IQ4_XS",
+            "suite": "long128k_6",
+            "id": "LC_87K_N1",
+            "ok": true,
+            "prompt_tok": 85651,
+            "cached_tok": 13,
+            "pp_s": 653.3,
+            "tok_s": 92.2,
+            "tok": 194,
+            "elapsed_s": 133.31,
+            "err": "",
+            "ts": "2026-12-30T13:46:34"
+          },
+          {
+            "model": "UD-IQ4_XS",
+            "suite": "long128k_6",
+            "id": "LC_87K_N2",
+            "ok": true,
+            "prompt_tok": 85587,
+            "cached_tok": 81933,
+            "pp_s": 478.8,
+            "tok_s": 84.7,
+            "tok": 147,
+            "elapsed_s": 9.49,
+            "err": "",
+            "ts": "2026-12-30T13:46:44"
+          },
+          {
+            "model": "UD-IQ4_XS",
+            "suite": "long128k_6",
+            "id": "LC_105K_N1",
+            "ok": true,
+            "prompt_tok": 103327,
+            "cached_tok": 13,
+            "pp_s": 617.3,
+            "tok_s": 77.2,
+            "tok": 266,
+            "elapsed_s": 170.96,
+            "err": "",
+            "ts": "2026-12-30T13:49:35"
+          },
+          {
+            "model": "UD-IQ4_XS",
+            "suite": "long128k_6",
+            "id": "LC_105K_N2",
+            "ok": true,
+            "prompt_tok": 103263,
+            "cached_tok": 102413,
+            "pp_s": 353.4,
+            "tok_s": 83.2,
+            "tok": 173,
+            "elapsed_s": 4.6,
+            "err": "",
+            "ts": "2026-12-30T13:49:40"
+          }
+        ]
+      },
+      "total_wall_s": 3008.1,
+      "min_ram_free_gib": 1.21,
+      "min_commit_free_gib": 2.99,
+      "code12": {
+        "ok": 9,
+        "total": 12,
+        "tokens": 27202,
+        "elapsed_s": 387.9
+      },
+      "agent12": {
+        "ok": 11,
+        "total": 12,
+        "tokens": 6689,
+        "elapsed_s": 196.0
+      }
+    },
+    "UD-Q4_K_XL": {
+      "tag": "UD-Q4_K_XL",
+      "model_path": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "hw_samples": [
+        {
+          "phase": "after_boot",
+          "ram_free_gib": 18.51,
+          "ram_used_gib": 13.2,
+          "commit_free_gib": 14.7,
+          "ram_load_pct": 41,
+          "vram_used_mib": 101,
+          "vram_free_mib": 12015,
+          "gpu_temp_c": 78,
+          "gpu_util_pct": 0
+        },
+        {
+          "phase": "after_smallmath40",
+          "ram_free_gib": 1.0,
+          "ram_used_gib": 30.71,
+          "commit_free_gib": 3.53,
+          "ram_load_pct": 96,
+          "vram_used_mib": 10933,
+          "vram_free_mib": 1183,
+          "gpu_temp_c": 84,
+          "gpu_util_pct": 87
+        },
+        {
+          "phase": "after_popqa120",
+          "ram_free_gib": 1.34,
+          "ram_used_gib": 30.37,
+          "commit_free_gib": 3.42,
+          "ram_load_pct": 95,
+          "vram_used_mib": 10933,
+          "vram_free_mib": 1183,
+          "gpu_temp_c": 88,
+          "gpu_util_pct": 89
+        },
+        {
+          "phase": "after_code_mbn12",
+          "ram_free_gib": 0.48,
+          "ram_used_gib": 31.23,
+          "commit_free_gib": 4.66,
+          "ram_load_pct": 98,
+          "vram_used_mib": 10933,
+          "vram_free_mib": 1183,
+          "gpu_temp_c": 83,
+          "gpu_util_pct": 86
+        },
+        {
+          "phase": "after_long128k",
+          "ram_free_gib": 0.87,
+          "ram_used_gib": 30.84,
+          "commit_free_gib": 3.24,
+          "ram_load_pct": 97,
+          "vram_used_mib": 10965,
+          "vram_free_mib": 1151,
+          "gpu_temp_c": 82,
+          "gpu_util_pct": 90
+        },
+        {
+          "phase": "after_agent_mbn12",
+          "ram_free_gib": 0.74,
+          "ram_used_gib": 30.98,
+          "commit_free_gib": 3.67,
+          "ram_load_pct": 97,
+          "vram_used_mib": 10965,
+          "vram_free_mib": 1151,
+          "gpu_temp_c": 87,
+          "gpu_util_pct": 84
+        }
+      ],
+      "bench_128k": {
+        "rc": 0,
+        "wall_s": 163.8,
+        "gpu_mem": "4342 MB for weights and state (KV 721 MB for 131200 tokens, prefill 636 MB); plus 3092 of 10496 experts on the GPU in 6165 MB",
+        "resident": 3092,
+        "total_exp": 10496,
+        "hit_rate_pct": 92.6,
+        "results": [
+          {
+            "pp": 512,
+            "pp_s": 243.7,
+            "tg_s": 63.0
+          },
+          {
+            "pp": 8192,
+            "pp_s": 966.9,
+            "tg_s": 86.0
+          },
+          {
+            "pp": 32768,
+            "pp_s": 950.6,
+            "tg_s": 76.2
+          },
+          {
+            "pp": 65536,
+            "pp_s": 789.7,
+            "tg_s": 75.1
+          }
+        ]
+      },
+      "boot_s": 0.5,
+      "smallmath40": {
+        "ok_num": 21,
+        "ok_box": 21,
+        "total": 40,
+        "by_level": {
+          "2": 9,
+          "3": 8,
+          "4": 4,
+          "5": 0
+        },
+        "tokens": 99906,
+        "elapsed_s": 1632.2,
+        "tok_s_eff": 61.2
+      },
+      "popqa120": {
+        "total": 120,
+        "repo": {
+          "no_sabe": 25,
+          "bien": 76,
+          "mal": 19
+        },
+        "estricta": {
+          "no_sabe": 25,
+          "bien": 66,
+          "mal": 29
+        },
+        "precision_al_responder_pct": 69.5,
+        "tokens": 34794,
+        "elapsed_s": 665.5
+      },
+      "long128k_6": {
+        "ok": 6,
+        "total": 6,
+        "elapsed_s": 506.7,
+        "details": [
+          {
+            "model": "UD-Q4_K_XL",
+            "suite": "long128k_6",
+            "id": "LC_42K_N1",
+            "ok": true,
+            "prompt_tok": 41688,
+            "cached_tok": 13,
+            "pp_s": 625.2,
+            "tok_s": 53.5,
+            "tok": 226,
+            "elapsed_s": 71.03,
+            "err": "",
+            "ts": "2026-12-30T14:43:39"
+          },
+          {
+            "model": "UD-Q4_K_XL",
+            "suite": "long128k_6",
+            "id": "LC_42K_N2",
+            "ok": true,
+            "prompt_tok": 41624,
+            "cached_tok": 13,
+            "pp_s": 643.8,
+            "tok_s": 54.0,
+            "tok": 168,
+            "elapsed_s": 67.83,
+            "err": "",
+            "ts": "2026-12-30T14:44:47"
+          },
+          {
+            "model": "UD-Q4_K_XL",
+            "suite": "long128k_6",
+            "id": "LC_87K_N1",
+            "ok": true,
+            "prompt_tok": 85651,
+            "cached_tok": 13,
+            "pp_s": 565.3,
+            "tok_s": 65.4,
+            "tok": 244,
+            "elapsed_s": 155.35,
+            "err": "",
+            "ts": "2026-12-30T14:47:22"
+          },
+          {
+            "model": "UD-Q4_K_XL",
+            "suite": "long128k_6",
+            "id": "LC_87K_N2",
+            "ok": true,
+            "prompt_tok": 85587,
+            "cached_tok": 81933,
+            "pp_s": 418.6,
+            "tok_s": 66.4,
+            "tok": 156,
+            "elapsed_s": 11.2,
+            "err": "",
+            "ts": "2026-12-30T14:47:33"
+          },
+          {
+            "model": "UD-Q4_K_XL",
+            "suite": "long128k_6",
+            "id": "LC_105K_N1",
+            "ok": true,
+            "prompt_tok": 103327,
+            "cached_tok": 13,
+            "pp_s": 536.2,
+            "tok_s": 71.4,
+            "tok": 191,
+            "elapsed_s": 195.51,
+            "err": "",
+            "ts": "2026-12-30T14:50:49"
+          },
+          {
+            "model": "UD-Q4_K_XL",
+            "suite": "long128k_6",
+            "id": "LC_105K_N2",
+            "ok": true,
+            "prompt_tok": 103263,
+            "cached_tok": 102413,
+            "pp_s": 281.6,
+            "tok_s": 64.8,
+            "tok": 170,
+            "elapsed_s": 5.77,
+            "err": "",
+            "ts": "2026-12-30T14:50:55"
+          }
+        ]
+      },
+      "total_wall_s": 3738.9,
+      "min_ram_free_gib": 0.48,
+      "min_commit_free_gib": 3.24,
+      "code12": {
+        "ok": 6,
+        "total": 12,
+        "tokens": 26624,
+        "elapsed_s": 481.2
+      },
+      "agent12": {
+        "ok": 11,
+        "total": 12,
+        "tokens": 8392,
+        "elapsed_s": 260.1
+      }
+    }
+  },
+  "paired_stats": {
+    "smallmath40": {
+      "n": 40,
+      "iq4_xs_ok": 24,
+      "iq4_xs_wilson": "24/40 = 60 % [45; 74]",
+      "q4_k_xl_ok": 21,
+      "q4_k_xl_wilson": "21/40 = 52 % [37; 67]",
+      "iq4_xs_only": 4,
+      "q4_k_xl_only": 1,
+      "mcnemar_p": 0.375
+    },
+    "popqa120": {
+      "n": 120,
+      "iq4_xs_ok": 64,
+      "iq4_xs_wilson": "64/120 = 53 % [44; 62]",
+      "q4_k_xl_ok": 66,
+      "q4_k_xl_wilson": "66/120 = 55 % [46; 64]",
+      "iq4_xs_only": 2,
+      "q4_k_xl_only": 4,
+      "mcnemar_p": 0.6875
+    },
+    "long128k_6": {
+      "n": 6,
+      "iq4_xs_ok": 6,
+      "iq4_xs_wilson": "6/6 = 100 % [61; 100]",
+      "q4_k_xl_ok": 6,
+      "q4_k_xl_wilson": "6/6 = 100 % [61; 100]",
+      "iq4_xs_only": 0,
+      "q4_k_xl_only": 0,
+      "mcnemar_p": 1.0
+    },
+    "GLOBAL_ALL_190": {
+      "n": 190,
+      "iq4_xs_ok": 114,
+      "iq4_xs_wilson": "114/190 = 60 % [53; 67]",
+      "q4_k_xl_ok": 110,
+      "q4_k_xl_wilson": "110/190 = 58 % [51; 65]",
+      "iq4_xs_only": 9,
+      "q4_k_xl_only": 5,
+      "mcnemar_p": 0.424
+    },
+    "code12": {
+      "n": 12,
+      "iq4_xs_ok": 9,
+      "iq4_xs_wilson": "9/12 = 75 % [47; 91]",
+      "q4_k_xl_ok": 6,
+      "q4_k_xl_wilson": "6/12 = 50 % [25; 75]",
+      "iq4_xs_only": 3,
+      "q4_k_xl_only": 0,
+      "mcnemar_p": 0.25
+    },
+    "agent12": {
+      "n": 12,
+      "iq4_xs_ok": 11,
+      "iq4_xs_wilson": "11/12 = 92 % [65; 99]",
+      "q4_k_xl_ok": 11,
+      "q4_k_xl_wilson": "11/12 = 92 % [65; 99]",
+      "iq4_xs_only": 0,
+      "q4_k_xl_only": 0,
+      "mcnemar_p": 1.0
+    }
+  },
+  "finished_at": "2026-12-30T14:55:32",
+  "total_wall_min": 112.45,
+  "gpu_final": {
+    "ram_free_gib": 19.42,
+    "ram_used_gib": 12.29,
+    "commit_free_gib": 13.59,
+    "ram_load_pct": 38,
+    "vram_used_mib": 0,
+    "vram_free_mib": 12115,
+    "gpu_temp_c": 70,
+    "gpu_util_pct": 0
+  }
+}

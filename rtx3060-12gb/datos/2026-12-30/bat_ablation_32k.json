@@ -1,0 +1,142 @@
+[
+  {
+    "name": "A1_c1024_m1024_wd84",
+    "exp": 3905,
+    "gpu_mem": "3694 MB for weights and state (KV 720 MB for 131072 tokens, prefill 364 MB); plus 3905 of 10496 experts on the GPU in 6387 MB",
+    "r1": {
+      "s": 47.05,
+      "pp": 587.7,
+      "tg": 73.5,
+      "p": 16044,
+      "c": 0,
+      "out": 207
+    },
+    "r2": {
+      "s": 3.1,
+      "pp": 144.3,
+      "tg": 58.2,
+      "p": 16196,
+      "c": 16040,
+      "out": 115
+    },
+    "peaks": {
+      "peak_ram": 81.4,
+      "min_av": 5.89,
+      "min_com": 2.32,
+      "peak_priv": 10.78,
+      "vram": 10523,
+      "wd": 0
+    },
+    "after": {
+      "ram_pct": 50.6,
+      "avail_gb": 15.67,
+      "com_free_gb": 2.46
+    },
+    "ok": true
+  },
+  {
+    "name": "A2_c2048_m1024_wd84",
+    "exp": 3720,
+    "gpu_mem": "3971 MB for weights and state (KV 720 MB for 131072 tokens, prefill 629 MB); plus 3720 of 10496 experts on the GPU in 6084 MB",
+    "r1": {
+      "s": 45.21,
+      "pp": 787.2,
+      "tg": 62.7,
+      "p": 16044,
+      "c": 0,
+      "out": 408
+    },
+    "r2": {
+      "s": 7.15,
+      "pp": 131.5,
+      "tg": 59.0,
+      "p": 16189,
+      "c": 16040,
+      "out": 353
+    },
+    "peaks": {
+      "peak_ram": 84.0,
+      "min_av": 5.07,
+      "min_com": 1.85,
+      "peak_priv": 10.78,
+      "vram": 10531,
+      "wd": 1
+    },
+    "after": {
+      "ram_pct": 50.9,
+      "avail_gb": 15.57,
+      "com_free_gb": 2.22
+    },
+    "ok": true
+  },
+  {
+    "name": "A3_c1024_m1536_wd84",
+    "exp": 3587,
+    "gpu_mem": "3694 MB for weights and state (KV 720 MB for 131072 tokens, prefill 364 MB); plus 3587 of 10496 experts on the GPU in 5867 MB",
+    "r1": {
+      "s": 48.77,
+      "pp": 576.7,
+      "tg": 61.2,
+      "p": 16044,
+      "c": 0,
+      "out": 340
+    },
+    "r2": {
+      "s": 3.13,
+      "pp": 158.9,
+      "tg": 58.5,
+      "p": 16254,
+      "c": 16040,
+      "out": 102
+    },
+    "peaks": {
+      "peak_ram": 84.1,
+      "min_av": 5.04,
+      "min_com": 2.85,
+      "peak_priv": 10.27,
+      "vram": 10009,
+      "wd": 1
+    },
+    "after": {
+      "ram_pct": 50.5,
+      "avail_gb": 15.71,
+      "com_free_gb": 2.97
+    },
+    "ok": true
+  },
+  {
+    "name": "A4_c2048_m1536_wd84",
+    "exp": 3413,
+    "gpu_mem": "3971 MB for weights and state (KV 720 MB for 131072 tokens, prefill 629 MB); plus 3413 of 10496 experts on the GPU in 5582 MB",
+    "r1": {
+      "s": 39.23,
+      "pp": 776.9,
+      "tg": 63.6,
+      "p": 16044,
+      "c": 0,
+      "out": 212
+    },
+    "r2": {
+      "s": 6.52,
+      "pp": 120.0,
+      "tg": 51.8,
+      "p": 16200,
+      "c": 16040,
+      "out": 267
+    },
+    "peaks": {
+      "peak_ram": 84.1,
+      "min_av": 5.05,
+      "min_com": 2.82,
+      "peak_priv": 10.28,
+      "vram": 10009,
+      "wd": 1
+    },
+    "after": {
+      "ram_pct": 50.9,
+      "avail_gb": 15.57,
+      "com_free_gb": 2.83
+    },
+    "ok": true
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "backend": "cuda",
+  "backend_arg": "cuda",
+  "chunk": 2048,
+  "ctx": 131200,
+  "device": [
+    0
+  ],
+  "drafts": {
+    "accepted": 340,
+    "made": 340
+  },
+  "expert": {
+    "bytes_per_token": 685768704,
+    "hit_rate_pct": 92.6,
+    "mb_per_token": 654.0,
+    "misses": 12248,
+    "resident": 3092,
+    "swaps": 3589,
+    "total": 10496
+  },
+  "kv": "q4",
+  "model": {
+    "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "path": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
+  },
+  "mtp": 2,
+  "reps": 1,
+  "results": [
+    {
+      "decode_tok_s": {
+        "max": 63.0,
+        "mean": 63.0,
+        "min": 63.0
+      },
+      "expert": {
+        "at_decode_tok_s": 63.0,
+        "bytes_per_token": 685768704,
+        "gb_per_s": 43.2,
+        "mb_per_token": 654.0
+      },
+      "pp": 512,
+      "prefill_tok_s": {
+        "max": 243.7,
+        "mean": 243.7,
+        "min": 243.7
+      }
+    },
+    {
+      "decode_tok_s": {
+        "max": 86.0,
+        "mean": 86.0,
+        "min": 86.0
+      },
+      "expert": {
+        "at_decode_tok_s": 86.0,
+        "bytes_per_token": 685768704,
+        "gb_per_s": 59.0,
+        "mb_per_token": 654.0
+      },
+      "pp": 8192,
+      "prefill_tok_s": {
+        "max": 966.9,
+        "mean": 966.9,
+        "min": 966.9
+      }
+    },
+    {
+      "decode_tok_s": {
+        "max": 76.2,
+        "mean": 76.2,
+        "min": 76.2
+      },
+      "expert": {
+        "at_decode_tok_s": 76.2,
+        "bytes_per_token": 685768704,
+        "gb_per_s": 52.3,
+        "mb_per_token": 654.0
+      },
+      "pp": 32768,
+      "prefill_tok_s": {
+        "max": 950.6,
+        "mean": 950.6,
+        "min": 950.6
+      }
+    },
+    {
+      "decode_tok_s": {
+        "max": 75.1,
+        "mean": 75.1,
+        "min": 75.1
+      },
+      "expert": {
+        "at_decode_tok_s": 75.1,
+        "bytes_per_token": 685768704,
+        "gb_per_s": 51.5,
+        "mb_per_token": 654.0
+      },
+      "pp": 65536,
+      "prefill_tok_s": {
+        "max": 789.7,
+        "mean": 789.7,
+        "min": 789.7
+      }
+    }
+  ],
+  "schema": "strata.bench.v1",
+  "tg": 128,
+  "unix_time": 1798649763
+}

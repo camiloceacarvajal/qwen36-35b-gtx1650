@@ -1,0 +1,91 @@
+{
+  "backend": "cuda",
+  "backend_arg": "cuda",
+  "chunk": 2048,
+  "ctx": 24832,
+  "device": [
+    0
+  ],
+  "drafts": {
+    "accepted": 510,
+    "made": 510
+  },
+  "expert": {
+    "bytes_per_token": 685768704,
+    "hit_rate_pct": 95.8,
+    "mb_per_token": 654.0,
+    "misses": 10489,
+    "resident": 3420,
+    "swaps": 3310,
+    "total": 10496
+  },
+  "kv": "q8",
+  "model": {
+    "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "path": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
+  },
+  "mtp": 2,
+  "reps": 2,
+  "results": [
+    {
+      "decode_tok_s": {
+        "max": 107.1,
+        "mean": 96.4,
+        "min": 85.8
+      },
+      "expert": {
+        "at_decode_tok_s": 107.1,
+        "bytes_per_token": 685768704,
+        "gb_per_s": 73.4,
+        "mb_per_token": 654.0
+      },
+      "pp": 512,
+      "prefill_tok_s": {
+        "max": 485.9,
+        "mean": 425.2,
+        "min": 364.5
+      }
+    },
+    {
+      "decode_tok_s": {
+        "max": 108.5,
+        "mean": 106.2,
+        "min": 104.0
+      },
+      "expert": {
+        "at_decode_tok_s": 108.5,
+        "bytes_per_token": 685768704,
+        "gb_per_s": 74.4,
+        "mb_per_token": 654.0
+      },
+      "pp": 8192,
+      "prefill_tok_s": {
+        "max": 1379.8,
+        "mean": 1323.7,
+        "min": 1267.6
+      }
+    },
+    {
+      "decode_tok_s": {
+        "max": 105.6,
+        "mean": 99.6,
+        "min": 93.6
+      },
+      "expert": {
+        "at_decode_tok_s": 105.6,
+        "bytes_per_token": 685768704,
+        "gb_per_s": 72.4,
+        "mb_per_token": 654.0
+      },
+      "pp": 24576,
+      "prefill_tok_s": {
+        "max": 1150.5,
+        "mean": 1145.7,
+        "min": 1141.0
+      }
+    }
+  ],
+  "schema": "strata.bench.v1",
+  "tg": 128,
+  "unix_time": 1798573208
+}

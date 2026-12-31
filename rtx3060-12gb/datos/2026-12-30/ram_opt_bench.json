@@ -1,0 +1,709 @@
+{
+  "idle_before": {
+    "ram_used_gib": 14.89,
+    "ram_avail_gib": 16.82,
+    "ram_pct": 47.0,
+    "sys_cache_gib": 16.98,
+    "commit_gib": 28.47,
+    "commit_limit_gib": 42.72
+  },
+  "configs": [
+    {
+      "name": "C0_baseline_128K",
+      "hard_cap_mib": null,
+      "post_trim": false,
+      "turns": [
+        {
+          "id": "T1_simple",
+          "elapsed_s": 32.74,
+          "prompt_tok": 57,
+          "cached_tok": 0,
+          "out_tok": 1024,
+          "tok_s": 59.1,
+          "pp_s": 37.5,
+          "before_trim_sys": {
+            "ram_used_gib": 25.7,
+            "ram_avail_gib": 6.01,
+            "ram_pct": 81.0,
+            "sys_cache_gib": 6.09,
+            "commit_gib": 39.56,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 10.92,
+            "peak_ws_gib": 10.98,
+            "private_gib": 11.23,
+            "page_faults": 5569314
+          }
+        },
+        {
+          "id": "T2_calc_gis",
+          "elapsed_s": 13.62,
+          "prompt_tok": 140,
+          "cached_tok": 53,
+          "out_tok": 815,
+          "tok_s": 64.3,
+          "pp_s": 93.1,
+          "before_trim_sys": {
+            "ram_used_gib": 27.48,
+            "ram_avail_gib": 4.23,
+            "ram_pct": 86.7,
+            "sys_cache_gib": 4.31,
+            "commit_gib": 39.56,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 12.77,
+            "peak_ws_gib": 12.82,
+            "private_gib": 11.3,
+            "page_faults": 6313730
+          }
+        },
+        {
+          "id": "T3_code_short",
+          "elapsed_s": 10.66,
+          "prompt_tok": 194,
+          "cached_tok": 136,
+          "out_tok": 633,
+          "tok_s": 63.6,
+          "pp_s": 83.3,
+          "before_trim_sys": {
+            "ram_used_gib": 27.95,
+            "ram_avail_gib": 3.76,
+            "ram_pct": 88.1,
+            "sys_cache_gib": 3.09,
+            "commit_gib": 39.63,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 14.08,
+            "peak_ws_gib": 14.14,
+            "private_gib": 11.37,
+            "page_faults": 6852402
+          }
+        }
+      ],
+      "after_boot": {
+        "sys": {
+          "ram_used_gib": 15.06,
+          "ram_avail_gib": 16.65,
+          "ram_pct": 47.5,
+          "sys_cache_gib": 16.84,
+          "commit_gib": 28.91,
+          "commit_limit_gib": 42.72
+        },
+        "proc": {
+          "ws_gib": 0.22,
+          "peak_ws_gib": 0.29,
+          "private_gib": 0.49,
+          "page_faults": 148074
+        }
+      }
+    },
+    {
+      "name": "C1_margin8G_noPLE",
+      "hard_cap_mib": null,
+      "post_trim": false,
+      "turns": [
+        {
+          "id": "T1_simple",
+          "elapsed_s": 30.22,
+          "prompt_tok": 57,
+          "cached_tok": 0,
+          "out_tok": 1024,
+          "tok_s": 56.1,
+          "pp_s": 51.5,
+          "before_trim_sys": {
+            "ram_used_gib": 25.03,
+            "ram_avail_gib": 6.68,
+            "ram_pct": 78.9,
+            "sys_cache_gib": 6.73,
+            "commit_gib": 39.64,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 10.53,
+            "peak_ws_gib": 10.59,
+            "private_gib": 11.23,
+            "page_faults": 5643877
+          }
+        },
+        {
+          "id": "T2_calc_gis",
+          "elapsed_s": 17.8,
+          "prompt_tok": 140,
+          "cached_tok": 53,
+          "out_tok": 1024,
+          "tok_s": 61.0,
+          "pp_s": 86.8,
+          "before_trim_sys": {
+            "ram_used_gib": 27.45,
+            "ram_avail_gib": 4.26,
+            "ram_pct": 86.6,
+            "sys_cache_gib": 4.33,
+            "commit_gib": 40.01,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 12.62,
+            "peak_ws_gib": 12.68,
+            "private_gib": 11.3,
+            "page_faults": 6501699
+          }
+        },
+        {
+          "id": "T3_code_short",
+          "elapsed_s": 14.31,
+          "prompt_tok": 194,
+          "cached_tok": 136,
+          "out_tok": 929,
+          "tok_s": 68.3,
+          "pp_s": 83.6,
+          "before_trim_sys": {
+            "ram_used_gib": 28.39,
+            "ram_avail_gib": 3.32,
+            "ram_pct": 89.5,
+            "sys_cache_gib": 3.39,
+            "commit_gib": 39.65,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 14.09,
+            "peak_ws_gib": 14.15,
+            "private_gib": 11.37,
+            "page_faults": 7163751
+          }
+        }
+      ],
+      "after_boot": {
+        "sys": {
+          "ram_used_gib": 13.92,
+          "ram_avail_gib": 17.79,
+          "ram_pct": 43.9,
+          "sys_cache_gib": 16.85,
+          "commit_gib": 28.7,
+          "commit_limit_gib": 42.72
+        },
+        "proc": {
+          "ws_gib": 0.15,
+          "peak_ws_gib": 0.29,
+          "private_gib": 0.4,
+          "page_faults": 187674
+        }
+      }
+    },
+    {
+      "name": "C2_maxram2G_noPLE",
+      "hard_cap_mib": null,
+      "post_trim": false,
+      "turns": [
+        {
+          "id": "T1_simple",
+          "elapsed_s": 31.01,
+          "prompt_tok": 57,
+          "cached_tok": 0,
+          "out_tok": 1024,
+          "tok_s": 59.6,
+          "pp_s": 54.2,
+          "before_trim_sys": {
+            "ram_used_gib": 23.33,
+            "ram_avail_gib": 8.38,
+            "ram_pct": 73.6,
+            "sys_cache_gib": 8.45,
+            "commit_gib": 39.62,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 10.05,
+            "peak_ws_gib": 10.11,
+            "private_gib": 11.23,
+            "page_faults": 5570453
+          }
+        },
+        {
+          "id": "T2_calc_gis",
+          "elapsed_s": 16.83,
+          "prompt_tok": 140,
+          "cached_tok": 53,
+          "out_tok": 1024,
+          "tok_s": 63.8,
+          "pp_s": 112.9,
+          "before_trim_sys": {
+            "ram_used_gib": 25.53,
+            "ram_avail_gib": 6.18,
+            "ram_pct": 80.5,
+            "sys_cache_gib": 6.25,
+            "commit_gib": 39.55,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 12.2,
+            "peak_ws_gib": 12.26,
+            "private_gib": 11.31,
+            "page_faults": 6454657
+          }
+        },
+        {
+          "id": "T3_code_short",
+          "elapsed_s": 14.87,
+          "prompt_tok": 194,
+          "cached_tok": 136,
+          "out_tok": 921,
+          "tok_s": 65.4,
+          "pp_s": 76.4,
+          "before_trim_sys": {
+            "ram_used_gib": 27.65,
+            "ram_avail_gib": 4.06,
+            "ram_pct": 87.2,
+            "sys_cache_gib": 4.14,
+            "commit_gib": 39.7,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 14.02,
+            "peak_ws_gib": 14.08,
+            "private_gib": 11.38,
+            "page_faults": 7201625
+          }
+        }
+      ],
+      "after_boot": {
+        "sys": {
+          "ram_used_gib": 13.87,
+          "ram_avail_gib": 17.84,
+          "ram_pct": 43.7,
+          "sys_cache_gib": 17.15,
+          "commit_gib": 28.69,
+          "commit_limit_gib": 42.72
+        },
+        "proc": {
+          "ws_gib": 0.14,
+          "peak_ws_gib": 0.29,
+          "private_gib": 0.4,
+          "page_faults": 186735
+        }
+      }
+    },
+    {
+      "name": "C3_post_turn_trim",
+      "hard_cap_mib": null,
+      "post_trim": true,
+      "turns": [
+        {
+          "id": "T1_simple",
+          "elapsed_s": 32.16,
+          "prompt_tok": 57,
+          "cached_tok": 0,
+          "out_tok": 1024,
+          "tok_s": 62.4,
+          "pp_s": 54.1,
+          "before_trim_sys": {
+            "ram_used_gib": 24.17,
+            "ram_avail_gib": 7.54,
+            "ram_pct": 76.2,
+            "sys_cache_gib": 7.66,
+            "commit_gib": 40.03,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 9.96,
+            "peak_ws_gib": 10.02,
+            "private_gib": 11.23,
+            "page_faults": 5530151
+          },
+          "trim_ok": true,
+          "after_trim_sys": {
+            "ram_used_gib": 14.48,
+            "ram_avail_gib": 17.23,
+            "ram_pct": 45.7,
+            "sys_cache_gib": 17.33,
+            "commit_gib": 39.98,
+            "commit_limit_gib": 42.72
+          },
+          "after_trim_proc": {
+            "ws_gib": 0.01,
+            "peak_ws_gib": 10.02,
+            "private_gib": 11.23,
+            "page_faults": 5530496
+          }
+        },
+        {
+          "id": "T2_calc_gis",
+          "elapsed_s": 18.14,
+          "prompt_tok": 140,
+          "cached_tok": 53,
+          "out_tok": 1024,
+          "tok_s": 59.9,
+          "pp_s": 84.7,
+          "before_trim_sys": {
+            "ram_used_gib": 23.8,
+            "ram_avail_gib": 7.91,
+            "ram_pct": 75.1,
+            "sys_cache_gib": 8.05,
+            "commit_gib": 40.34,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 9.26,
+            "peak_ws_gib": 10.02,
+            "private_gib": 11.31,
+            "page_faults": 8285664
+          },
+          "trim_ok": true,
+          "after_trim_sys": {
+            "ram_used_gib": 14.8,
+            "ram_avail_gib": 16.91,
+            "ram_pct": 46.7,
+            "sys_cache_gib": 17.08,
+            "commit_gib": 40.36,
+            "commit_limit_gib": 42.72
+          },
+          "after_trim_proc": {
+            "ws_gib": 0.01,
+            "peak_ws_gib": 10.02,
+            "private_gib": 11.31,
+            "page_faults": 8286010
+          }
+        },
+        {
+          "id": "T3_code_short",
+          "elapsed_s": 15.89,
+          "prompt_tok": 194,
+          "cached_tok": 136,
+          "out_tok": 827,
+          "tok_s": 55.9,
+          "pp_s": 54.9,
+          "before_trim_sys": {
+            "ram_used_gib": 23.92,
+            "ram_avail_gib": 7.79,
+            "ram_pct": 75.4,
+            "sys_cache_gib": 7.92,
+            "commit_gib": 39.83,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 9.56,
+            "peak_ws_gib": 10.02,
+            "private_gib": 11.38,
+            "page_faults": 11054106
+          },
+          "trim_ok": true,
+          "after_trim_sys": {
+            "ram_used_gib": 14.52,
+            "ram_avail_gib": 17.19,
+            "ram_pct": 45.8,
+            "sys_cache_gib": 17.25,
+            "commit_gib": 39.79,
+            "commit_limit_gib": 42.72
+          },
+          "after_trim_proc": {
+            "ws_gib": 0.02,
+            "peak_ws_gib": 10.02,
+            "private_gib": 11.38,
+            "page_faults": 11054279
+          }
+        }
+      ],
+      "after_boot": {
+        "sys": {
+          "ram_used_gib": 14.24,
+          "ram_avail_gib": 17.47,
+          "ram_pct": 44.9,
+          "sys_cache_gib": 17.57,
+          "commit_gib": 29.26,
+          "commit_limit_gib": 42.72
+        },
+        "proc": {
+          "ws_gib": 0.18,
+          "peak_ws_gib": 0.18,
+          "private_gib": 0.32,
+          "page_faults": 72404
+        }
+      }
+    },
+    {
+      "name": "C4_hard_ws_cap_4GiB",
+      "hard_cap_mib": 4096,
+      "post_trim": false,
+      "turns": [
+        {
+          "id": "T1_simple",
+          "elapsed_s": 29.93,
+          "prompt_tok": 57,
+          "cached_tok": 0,
+          "out_tok": 1024,
+          "tok_s": 57.2,
+          "pp_s": 52.9,
+          "before_trim_sys": {
+            "ram_used_gib": 24.55,
+            "ram_avail_gib": 7.16,
+            "ram_pct": 77.4,
+            "sys_cache_gib": 7.3,
+            "commit_gib": 39.41,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 10.22,
+            "peak_ws_gib": 10.28,
+            "private_gib": 11.23,
+            "page_faults": 5622560
+          }
+        },
+        {
+          "id": "T2_calc_gis",
+          "elapsed_s": 16.28,
+          "prompt_tok": 140,
+          "cached_tok": 53,
+          "out_tok": 1024,
+          "tok_s": 66.1,
+          "pp_s": 113.8,
+          "before_trim_sys": {
+            "ram_used_gib": 26.68,
+            "ram_avail_gib": 5.03,
+            "ram_pct": 84.1,
+            "sys_cache_gib": 5.18,
+            "commit_gib": 39.46,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 12.41,
+            "peak_ws_gib": 12.47,
+            "private_gib": 11.3,
+            "page_faults": 6513722
+          }
+        },
+        {
+          "id": "T3_code_short",
+          "elapsed_s": 16.57,
+          "prompt_tok": 194,
+          "cached_tok": 136,
+          "out_tok": 1017,
+          "tok_s": 64.3,
+          "pp_s": 77.4,
+          "before_trim_sys": {
+            "ram_used_gib": 28.29,
+            "ram_avail_gib": 3.42,
+            "ram_pct": 89.2,
+            "sys_cache_gib": 3.15,
+            "commit_gib": 39.53,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 14.34,
+            "peak_ws_gib": 14.4,
+            "private_gib": 11.37,
+            "page_faults": 7320548
+          }
+        }
+      ],
+      "cap_result": {
+        "ok": true,
+        "err": 0
+      },
+      "after_boot": {
+        "sys": {
+          "ram_used_gib": 14.02,
+          "ram_avail_gib": 17.69,
+          "ram_pct": 44.2,
+          "sys_cache_gib": 16.86,
+          "commit_gib": 28.75,
+          "commit_limit_gib": 42.72
+        },
+        "proc": {
+          "ws_gib": 0.12,
+          "peak_ws_gib": 0.29,
+          "private_gib": 0.38,
+          "page_faults": 176343
+        }
+      }
+    },
+    {
+      "name": "C5_hard_ws_cap_6GiB",
+      "hard_cap_mib": 6144,
+      "post_trim": false,
+      "turns": [
+        {
+          "id": "T1_simple",
+          "elapsed_s": 29.61,
+          "prompt_tok": 57,
+          "cached_tok": 0,
+          "out_tok": 1024,
+          "tok_s": 64.5,
+          "pp_s": 48.6,
+          "before_trim_sys": {
+            "ram_used_gib": 23.75,
+            "ram_avail_gib": 7.96,
+            "ram_pct": 74.9,
+            "sys_cache_gib": 7.99,
+            "commit_gib": 39.69,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 9.61,
+            "peak_ws_gib": 9.67,
+            "private_gib": 11.23,
+            "page_faults": 5444285
+          }
+        },
+        {
+          "id": "T2_calc_gis",
+          "elapsed_s": 17.15,
+          "prompt_tok": 140,
+          "cached_tok": 53,
+          "out_tok": 1024,
+          "tok_s": 62.9,
+          "pp_s": 102.8,
+          "before_trim_sys": {
+            "ram_used_gib": 25.98,
+            "ram_avail_gib": 5.73,
+            "ram_pct": 81.9,
+            "sys_cache_gib": 5.88,
+            "commit_gib": 39.64,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 11.91,
+            "peak_ws_gib": 11.96,
+            "private_gib": 11.3,
+            "page_faults": 6371421
+          }
+        },
+        {
+          "id": "T3_code_short",
+          "elapsed_s": 8.72,
+          "prompt_tok": 194,
+          "cached_tok": 136,
+          "out_tok": 465,
+          "tok_s": 58.2,
+          "pp_s": 80.3,
+          "before_trim_sys": {
+            "ram_used_gib": 27.18,
+            "ram_avail_gib": 4.53,
+            "ram_pct": 85.7,
+            "sys_cache_gib": 4.67,
+            "commit_gib": 39.64,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 13.18,
+            "peak_ws_gib": 13.24,
+            "private_gib": 11.38,
+            "page_faults": 6859356
+          }
+        }
+      ],
+      "cap_result": {
+        "ok": true,
+        "err": 0
+      },
+      "after_boot": {
+        "sys": {
+          "ram_used_gib": 13.92,
+          "ram_avail_gib": 17.79,
+          "ram_pct": 43.9,
+          "sys_cache_gib": 17.2,
+          "commit_gib": 28.79,
+          "commit_limit_gib": 42.72
+        },
+        "proc": {
+          "ws_gib": 0.26,
+          "peak_ws_gib": 0.29,
+          "private_gib": 0.52,
+          "page_faults": 167058
+        }
+      }
+    },
+    {
+      "name": "C6_ctx64K_baseline",
+      "hard_cap_mib": null,
+      "post_trim": false,
+      "turns": [
+        {
+          "id": "T1_simple",
+          "elapsed_s": 31.74,
+          "prompt_tok": 57,
+          "cached_tok": 0,
+          "out_tok": 1024,
+          "tok_s": 66.4,
+          "pp_s": 51.4,
+          "before_trim_sys": {
+            "ram_used_gib": 23.21,
+            "ram_avail_gib": 8.5,
+            "ram_pct": 73.2,
+            "sys_cache_gib": 8.65,
+            "commit_gib": 39.91,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 9.1,
+            "peak_ws_gib": 9.66,
+            "private_gib": 11.23,
+            "page_faults": 5434396
+          }
+        },
+        {
+          "id": "T2_calc_gis",
+          "elapsed_s": 17.22,
+          "prompt_tok": 140,
+          "cached_tok": 53,
+          "out_tok": 1024,
+          "tok_s": 62.5,
+          "pp_s": 107.1,
+          "before_trim_sys": {
+            "ram_used_gib": 25.66,
+            "ram_avail_gib": 6.05,
+            "ram_pct": 80.9,
+            "sys_cache_gib": 6.19,
+            "commit_gib": 39.79,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 11.66,
+            "peak_ws_gib": 11.71,
+            "private_gib": 11.31,
+            "page_faults": 6428388
+          }
+        },
+        {
+          "id": "T3_code_short",
+          "elapsed_s": 9.95,
+          "prompt_tok": 194,
+          "cached_tok": 136,
+          "out_tok": 621,
+          "tok_s": 67.3,
+          "pp_s": 84.4,
+          "before_trim_sys": {
+            "ram_used_gib": 27.28,
+            "ram_avail_gib": 4.43,
+            "ram_pct": 86.0,
+            "sys_cache_gib": 4.56,
+            "commit_gib": 39.89,
+            "commit_limit_gib": 42.72
+          },
+          "before_trim_proc": {
+            "ws_gib": 13.09,
+            "peak_ws_gib": 13.15,
+            "private_gib": 11.38,
+            "page_faults": 6990643
+          }
+        }
+      ],
+      "after_boot": {
+        "sys": {
+          "ram_used_gib": 13.93,
+          "ram_avail_gib": 17.78,
+          "ram_pct": 43.9,
+          "sys_cache_gib": 17.43,
+          "commit_gib": 28.67,
+          "commit_limit_gib": 42.72
+        },
+        "proc": {
+          "ws_gib": 0.14,
+          "peak_ws_gib": 0.29,
+          "private_gib": 0.4,
+          "page_faults": 185896
+        }
+      }
+    }
+  ]
+}

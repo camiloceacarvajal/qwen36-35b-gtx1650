@@ -1,0 +1,623 @@
+{
+  "sub_D_polling": {
+    "subprocess_ms": 394.73,
+    "native_ms": 7.112,
+    "speedup_x": 55.5
+  },
+  "sub_A_engine_matrix": [
+    {
+      "name": "M0_current_2048_m512_c256",
+      "flags": [
+        "--chunk",
+        "2048",
+        "--vram-margin",
+        "512",
+        "--cache-ram",
+        "256",
+        "--ram-margin",
+        "8192",
+        "--threads",
+        "8"
+      ],
+      "low_prio": false,
+      "ok": true,
+      "boot_s": 0.54,
+      "gpu_mem": "3971 MB for weights and state (KV 720 MB for 131072 tokens, prefill 629 MB); plus 4038 of 10496 experts on the GPU in 6605 MB",
+      "experts": 4038,
+      "t1_pp_s": 557.8,
+      "t1_tok_s": 70.0,
+      "t1_s": 52.02,
+      "t1_p": 9559,
+      "t2_tok_s": 64.8,
+      "t2_s": 3.14,
+      "t2_cache_pct": 94.9,
+      "t3_compact_tok_s": 68.5,
+      "t3_compact_s": 3.51,
+      "t3_compact_cached": 3092,
+      "t3_compact_p": 3169,
+      "t3_compact_cache_pct": 97.6,
+      "peaks": {
+        "peak_ram_pct": 90.2,
+        "min_ram_avail_gb": 3.11,
+        "min_commit_free_gb": 1.71,
+        "peak_ws_gb": 12.77,
+        "peak_priv_gb": 11.46,
+        "peak_vram_mib": 11005,
+        "peak_temp_c": 70,
+        "watchdog_trims": 0
+      },
+      "after_trim": {
+        "sys": {
+          "ram_used_gb": 16.18,
+          "ram_avail_gb": 15.53,
+          "ram_pct": 51.0,
+          "commit_free_gb": 1.8,
+          "commit_tot_gb": 42.72
+        },
+        "proc": {
+          "ws_gb": 0.0,
+          "priv_gb": 11.38
+        }
+      }
+    },
+    {
+      "name": "M1_chunk_dynamic",
+      "flags": [
+        "--chunk",
+        "dynamic",
+        "--vram-margin",
+        "512",
+        "--cache-ram",
+        "256",
+        "--ram-margin",
+        "8192",
+        "--threads",
+        "8"
+      ],
+      "low_prio": false,
+      "ok": true,
+      "boot_s": 0.53,
+      "gpu_mem": "9499 MB for weights and state (KV 720 MB for 131072 tokens, prefill 165 MB); plus 3556 of 10496 experts on the GPU in 5816 MB",
+      "experts": 3556,
+      "t1_pp_s": 597.4,
+      "t1_tok_s": 64.7,
+      "t1_s": 56.51,
+      "t1_p": 9559,
+      "t2_tok_s": 61.0,
+      "t2_s": 3.7,
+      "t2_cache_pct": 94.6,
+      "t3_compact_tok_s": 58.2,
+      "t3_compact_s": 3.28,
+      "t3_compact_cached": 3092,
+      "t3_compact_p": 3169,
+      "t3_compact_cache_pct": 97.6,
+      "peaks": {
+        "peak_ram_pct": 98.0,
+        "min_ram_avail_gb": 0.65,
+        "min_commit_free_gb": 0.36,
+        "peak_ws_gb": 20.56,
+        "peak_priv_gb": 14.65,
+        "peak_vram_mib": 10027,
+        "peak_temp_c": 75,
+        "watchdog_trims": 0
+      },
+      "after_trim": {
+        "sys": {
+          "ram_used_gb": 14.73,
+          "ram_avail_gb": 16.98,
+          "ram_pct": 46.4,
+          "commit_free_gb": 1.35,
+          "commit_tot_gb": 45.22
+        },
+        "proc": {
+          "ws_gb": 0.0,
+          "priv_gb": 14.49
+        }
+      }
+    },
+    {
+      "name": "M2_chunk_1024",
+      "flags": [
+        "--chunk",
+        "1024",
+        "--vram-margin",
+        "512",
+        "--cache-ram",
+        "256",
+        "--ram-margin",
+        "8192",
+        "--threads",
+        "8"
+      ],
+      "low_prio": false,
+      "ok": true,
+      "boot_s": 0.55,
+      "gpu_mem": "3694 MB for weights and state (KV 720 MB for 131072 tokens, prefill 364 MB); plus 4212 of 10496 experts on the GPU in 6889 MB",
+      "experts": 4212,
+      "t1_pp_s": 641.3,
+      "t1_tok_s": 75.4,
+      "t1_s": 38.76,
+      "t1_p": 9559,
+      "t2_tok_s": 69.1,
+      "t2_s": 3.58,
+      "t2_cache_pct": 95.3,
+      "t3_compact_tok_s": 68.0,
+      "t3_compact_s": 2.74,
+      "t3_compact_cached": 3092,
+      "t3_compact_p": 3169,
+      "t3_compact_cache_pct": 97.6,
+      "peaks": {
+        "peak_ram_pct": 75.6,
+        "min_ram_avail_gb": 7.74,
+        "min_commit_free_gb": 2.45,
+        "peak_ws_gb": 12.65,
+        "peak_priv_gb": 11.42,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 79,
+        "watchdog_trims": 0
+      },
+      "after_trim": {
+        "sys": {
+          "ram_used_gb": 11.99,
+          "ram_avail_gb": 19.72,
+          "ram_pct": 37.8,
+          "commit_free_gb": 2.53,
+          "commit_tot_gb": 43.23
+        },
+        "proc": {
+          "ws_gb": 0.0,
+          "priv_gb": 11.4
+        }
+      }
+    },
+    {
+      "name": "M3_vram_margin_1536",
+      "flags": [
+        "--chunk",
+        "2048",
+        "--vram-margin",
+        "1536",
+        "--cache-ram",
+        "256",
+        "--ram-margin",
+        "8192",
+        "--threads",
+        "8"
+      ],
+      "low_prio": false,
+      "ok": true,
+      "boot_s": 0.52,
+      "gpu_mem": "3971 MB for weights and state (KV 720 MB for 131072 tokens, prefill 629 MB); plus 3413 of 10496 experts on the GPU in 5582 MB",
+      "experts": 3413,
+      "t1_pp_s": 808.9,
+      "t1_tok_s": 69.4,
+      "t1_s": 34.22,
+      "t1_p": 9559,
+      "t2_tok_s": 66.4,
+      "t2_s": 5.66,
+      "t2_cache_pct": 94.6,
+      "t3_compact_tok_s": 68.2,
+      "t3_compact_s": 4.85,
+      "t3_compact_cached": 3092,
+      "t3_compact_p": 3169,
+      "t3_compact_cache_pct": 97.6,
+      "peaks": {
+        "peak_ram_pct": 82.1,
+        "min_ram_avail_gb": 5.68,
+        "min_commit_free_gb": 3.27,
+        "peak_ws_gb": 13.93,
+        "peak_priv_gb": 10.45,
+        "peak_vram_mib": 9981,
+        "peak_temp_c": 81,
+        "watchdog_trims": 0
+      },
+      "after_trim": {
+        "sys": {
+          "ram_used_gb": 13.0,
+          "ram_avail_gb": 18.72,
+          "ram_pct": 41.0,
+          "commit_free_gb": 3.53,
+          "commit_tot_gb": 43.23
+        },
+        "proc": {
+          "ws_gb": 0.52,
+          "priv_gb": 10.37
+        }
+      }
+    },
+    {
+      "name": "M4_vram_margin_2560",
+      "flags": [
+        "--chunk",
+        "2048",
+        "--vram-margin",
+        "2560",
+        "--cache-ram",
+        "256",
+        "--ram-margin",
+        "8192",
+        "--threads",
+        "8"
+      ],
+      "low_prio": false,
+      "ok": true,
+      "boot_s": 0.53,
+      "gpu_mem": "3971 MB for weights and state (KV 720 MB for 131072 tokens, prefill 629 MB); plus 2788 of 10496 experts on the GPU in 4560 MB",
+      "experts": 2788,
+      "t1_pp_s": 658.1,
+      "t1_tok_s": 69.4,
+      "t1_s": 37.13,
+      "t1_p": 9559,
+      "t2_tok_s": 59.4,
+      "t2_s": 4.93,
+      "t2_cache_pct": 95.3,
+      "t3_compact_tok_s": 56.7,
+      "t3_compact_s": 3.24,
+      "t3_compact_cached": 3092,
+      "t3_compact_p": 3169,
+      "t3_compact_cache_pct": 97.6,
+      "peaks": {
+        "peak_ram_pct": 88.1,
+        "min_ram_avail_gb": 3.77,
+        "min_commit_free_gb": 4.38,
+        "peak_ws_gb": 15.65,
+        "peak_priv_gb": 9.42,
+        "peak_vram_mib": 8975,
+        "peak_temp_c": 82,
+        "watchdog_trims": 0
+      },
+      "after_trim": {
+        "sys": {
+          "ram_used_gb": 12.85,
+          "ram_avail_gb": 18.86,
+          "ram_pct": 40.5,
+          "commit_free_gb": 4.57,
+          "commit_tot_gb": 43.23
+        },
+        "proc": {
+          "ws_gb": 0.1,
+          "priv_gb": 9.39
+        }
+      }
+    },
+    {
+      "name": "M5_cache_ram_0",
+      "flags": [
+        "--chunk",
+        "2048",
+        "--vram-margin",
+        "512",
+        "--cache-ram",
+        "0",
+        "--ram-margin",
+        "8192",
+        "--threads",
+        "8"
+      ],
+      "low_prio": false,
+      "ok": true,
+      "boot_s": 0.54,
+      "gpu_mem": "3971 MB for weights and state (KV 720 MB for 131072 tokens, prefill 629 MB); plus 4038 of 10496 experts on the GPU in 6605 MB",
+      "experts": 4038,
+      "t1_pp_s": 740.7,
+      "t1_tok_s": 71.7,
+      "t1_s": 25.46,
+      "t1_p": 9559,
+      "t2_tok_s": 64.3,
+      "t2_s": 9.51,
+      "t2_cache_pct": 99.4,
+      "t3_compact_tok_s": 73.8,
+      "t3_compact_s": 7.22,
+      "t3_compact_cached": 0,
+      "t3_compact_p": 3169,
+      "t3_compact_cache_pct": 0.0,
+      "peaks": {
+        "peak_ram_pct": 78.4,
+        "min_ram_avail_gb": 6.85,
+        "min_commit_free_gb": 2.59,
+        "peak_ws_gb": 12.26,
+        "peak_priv_gb": 11.2,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 82,
+        "watchdog_trims": 0
+      },
+      "after_trim": {
+        "sys": {
+          "ram_used_gb": 13.59,
+          "ram_avail_gb": 18.12,
+          "ram_pct": 42.9,
+          "commit_free_gb": 2.88,
+          "commit_tot_gb": 43.23
+        },
+        "proc": {
+          "ws_gb": 0.27,
+          "priv_gb": 11.18
+        }
+      }
+    },
+    {
+      "name": "M6_threads6_below_normal",
+      "flags": [
+        "--chunk",
+        "2048",
+        "--vram-margin",
+        "512",
+        "--cache-ram",
+        "256",
+        "--ram-margin",
+        "8192",
+        "--threads",
+        "6"
+      ],
+      "low_prio": true,
+      "ok": true,
+      "boot_s": 0.59,
+      "gpu_mem": "3971 MB for weights and state (KV 720 MB for 131072 tokens, prefill 629 MB); plus 4038 of 10496 experts on the GPU in 6605 MB",
+      "experts": 4038,
+      "t1_pp_s": 574.9,
+      "t1_tok_s": 71.6,
+      "t1_s": 38.84,
+      "t1_p": 9559,
+      "t2_tok_s": 66.0,
+      "t2_s": 7.83,
+      "t2_cache_pct": 99.0,
+      "t3_compact_tok_s": 65.6,
+      "t3_compact_s": 3.17,
+      "t3_compact_cached": 3092,
+      "t3_compact_p": 3169,
+      "t3_compact_cache_pct": 97.6,
+      "peaks": {
+        "peak_ram_pct": 81.8,
+        "min_ram_avail_gb": 5.76,
+        "min_commit_free_gb": 2.49,
+        "peak_ws_gb": 12.53,
+        "peak_priv_gb": 11.43,
+        "peak_vram_mib": 11005,
+        "peak_temp_c": 80,
+        "watchdog_trims": 0
+      },
+      "after_trim": {
+        "sys": {
+          "ram_used_gb": 14.37,
+          "ram_avail_gb": 17.34,
+          "ram_pct": 45.3,
+          "commit_free_gb": 2.51,
+          "commit_tot_gb": 43.23
+        },
+        "proc": {
+          "ws_gb": 0.19,
+          "priv_gb": 11.37
+        }
+      }
+    }
+  ],
+  "sub_B_speculative": [
+    {
+      "name": "S0_mtp2_only",
+      "ok": true,
+      "data_exact": false,
+      "tok_s": 68.8,
+      "pp_s": 543.8,
+      "out_tok": 818,
+      "elapsed_s": 41.99,
+      "peaks": {
+        "peak_ram_pct": 82.4,
+        "min_ram_avail_gb": 5.6,
+        "min_commit_free_gb": 2.6,
+        "peak_ws_gb": 12.4,
+        "peak_priv_gb": 11.33,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 80,
+        "watchdog_trims": 0
+      }
+    },
+    {
+      "name": "S1_mtp2_suffix",
+      "ok": true,
+      "data_exact": false,
+      "tok_s": 69.4,
+      "pp_s": 666.2,
+      "out_tok": 1134,
+      "elapsed_s": 41.62,
+      "peaks": {
+        "peak_ram_pct": 83.3,
+        "min_ram_avail_gb": 5.29,
+        "min_commit_free_gb": 2.73,
+        "peak_ws_gb": 13.14,
+        "peak_priv_gb": 11.33,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 81,
+        "watchdog_trims": 0
+      }
+    },
+    {
+      "name": "S2_mtp2_ngram_cache",
+      "ok": true,
+      "data_exact": true,
+      "tok_s": 73.1,
+      "pp_s": 584.4,
+      "out_tok": 1600,
+      "elapsed_s": 48.15,
+      "peaks": {
+        "peak_ram_pct": 84.7,
+        "min_ram_avail_gb": 4.84,
+        "min_commit_free_gb": 2.99,
+        "peak_ws_gb": 13.39,
+        "peak_priv_gb": 11.37,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 83,
+        "watchdog_trims": 0
+      }
+    }
+  ],
+  "sub_C_midturn_trim": [
+    {
+      "name": "W0_end_only",
+      "per_step": false,
+      "watchdog_s": null,
+      "ok": true,
+      "total_s": 79.5,
+      "avg_tok_s": 72.8,
+      "steps": [
+        {
+          "s": 56.54,
+          "tg": 69.6,
+          "pp": 768.8
+        },
+        {
+          "s": 6.66,
+          "tg": 74.7,
+          "c": 20667
+        },
+        {
+          "s": 14.48,
+          "tg": 74.2,
+          "c": 21079
+        }
+      ],
+      "peaks": {
+        "peak_ram_pct": 88.1,
+        "min_ram_avail_gb": 3.78,
+        "min_commit_free_gb": 3.09,
+        "peak_ws_gb": 14.12,
+        "peak_priv_gb": 11.42,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 87,
+        "watchdog_trims": 0
+      },
+      "after_sys": {
+        "ram_used_gb": 14.26,
+        "ram_avail_gb": 17.45,
+        "ram_pct": 45.0,
+        "commit_free_gb": 3.25,
+        "commit_tot_gb": 43.23
+      }
+    },
+    {
+      "name": "W1_per_step",
+      "per_step": true,
+      "watchdog_s": null,
+      "ok": true,
+      "total_s": 92.1,
+      "avg_tok_s": 66.9,
+      "steps": [
+        {
+          "s": 61.54,
+          "tg": 68.0,
+          "pp": 717.4
+        },
+        {
+          "s": 10.58,
+          "tg": 64.4,
+          "c": 20667
+        },
+        {
+          "s": 16.24,
+          "tg": 68.3,
+          "c": 21080
+        }
+      ],
+      "peaks": {
+        "peak_ram_pct": 89.5,
+        "min_ram_avail_gb": 3.34,
+        "min_commit_free_gb": 2.35,
+        "peak_ws_gb": 13.67,
+        "peak_priv_gb": 11.41,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 87,
+        "watchdog_trims": 0
+      },
+      "after_sys": {
+        "ram_used_gb": 14.58,
+        "ram_avail_gb": 17.13,
+        "ram_pct": 46.0,
+        "commit_free_gb": 2.6,
+        "commit_tot_gb": 43.23
+      }
+    },
+    {
+      "name": "W2_watchdog_6s",
+      "per_step": true,
+      "watchdog_s": 6.0,
+      "ok": true,
+      "total_s": 90.4,
+      "avg_tok_s": 64.9,
+      "steps": [
+        {
+          "s": 66.6,
+          "tg": 65.2,
+          "pp": 645.3
+        },
+        {
+          "s": 5.56,
+          "tg": 64.3,
+          "c": 20667
+        },
+        {
+          "s": 16.72,
+          "tg": 65.1,
+          "c": 21079
+        }
+      ],
+      "peaks": {
+        "peak_ram_pct": 76.2,
+        "min_ram_avail_gb": 7.55,
+        "min_commit_free_gb": 2.5,
+        "peak_ws_gb": 9.65,
+        "peak_priv_gb": 11.54,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 86,
+        "watchdog_trims": 12
+      },
+      "after_sys": {
+        "ram_used_gb": 14.84,
+        "ram_avail_gb": 16.88,
+        "ram_pct": 46.8,
+        "commit_free_gb": 2.72,
+        "commit_tot_gb": 43.23
+      }
+    },
+    {
+      "name": "W3_watchdog_3s",
+      "per_step": true,
+      "watchdog_s": 3.0,
+      "ok": true,
+      "total_s": 96.1,
+      "avg_tok_s": 60.0,
+      "steps": [
+        {
+          "s": 68.23,
+          "tg": 61.4,
+          "pp": 601.0
+        },
+        {
+          "s": 9.39,
+          "tg": 57.1,
+          "c": 20667
+        },
+        {
+          "s": 17.33,
+          "tg": 61.6,
+          "c": 21065
+        }
+      ],
+      "peaks": {
+        "peak_ram_pct": 73.3,
+        "min_ram_avail_gb": 8.47,
+        "min_commit_free_gb": 2.38,
+        "peak_ws_gb": 8.84,
+        "peak_priv_gb": 11.53,
+        "peak_vram_mib": 11023,
+        "peak_temp_c": 86,
+        "watchdog_trims": 25
+      },
+      "after_sys": {
+        "ram_used_gb": 15.18,
+        "ram_avail_gb": 16.53,
+        "ram_pct": 47.9,
+        "commit_free_gb": 2.45,
+        "commit_tot_gb": 43.23
+      }
+    }
+  ]
+}

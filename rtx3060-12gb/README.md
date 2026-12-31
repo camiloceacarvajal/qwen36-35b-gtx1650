@@ -4,7 +4,7 @@ Pruebas realizadas entre el 23 y el 30-12-2026 en un equipo de escritorio Window
 
 > **In English:** Follow-up benchmarks on a Windows 11 desktop (RTX 3060 12 GB `sm_86`, i7-13700, 32 GB single-channel DDR5-5600, 41.6–43.2 GB commit limit).
 > - **Dec 23–29 (`Qwen3.6-35B-A3B-MTP` vs `Inkling-2-Mini`):** `RustingStrata v1.8.8` reached **77.2–92.0 tok/s real decode** on ~7.25K-token runs (`12/12` `suite_es`, `37/57` `PopQA`). Upgrading to **`v1.9.1`** (`--kv q8 --chunk 2048 --mtp 2`, `ctx=24576`) packed **+236 extra MoE experts** into VRAM (`4,007 → 4,243`) and hit **99.0 %** system-prompt caching in live `serve` HTTP (`2.91 s`, **84.2 tok/s** decode; note that the `bench` `84.4 tok/s` run stopped early at ~56–78 of 512 tokens, see warning below).
-> - **Dec 30 (`Qwen4-35B-A3B` Dynamic v3.5 at `128K` + Windows 11 resource optimization):** Across a **2-hour paired duel (`190` tests per model, `380` runs)** at `ctx=131072 --kv q4`, **`UD-IQ4_XS` (`29.84 GiB`)** beat **`UD-Q4_K_XL` (`34.10 GiB`)** globally (`114/190` vs `110/190`, `9–5` solo wins, `9/12` vs `6/12` on executable Python unit tests, `24/40` vs `21/40` on `SmallMath-40`, `6/6` `100 %` 5-needle recall up to `103K` tokens), packed **`+946` more GPU experts** (`4,038` vs `3,092`), and ran **`+24–43 %` faster** (`pp8K 1,377/113.9` vs `967/86.0`, `pp64K 980/100.6` vs `790/75.1`). Fine-tuning **`RustingStrata v1.9.1`** (`--chunk 1024 --vram-margin 1024 --cache-ram 128 --prefill-cpu --spec-type suffix,ngram-cache --spec-draft-n-max 8 --ram-margin 8192 --auto-unload 1800` + `STRATA_PRELOAD_PLE=0`) paired with Windows `EmptyWorkingSet` (no admin required) and 3-tier `POST /v1/vram` auto-idle dropped idle/inter-turn system RAM from **`97.3 %` (`0.9 GB` free) down to `43.1–49.9 %` (`15.9–18.0 GB` free)** while keeping `128K` context, `12/12` `suite_es`, `2.16 s` follow-ups (`99.1 %` cache hit), and `2.84 s` VRAM wake-up preserving **`98.0 %` KV-cache**.
+> - **Dec 30–31 (`Qwen4-35B-A3B` Dynamic v3.5 at `128K` + Windows 11 resource optimization):** Across a **2-hour paired duel (`190` tests per model, `380` runs)** at `ctx=131072 --kv q4`, **`UD-IQ4_XS` (`29.84 GiB`)** tied **`UD-Q4_K_XL` (`34.10 GiB`)** statistically on overall accuracy (`114/190` vs `110/190`, `9–5` solo wins, McNemar `p = 0.424`; `9/12` vs `6/12` on executable Python, `24/40` vs `21/40` on `SmallMath-40`, `64/120` vs `66/120` on strict `PopQA-120`, `6/6` `100 %` 5-needle recall up to `103K` tokens), while packing **`+946` more GPU experts** (`4,038` vs `3,092`) and running **`+24–43 %` faster** in `bench` (`pp8K 1,377/113.9` vs `967/86.0`, `pp64K 980/100.6` vs `790/75.1`; `UD-Q4_K_XL` is `19–30 %` slower). With the final **`RustingStrata v1.9.1`** server flags (`--chunk 1024 --vram-margin 1024 --cache-ram 128 --prefill-cpu --spec-type suffix,ngram-cache --spec-draft-n-max 8 --ram-margin 8192 --auto-unload 1800`), live HTTP `serve` runs reached **~654 tok/s prefill** (16.5K prompt) and **~70–77 tok/s real decode** (verified at `104,498` tokens `5/5` exact with `4.30 s` / `99.9 %` cached follow-up), and pairing with post-turn `EmptyWorkingSet` (which reduced Windows `pagefile.sys` writes **32×**: `35.7 MB` vs `1,143.6 MB` without trim over 10 turns) + 3-tier `POST /v1/vram` auto-idle dropped idle/inter-turn system RAM from **`97.3 %` (`0.9 GB` free) to `43.1–49.9 %` (`15.9–18.0 GB` free)** with `2.84 s` VRAM wake-up preserving **`98.0 %` KV-cache**.
 
 ## El PC
 
@@ -32,11 +32,15 @@ Pruebas realizadas entre el 23 y el 30-12-2026 en un equipo de escritorio Window
 
 ## Actualización 30-12-2026: `Qwen4-35B-A3B` (`UD-IQ4_XS` vs `UD-Q4_K_XL`), contexto `128K` y optimización de recursos en Windows 11
 
-### 1. Barrido de contexto (`24K → 64K → 128K`) y cuantización de caché KV (`RustingStrata v1.9.1`)
+### 1. Velocidad real en `serve`, barrido de contexto (`24K → 64K → 128K`) y caché KV (`RustingStrata v1.9.1`)
 
-Con la actualización *Unsloth Dynamic v3.5* (28-12-2026) y `RustingStrata v1.9.1` (`--chunk 2048 --mtp 2 --cache-ram 512`), se evaluó la matriz completa de caché KV (`q8`, asimétrica `--k q8 --v q4`, `q4` y `turbo4`) en `RTX 3060 12 GB`:
+En carga real de servidor HTTP (`/v1/chat/completions`, sin texto repetitivo artificial) con `UD-IQ4_XS` a `128K`:
+- Con el ajuste final recomendado (`--chunk 1024 --vram-margin 1024 --prefill-cpu --spec-type suffix,ngram-cache --spec-draft-n-max 8 --cache-ram 128`): **`654,0 tok/s` leyendo** en un prompt de `16,5K` tokens y **`~70–77 tok/s` escribiendo** en sesiones limpias (`72,2 tok/s` media en `suite_es 12/12`; `77,1 tok/s` en seguimiento `22K` en `2,16 s` con `99,1 %` caché; en la repetición a `104.498` tokens bajo escritorio cargado al `52 %` de CPU, obtuvo `5/5` exacto a `448 pp/s` y `40,2 tg/s`, con seguimiento de `4,30 s` / `99,9 %` caché).
+- En la serie previa con `--chunk 2048 --cache-ram 512`: `UD-IQ4_XS` promedió `72,9 tok/s` (`91,1 %` expert hit) frente a `62,8 tok/s` en `UD-Q4_K_XL` (`85,3 %` expert hit), y en la prueba de 5 agujas dispersas (`42,6K`, `87,6K`, `103,3K`) acertó **`100 %`** (`4,60 s` a `83,2 tok/s` en seguimiento `103K` con `99,2 %` caché).
 
-| Modelo + Contexto + KV | VRAM KV | Expertos GPU (`hit %`) | `pp 8192` (`pp` / `tg`) | `pp 32768` (`pp` / `tg`) | `pp 65536` (`pp` / `tg`) | Observación |
+Para dimensionar la caché KV (`24K → 64K → 128K`), se corrió además `strata bench` (texto repetitivo con MTP `100 %`) usando `--chunk 2048 --mtp 2 --cache-ram 512`:
+
+| Modelo + Contexto + KV | VRAM KV | Expertos GPU (`hit %`) | `pp 8192` (`pp` / `tg`) | `pp 32768` (`pp` / `tg`) | `pp 65536` (`pp` / `tg`) | Observación (`bench` repetitivo) |
 |---|---:|---:|---:|---:|---:|---|
 | `UD-IQ4_XS` · `24K q8` | `258 MB` | `4.438` (`97,3 %`) | `1.393` / `111,7` | — | — | Base 24K |
 | `UD-IQ4_XS` · `64K q8` | `681 MB` | `4.120` (`96,8 %`) | `1.411` / `109,8` | `1.217` / `105,2` | — | Sólido en 64K |
@@ -45,10 +49,8 @@ Con la actualización *Unsloth Dynamic v3.5* (28-12-2026) y `RustingStrata v1.9.
 | `UD-IQ4_XS` · `128K q8` | `1.361 MB` | `3.608` (`95,6 %`) | `1.349` / `111,1` | `1.185` / `101,5` | — | `-430` expertos vs `q4` |
 | `UD-IQ4_XS` · `128K k=q8/v=q4` | `1.041 MB` | `3.823` (`96,3 %`) | `1.306` / `110,9` | `1.217` / `106,0` | — | `-215` expertos vs `q4` |
 | `UD-IQ4_XS` · `128K turbo4` | `721 MB` | `4.038` (`96,7 %`) | `1.137` / `104,8` | **`734,3`** / `97,3` | — | **−38 % prefill 32K** (misma VRAM que `q4`) |
-| **`UD-IQ4_XS` · `128K q4` (Ganador)** | **`721 MB`** | **`4.038` (`96,5 %`)** | **`1.377` / `113,9`** | **`1.202` / `109,1`** | **`980,5` / `100,6`** | **5,3× contexto y 100 % recuerdo hasta `103K` tok** |
-| `UD-Q4_K_XL` · `128K q4` | `721 MB` | `3.092` (`92,6 %`) | `966,9` / `86,0` | `950,6` / `76,2` | `789,7` / `75,1` | `-946` expertos, **`−24 %` a `−43 %` más lento** |
-
-*Verificación de fidelidad de `--kv q4` a gran escala (`serve` real):* con 5 agujas dispersas (identificadores, coordenadas numéricas, sumas y JSON estricto) a **`42,6K`**, **`87,6K`** y **`103,3K`** tokens, `--kv q4` logró **`100 %` de acierto exacto** en todos los tramos; el turno de seguimiento sobre `103.263` tokens reutilizó `102.413` tokens cacheados (`99,2 %`) y respondió en **`4,60 s` a `83,2 tok/s`**.
+| **`UD-IQ4_XS` · `128K q4` (Ganador)** | **`721 MB`** | **`4.038` (`96,5 %`)** | **`1.377` / `113,9`** | **`1.202` / `109,1`** | **`980,5` / `100,6`** | **5,3× contexto y 100 % recuerdo hasta `104K` tok** |
+| `UD-Q4_K_XL` · `128K q4` | `721 MB` | `3.092` (`92,6 %`) | `966,9` / `86,0` | `950,6` / `76,2` | `789,7` / `75,1` | `-946` expertos, **`19–30 %` más lento** *(el `+24–43 %` es ganancia de `IQ4_XS`)* |
 
 ### 2. Duelo pareado de 2 horas (`190` pruebas por modelo = `380` corridas, `112,45 min`)
 
@@ -63,7 +65,7 @@ Ambos modelos `Qwen4-35B-A3B` corrieron en idénticas condiciones (`RustingStrat
 | **`Agent-12`** (*tool-calling* multi-paso y rechazo) | **`11/12 (92 %)`** `[65; 99]` | **`11/12 (92 %)`** `[65; 99]` | `0–0` (`p = 1,0`) | **`196 s`** vs `260 s` (`−25 %` tiempo, `−20 %` tokens) |
 | **GLOBAL (`190` pruebas pareadas)** | **`114/190 (60 %)` `[53; 67]`** | `110/190 (58 %)` `[51; 65]` | **`9–5`** (`p = 0,424`, empate estadístico) | **`50,1 min`** vs `62,3 min` · RAM libre mín. **`1,21`** vs **`0,48 GiB`** (`98 %`) |
 
-**Conclusión del duelo:** en una RTX 3060 de 12 GB + 32 GB de RAM, **`UD-IQ4_XS` es estrictamente dominante**: empata o supera levemente en precisión global (`114` vs `110`, especialmente en código ejecutable `9/12` vs `6/12` y `SmallMath-40` `24/40` vs `21/40`), ahorra `4,26 GiB` en disco y RAM, aloja **`+946` expertos extra en GPU**, corre **`+24–43 %` más rápido** y evita el estrangulamiento del `98 %` de RAM (`0,48 GiB` libre) de `UD-Q4_K_XL`.
+**Conclusión del duelo:** **empate estadístico en calidad general** (`114/190` vs `110/190`, McNemar `p = 0,424`; en `PopQA-120` estricto ganó levemente `UD-Q4_K_XL` `66` vs `64`, mientras `UD-IQ4_XS` ganó `9/12` vs `6/12` en Python ejecutable y `24/40` vs `21/40` en `SmallMath-40`), **con clara ventaja operativa de `UD-IQ4_XS` en velocidad y memoria**: ahorra `4,26 GiB` en disco y RAM, aloja **`+946` expertos extra en GPU**, corre **`+24–43 %` más rápido** (`UD-Q4_K_XL` es `19–30 %` más lento) y evita el estrangulamiento del `98 %` de RAM (`0,48 GiB` libre) de `UD-Q4_K_XL`.
 
 ### 3. Optimización profunda de RAM, Commit y VRAM en Windows 11 (`32 GB` single-channel)
 
@@ -75,12 +77,12 @@ Se ejecutaron **2 horas de experimentos controlados** (matriz de motor, ablació
 
 | Parámetro | Valor óptimo | Impacto medido en `serve` real |
 |---|---|---|
-| `--chunk 1024` | `1024` *(vs `2048` / `dynamic`)* | *Prefill scratch* `629 → 364 MB`, **`+174` expertos GPU** (`3.720 → 3.905` con margen `1024`), pico RAM `84,0 % → 81,4 %` y **seguimientos `2,2–2,5×` más rápidos** (`2,16–3,10 s` vs `6,52–7,15 s`). |
+| `--chunk 1024` | `1024` *(vs `2048` / `dynamic`)* | *Prefill scratch* `629 → 364 MB`, **`+185` expertos GPU** (`3.720 → 3.905` con margen `1024`; con margen `512` sube `+174`: `4.038 → 4.212`), baja pico RAM `84,0 % → 81,4 %` y evita disparos del *watchdog*. *(Nota: los tiempos `2,16–3,10 s` vs `6,52–7,15 s` anotados antes correspondían a respuestas de distinto largo de tokens.)* |
 | `--vram-margin 1024` | `1024` MiB *(vs `512` / `1536` / `2560`)* | En Windows WDDM el *Commit privado* baja **1:1 con la VRAM reservada** (`11,42 → 10,78 GB`): deja **`1,78 GB` VRAM libre permanente**, `3.905` expertos GPU y `2,6–3,5 GB` Commit libre. |
 | `--cache-ram 128` | `128` MiB *(vs `0` / `256` / `1024`)* | Preserva **`97,6 %` de caché KV tras compactar** el historial ahorrando `896 MB` vs `1024`. Con `0` el reuso cayó a **`0,0 %`**. |
 | `--prefill-cpu` | Activado *(adaptativo, sin `--cpu-frac`)* | Prompt `16,5K`: **`+13,3 %` prefill** (`577,4 → 654,0 tok/s`), **`+3,0 %` decode** (`70,3 → 72,4 tok/s`), **`−3,3 pp` pico RAM** (`89,6 % → 86,3 %`), `12/12` `suite_es`. |
 | `--spec-type suffix,ngram-cache --spec-draft-n-max 8` | Combinado con `--mtp 2` | Mejor velocidad mixta: **`79,1 tok/s`** en extracción literal (`+15 %` vs `68,8` solo MTP) y **`61,4 tok/s`** en prosa libre. |
-| `STRATA_PRELOAD_PLE=0` + `--ram-margin 8192` + `--auto-unload 1800` | Activados | Evita precargar el shard PLE en arranque, protege margen RAM del gobernador y descarga totalmente tras 30 min sin uso. |
+| `--ram-margin 8192` + `--auto-unload 1800` + `STRATA_PRELOAD_PLE=0` | Activados | `--ram-margin 8192` limita la memoria propia del motor (no cuenta el archivo `mmap`), `--auto-unload 1800` descarga GPU/RAM tras 30 min sin chat, y `STRATA_PRELOAD_PLE=0` explicita el valor que `v1.9.1` ya trae apagado por defecto. |
 
 #### B. Liberación de RAM `mmap` en Windows sin permisos de administrador (`EmptyWorkingSet`)
 
@@ -104,6 +106,7 @@ def trim_working_set(pid: int) -> bool:
 
 - **Cuándo llamarlo:** 1) tras completar el *warm-up* de arranque (`WS 8,47 → 0,02–0,11 GB`, RAM `82,2 % → 49,7–55,8 %`), 2) al finalizar cada turno de chat, 3) justo antes de lanzar subprocesos pesados y 4) mediante un *watchdog* solo de emergencia en **`>= 84 %`** de RAM (con `10 s` de *cooldown*).
 - **Resultado verificado:** la RAM en reposo y entre turnos pasó de **`97,3 %` (`0,9 GB` libre)** a **`43,1–49,9 %` (`15,9–18,0 GB` libres)** con `rustingstrata WS = 0,00–0,11 GB`, manteniendo `suite_es 12/12` (`72,2 tok/s`) y seguimiento en contexto de `22K` en **`2,16 s` (`99,1 %` caché KV)**.
+- **Auditoría de escrituras al SSD (`pagefile.sys`, 31-12-2026):** midiendo `Win32_PerfRawData_PerfOS_Memory.PagesOutputPersec` y `Win32_PageFileUsage` en 10 turnos reales idénticos, **con `EmptyWorkingSet`** Windows escribió **`35,74 MB`** (`9.150` páginas; `pagefile` `2.043 → 1.855 MB`, RAM `46,7 → 47,0 %`), frente a **`1.143,64 MB`** (`292.772` páginas; **`32×` más**) **sin `EmptyWorkingSet`** (`pagefile` `1.084 → 2.093 MB`, RAM `83,0 → 96,5 %`, pico `98,2 %`). Como casi todo el *Working Set* recortado son vistas limpias `mmap` del GGUF, devolverlas a *Standby Cache* **evita** que Windows pagine memoria privada modificada por presión de RAM. (Ver [`scripts/vram_idle_y_memoria.py`](scripts/vram_idle_y_memoria.py).)
 
 #### C. Auto-reposo VRAM en 3 niveles (`POST /v1/vram`) y telemetría de cero subprocesos
 
@@ -220,10 +223,12 @@ Tras los hallazgos de [`../qwen4-y-rustingstrata/`](../qwen4-y-rustingstrata/) e
 
 ## Contenido y reproducción
 
-- [`BORRADOR_REPORTE_RUSTINGSTRATA.md`](BORRADOR_REPORTE_RUSTINGSTRATA.md) — reporte técnico reproducible para `RustingStudio/RustingStrata` (bug `/v1/models`, feedback Windows `--ple-rows disk` + `EmptyWorkingSet`, benchmarks `strata.bench.v1` a `24K/64K/128K` y optimización de recursos).
+- [`NOTAS-REVISION-2026-12-30.md`](NOTAS-REVISION-2026-12-30.md) — notas de revisión del 30-12 y respuestas verificadas en vivo (31-12-2026).
+- [`BORRADOR_REPORTE_RUSTINGSTRATA.md`](BORRADOR_REPORTE_RUSTINGSTRATA.md) — reporte técnico reproducible para `RustingStudio/RustingStrata` (feedback Windows `--ple-rows disk` + benchmarks `strata.bench.v1` a `24K/64K/128K` y optimización de recursos).
 - [`datos/velocidad_rtx3060.csv`](datos/velocidad_rtx3060.csv) — `79` filas consolidadas desde las mediciones en `llama.cpp b13663` y `RustingStrata v1.8.8` (incluidas fallidas).
-- [`datos/`](datos/) — JSON crudos de `RustingStrata` (`rs_*.json`, `rs188_ctx24576_*.json`, `rs191_ctx24576_*.json`) y resultados por pregunta (`eval_mtp_resultados.jsonl`, `eval_inkling_resultados.jsonl`, `eval_rs_q36.jsonl`, `eval_rs_tb.jsonl`, `duelo_resultados.jsonl`).
-- [`scripts/arrancar_strata.ps1`](scripts/arrancar_strata.ps1) — lanzador nativo recomendado (`RustingStrata v1.9.1`, `Qwen4-35B-A3B-UD-IQ4_XS`, `ctx=131072`, `--kv q4`, `--chunk 1024`, `--vram-margin 1024`, `--mtp 2`, `--spec-type suffix,ngram-cache --spec-draft-n-max 8`, `--prefill-cpu`, `--cache-ram 128`, `--ram-margin 8192`, `STRATA_PRELOAD_PLE=0`, `--auto-unload 1800`).
+- [`datos/`](datos/) — JSON de `RustingStrata` hasta el 29-12 (`rs_*.json`, `rs188_ctx24576_*.json`, `rs191_ctx24576_*.json`), resultados por pregunta anteriores (`eval_*.jsonl`, `duelo_resultados.jsonl`) y la nueva carpeta [`datos/2026-12-30/`](datos/2026-12-30/) con los `15` `bench` (`24K/64K/128K`), `380` filas saneadas del duelo de 2 h, matrices de RAM/*Commit* y mediciones A.1/A.2/A.5 del 31-12 *(los enunciados con contexto laboral de `Code-12`/`Agent-12`/`Long-128K` se omitieron por privacidad)*.
+- [`scripts/arrancar_strata.ps1`](scripts/arrancar_strata.ps1) — lanzador del servidor `RustingStrata v1.9.1` (`Qwen4-35B-A3B-UD-IQ4_XS`, `ctx=131072`, `--kv q4`, `--chunk 1024`, `--vram-margin 1024`, `--mtp 2`, `--spec-type suffix,ngram-cache --spec-draft-n-max 8`, `--prefill-cpu`, `--cache-ram 128`, `--ram-margin 8192`, `--auto-unload 1800`). No incluye el recorte `EmptyWorkingSet` ni el auto-reposo VRAM de 5 min (disponibles en [`scripts/vram_idle_y_memoria.py`](scripts/vram_idle_y_memoria.py)). Para código preciso, desactivar `presence_penalty`: `.\rtx3060-12gb\scripts\arrancar_strata.ps1 -PresencePenalty 0`.
+- [`scripts/vram_idle_y_memoria.py`](scripts/vram_idle_y_memoria.py) — utilidad en Python para auto-reposo VRAM (`POST /v1/vram`) y recorte `EmptyWorkingSet` en Windows 11.
 - [`scripts/arrancar.ps1`](scripts/arrancar.ps1) — alternativa `llama.cpp b13663` (`-Modo mtp | estable | rapido | cpu-moe | auto`).
 - [`scripts/eval_inteligencia.py`](scripts/eval_inteligencia.py) y [`scripts/eval_duelo.py`](scripts/eval_duelo.py) — suites ejecutadas (requieren bajar `muestra.json` / `hechos.json` aparte y apuntar `--repo-res` a `../prueba-pensar/res`).
 

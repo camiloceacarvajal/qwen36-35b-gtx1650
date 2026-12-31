@@ -1,0 +1,323 @@
+{
+  "bench_matrix": [
+    {
+      "name": "24K_q8_c2048_mtp2",
+      "ctx": 24832,
+      "kv": "q8",
+      "chunk": 2048,
+      "mtp": 2,
+      "rc": 0,
+      "wall_s": 44.9,
+      "gpu_mem": "3257 MB for weights and state (KV 258 MB for 24832 tokens, prefill 629 MB); plus 4438 of 10496 experts on the GPU in 7259 MB",
+      "resident": 4438,
+      "total_exp": 10496,
+      "hit_rate_pct": 97.3,
+      "results": [
+        {
+          "pp": 512,
+          "pp_s": 494.9,
+          "tg_s": 97.5
+        },
+        {
+          "pp": 8192,
+          "pp_s": 1393.2,
+          "tg_s": 111.7
+        },
+        {
+          "pp": 24576,
+          "pp_s": 1312.2,
+          "tg_s": 107.7
+        }
+      ]
+    },
+    {
+      "name": "64K_q8_c2048_mtp2",
+      "ctx": 65664,
+      "kv": "q8",
+      "chunk": 2048,
+      "mtp": 2,
+      "rc": 0,
+      "wall_s": 53.3,
+      "gpu_mem": "3778 MB for weights and state (KV 681 MB for 65664 tokens, prefill 629 MB); plus 4120 of 10496 experts on the GPU in 6739 MB",
+      "resident": 4120,
+      "total_exp": 10496,
+      "hit_rate_pct": 96.8,
+      "results": [
+        {
+          "pp": 512,
+          "pp_s": 477.9,
+          "tg_s": 97.0
+        },
+        {
+          "pp": 8192,
+          "pp_s": 1411.0,
+          "tg_s": 109.8
+        },
+        {
+          "pp": 32768,
+          "pp_s": 1216.8,
+          "tg_s": 105.2
+        }
+      ]
+    },
+    {
+      "name": "64K_q8_c4096_mtp1",
+      "ctx": 65664,
+      "kv": "q8",
+      "chunk": 4096,
+      "mtp": 1,
+      "rc": 0,
+      "wall_s": 50.4,
+      "gpu_mem": "4265 MB for weights and state (KV 681 MB for 65664 tokens, prefill 1160 MB); plus 3802 of 10496 experts on the GPU in 6218 MB",
+      "resident": 3802,
+      "total_exp": 10496,
+      "hit_rate_pct": 96.0,
+      "results": [
+        {
+          "pp": 512,
+          "pp_s": 426.7,
+          "tg_s": 81.9
+        },
+        {
+          "pp": 8192,
+          "pp_s": 1509.7,
+          "tg_s": 92.9
+        },
+        {
+          "pp": 32768,
+          "pp_s": 1320.3,
+          "tg_s": 91.1
+        }
+      ]
+    },
+    {
+      "name": "64K_turbo4_c2048_mtp2",
+      "ctx": 65664,
+      "kv": "turbo4",
+      "chunk": 2048,
+      "mtp": 2,
+      "rc": 0,
+      "wall_s": 241.8,
+      "gpu_mem": "3425 MB for weights and state (KV 361 MB for 65664 tokens, prefill 629 MB); plus 4335 of 10496 experts on the GPU in 7090 MB",
+      "resident": 4335,
+      "total_exp": 10496,
+      "hit_rate_pct": 97.1,
+      "results": [
+        {
+          "pp": 512,
+          "pp_s": 403.8,
+          "tg_s": 84.8
+        },
+        {
+          "pp": 8192,
+          "pp_s": 1178.3,
+          "tg_s": 106.2
+        },
+        {
+          "pp": 32768,
+          "pp_s": 752.6,
+          "tg_s": 97.1
+        }
+      ]
+    },
+    {
+      "name": "128K_q8_c2048_mtp2",
+      "ctx": 131200,
+      "kv": "q8",
+      "chunk": 2048,
+      "mtp": 2,
+      "rc": 0,
+      "wall_s": 51.7,
+      "gpu_mem": "4614 MB for weights and state (KV 1361 MB for 131200 tokens, prefill 629 MB); plus 3608 of 10496 experts on the GPU in 5902 MB",
+      "resident": 3608,
+      "total_exp": 10496,
+      "hit_rate_pct": 95.6,
+      "results": [
+        {
+          "pp": 512,
+          "pp_s": 430.1,
+          "tg_s": 93.5
+        },
+        {
+          "pp": 8192,
+          "pp_s": 1349.3,
+          "tg_s": 111.1
+        },
+        {
+          "pp": 32768,
+          "pp_s": 1185.1,
+          "tg_s": 101.5
+        }
+      ]
+    },
+    {
+      "name": "128K_turbo4_c2048_mtp2",
+      "ctx": 131200,
+      "kv": "turbo4",
+      "chunk": 2048,
+      "mtp": 2,
+      "rc": 0,
+      "wall_s": 69.1,
+      "gpu_mem": "3909 MB for weights and state (KV 721 MB for 131200 tokens, prefill 629 MB); plus 4038 of 10496 experts on the GPU in 6605 MB",
+      "resident": 4038,
+      "total_exp": 10496,
+      "hit_rate_pct": 96.7,
+      "results": [
+        {
+          "pp": 512,
+          "pp_s": 496.5,
+          "tg_s": 88.6
+        },
+        {
+          "pp": 8192,
+          "pp_s": 1137.3,
+          "tg_s": 104.8
+        },
+        {
+          "pp": 32768,
+          "pp_s": 734.3,
+          "tg_s": 97.3
+        }
+      ]
+    },
+    {
+      "name": "128K_q4_c2048_mtp2",
+      "ctx": 131200,
+      "kv": "q4",
+      "chunk": 2048,
+      "mtp": 2,
+      "rc": 0,
+      "wall_s": 200.7,
+      "gpu_mem": "3909 MB for weights and state (KV 721 MB for 131200 tokens, prefill 629 MB); plus 4038 of 10496 experts on the GPU in 6605 MB",
+      "resident": 4038,
+      "total_exp": 10496,
+      "hit_rate_pct": 96.8,
+      "results": [
+        {
+          "pp": 512,
+          "pp_s": 502.6,
+          "tg_s": 97.0
+        },
+        {
+          "pp": 8192,
+          "pp_s": 1404.5,
+          "tg_s": 111.8
+        },
+        {
+          "pp": 32768,
+          "pp_s": 1178.7,
+          "tg_s": 104.2
+        }
+      ]
+    }
+  ],
+  "prompt_cache_test": {
+    "cold_run1": {
+      "elapsed_s": 34.4,
+      "prompt_tok": 1996,
+      "cached_tok": 0,
+      "out_tok": 1200,
+      "tok_s": 62.3,
+      "pp_ms": 4144.5,
+      "reason_len": 1605,
+      "finish": "length"
+    },
+    "disk_files_mb": [
+      [
+        "Qwen4-35B-A3B-UD-IQ4_XS-c2622671ab267ac9.stratapc",
+        373.22
+      ]
+    ],
+    "warm_after_restart": {
+      "elapsed_s": 14.24,
+      "prompt_tok": 1951,
+      "cached_tok": 0,
+      "out_tok": 39,
+      "tok_s": 52.1,
+      "pp_ms": 3793.4,
+      "reason_len": 21,
+      "finish": "stop"
+    }
+  },
+  "vram_lend_test": {
+    "lend_4096": {
+      "http": 200,
+      "resp": {
+        "devices": [
+          {
+            "expert_cache_mib": 3066,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1875,
+            "reserve_mib": 4096,
+            "vram_free_mib": 4104
+          }
+        ],
+        "expert_cache_full_mib": 6738,
+        "expert_cache_mib": 3066,
+        "expert_slots": 1875,
+        "expert_slots_full": 4120,
+        "mapped": false,
+        "reserve_mib": 4096,
+        "status": "ok",
+        "vram_free_mib": 4104
+      }
+    },
+    "restore_default": {
+      "http": 200,
+      "resp": {
+        "devices": [
+          {
+            "expert_cache_mib": 6655,
+            "expert_mapped_mib": 0,
+            "expert_slots": 4069,
+            "reserve_mib": 512,
+            "vram_free_mib": 515
+          }
+        ],
+        "expert_cache_full_mib": 6738,
+        "expert_cache_mib": 6655,
+        "expert_slots": 4069,
+        "expert_slots_full": 4120,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 515
+      }
+    }
+  },
+  "reasoning_effort_test": [
+    {
+      "elapsed_s": 17.89,
+      "prompt_tok": 1972,
+      "cached_tok": 1919,
+      "out_tok": 1130,
+      "tok_s": 68.3,
+      "pp_ms": 1336.7,
+      "reason_len": 2773,
+      "finish": "stop",
+      "label": "budget_640_default"
+    },
+    {
+      "elapsed_s": 7.72,
+      "prompt_tok": 1972,
+      "cached_tok": 0,
+      "out_tok": 323,
+      "tok_s": 69.3,
+      "pp_ms": 3033.3,
+      "reason_len": 370,
+      "finish": "stop",
+      "label": "effort_low_nobudget"
+    },
+    {
+      "elapsed_s": 8.73,
+      "prompt_tok": 1972,
+      "cached_tok": 1968,
+      "out_tok": 589,
+      "tok_s": 70.3,
+      "pp_ms": 327.1,
+      "reason_len": 1005,
+      "finish": "stop",
+      "label": "effort_high_nobudget"
+    }
+  ]
+}

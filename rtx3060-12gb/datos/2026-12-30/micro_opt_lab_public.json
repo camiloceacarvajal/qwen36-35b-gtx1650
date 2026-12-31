@@ -1,0 +1,186 @@
+{
+  "exp1_prefill_cpu": [
+    {
+      "name": "P0_gpu_only",
+      "ok": true,
+      "pp": 577.4,
+      "tg": 70.3,
+      "s": 35.58,
+      "p": 16526,
+      "out": 485,
+      "ws": {
+        "ws_gb": 11.16,
+        "priv_gb": 10.77
+      },
+      "sys": {
+        "ram_pct": 89.6,
+        "avail_gb": 3.3,
+        "com_free_gb": 2.89
+      }
+    },
+    {
+      "name": "P1_prefill_auto",
+      "ok": true,
+      "pp": 654.0,
+      "tg": 72.4,
+      "s": 33.99,
+      "p": 16526,
+      "out": 507,
+      "ws": {
+        "ws_gb": 11.49,
+        "priv_gb": 10.78
+      },
+      "sys": {
+        "ram_pct": 86.3,
+        "avail_gb": 4.35,
+        "com_free_gb": 3.09
+      }
+    },
+    {
+      "name": "P2_prefill_0.3",
+      "ok": true,
+      "pp": 504.7,
+      "tg": 71.9,
+      "s": 45.46,
+      "p": 16526,
+      "out": 847,
+      "ws": {
+        "ws_gb": 12.07,
+        "priv_gb": 10.8
+      },
+      "sys": {
+        "ram_pct": 87.6,
+        "avail_gb": 3.93,
+        "com_free_gb": 2.98
+      }
+    },
+    {
+      "name": "P3_prefill_0.5",
+      "ok": false,
+      "pp": 410.9,
+      "tg": 69.4,
+      "s": 45.0,
+      "p": 16526,
+      "out": 329,
+      "ws": {
+        "ws_gb": 10.77,
+        "priv_gb": 10.78
+      },
+      "sys": {
+        "ram_pct": 82.4,
+        "avail_gb": 5.57,
+        "com_free_gb": 3.51
+      }
+    }
+  ],
+  "exp2_spec_tuning": [
+    {
+      "name": "SP0_ngram_cache_def",
+      "ok_ext": true,
+      "ext_tg": 77.4,
+      "ext_s": 28.92,
+      "ext_out": 1400,
+      "prose_tg": 58.9,
+      "prose_s": 16.38,
+      "prose_out": 900,
+      "mean_tg": 68.2
+    },
+    {
+      "name": "SP1_ngram_cache_n8_m8",
+      "ok_ext": true,
+      "ext_tg": 74.6,
+      "ext_s": 28.94,
+      "ext_out": 1400,
+      "prose_tg": 60.3,
+      "prose_s": 16.09,
+      "prose_out": 900,
+      "mean_tg": 67.4
+    },
+    {
+      "name": "SP2_ngram_mod_n8_m8",
+      "ok_ext": true,
+      "ext_tg": 78.8,
+      "ext_s": 28.02,
+      "ext_out": 1400,
+      "prose_tg": 60.5,
+      "prose_s": 15.99,
+      "prose_out": 900,
+      "mean_tg": 69.7
+    },
+    {
+      "name": "SP3_suffix_ngram_cache",
+      "ok_ext": true,
+      "ext_tg": 79.1,
+      "ext_s": 27.51,
+      "ext_out": 1400,
+      "prose_tg": 61.4,
+      "prose_s": 15.85,
+      "prose_out": 900,
+      "mean_tg": 70.2
+    }
+  ],
+  "exp3_auto_idle_vram": {
+    "t2_before_lend_cache_pct": 95.2,
+    "t2_s": 4.63,
+    "lend_ms": 4564.8,
+    "wake_ms": 2840.5,
+    "pre_lend_gpu": {
+      "used_mib": 10541,
+      "free_mib": 1746
+    },
+    "pre_lend_sys": {
+      "ram_pct": 56.7,
+      "avail_gb": 13.75,
+      "com_free_gb": 2.59
+    },
+    "idle_gpu": {
+      "used_mib": 7469,
+      "free_mib": 4818
+    },
+    "idle_sys": {
+      "ram_pct": 56.3,
+      "avail_gb": 13.87,
+      "com_free_gb": 5.74
+    },
+    "awake_gpu": {
+      "used_mib": 10509,
+      "free_mib": 1778
+    },
+    "awake_sys": {
+      "ram_pct": 75.8,
+      "avail_gb": 7.69,
+      "com_free_gb": 2.8
+    },
+    "t3_after_wake_cache_pct": 98.0,
+    "t3_cached": 4638,
+    "t3_prompt": 4735,
+    "t3_s": 3.05,
+    "t3_tg": 69.5,
+    "t3_exact": true
+  },
+  "exp4_startup_trim": {
+    "ready_s": 0.56,
+    "before_ws": {
+      "ws_gb": 8.47,
+      "priv_gb": 10.48
+    },
+    "before_sys": {
+      "ram_pct": 82.2,
+      "avail_gb": 5.63,
+      "com_free_gb": 3.11
+    },
+    "after_ws": {
+      "ws_gb": 0.02,
+      "priv_gb": 10.48
+    },
+    "after_sys": {
+      "ram_pct": 55.8,
+      "avail_gb": 14.01,
+      "com_free_gb": 3.16
+    }
+  },
+  "exp5_pid_fast": {
+    "alive": true,
+    "ms_per_call": 0.0039
+  }
+}
