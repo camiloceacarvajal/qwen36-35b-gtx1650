@@ -223,6 +223,7 @@ Tras los hallazgos de [`../qwen4-y-rustingstrata/`](../qwen4-y-rustingstrata/) e
 
 ## Contenido y reproducción
 
+- [`NOTAS-PROXIMAS-PRUEBAS-197.md`](NOTAS-PROXIMAS-PRUEBAS-197.md) — lista corta de pruebas pendientes al actualizar este equipo a `RustingStrata v1.9.7` (`STRATA_CUDA_BLAS=1`, `STRATA_CUDA_QSA_GATHER`, y revisión previa del Borrador B por el cambio `3d943929` en Windows).
 - [`NOTAS-REVISION-2026-12-30.md`](NOTAS-REVISION-2026-12-30.md) — notas de revisión del 30-12 y respuestas verificadas en vivo (31-12-2026).
 - [`BORRADOR_REPORTE_RUSTINGSTRATA.md`](BORRADOR_REPORTE_RUSTINGSTRATA.md) — reporte técnico reproducible para `RustingStudio/RustingStrata` (feedback Windows `--ple-rows disk` + benchmarks `strata.bench.v1` a `24K/64K/128K` y optimización de recursos).
 - [`datos/velocidad_rtx3060.csv`](datos/velocidad_rtx3060.csv) — `79` filas consolidadas desde las mediciones en `llama.cpp b13663` y `RustingStrata v1.8.8` (incluidas fallidas).

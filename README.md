@@ -2,7 +2,7 @@
 
 Un modelo de 35 mil millones de parámetros corriendo en un notebook con 4 GB de memoria de video: **escribe a 29 tokens por segundo y lee a 274** con llama.cpp, y a unos 34 con RustingStrata. Partimos en unos 16. Aquí están las opciones exactas, las mediciones, lo que no sirvió y los scripts para repetirlo en otro PC.
 
-> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below. A small follow-up test on whether thinking makes it more accurate is in [`prueba-pensar/`](prueba-pensar/), and Windows follow-up benchmarks on an RTX 3060 12 GB (`llama.cpp b13663`, `RustingStrata v1.8.8` → `v1.9.1`, `Qwen4-35B-A3B` Dynamic v3.5 `UD-IQ4_XS` vs `UD-Q4_K_XL` at `128K --kv q4`, plus Windows 11 `EmptyWorkingSet` / `POST /v1/vram` RAM & Commit optimizations) are in [`rtx3060-12gb/`](rtx3060-12gb/). Update, Dec 25–28: on the same GTX 1650, RustingStrata 1.8.8 reaches 34.4 tok/s with the same file (llama.cpp: 27–28 in the same session), and Qwen4-35B-A3B GSQ-RCO Q3_K (38.4 GB, larger than RAM) runs at 32.3 tok/s with MTP; see [`qwen4-y-rustingstrata/`](qwen4-y-rustingstrata/).
+> **In English:** Qwen3.6-35B-A3B (UD-Q4_K_M, 22 GB) on a laptop with a 4 GB GTX 1650, a Ryzen 5 4600H and 32 GB of DDR4-3200: 29.2 tok/s generation and 274 tok/s prompt processing on a 6,597-token prompt, up from about 16 tok/s. What made the difference: Q4_K instead of IQ4_XS for experts computed on the CPU, llama.cpp v1.2.0, and `--moe-cache-mib 256 --moe-cache-cpu-share 0.97`. With the default CPU share (0), the same cache made it slower (about 15 tok/s). Exact flags, raw numbers and benchmark scripts are below. A small follow-up test on whether thinking makes it more accurate is in [`prueba-pensar/`](prueba-pensar/), and Windows follow-up benchmarks on an RTX 3060 12 GB (`llama.cpp b13663`, `RustingStrata v1.8.8` → `v1.9.1`, `Qwen4-35B-A3B` Dynamic v3.5 `UD-IQ4_XS` vs `UD-Q4_K_XL` at `128K --kv q4`, plus Windows 11 `EmptyWorkingSet` / `POST /v1/vram` RAM & Commit optimizations) are in [`rtx3060-12gb/`](rtx3060-12gb/). Update, Dec 25–Jan 2: on the same GTX 1650, RustingStrata `1.9.7` with `--kv q4 --prefill-cpu` reaches **36.5 tok/s** decode and **370 tok/s** prefill on Qwen3.6 (429 GPU experts), and on Qwen4-35B-A3B GSQ-RCO Q3_K (38.4 GB, larger than RAM) fits the full 24K Q4 KV cache in 4 GB VRAM alongside 215 GPU experts, hitting **34.2 tok/s** on tool calls (+32.6% vs `--kv-host all`), **36.8 tok/s** median on real Python coding (`28/44` first try, `31/44` final, McNemar `p = 1.00` vs `q8`, −18% total time) and 4 h 42 min continuous stability (`755/755` checks); see [`qwen4-y-rustingstrata/`](qwen4-y-rustingstrata/).
 
 ## Resultado
 
@@ -93,17 +93,20 @@ En matemática no se vio ventaja y en datos hay un indicio a favor. Son muestras
 
 ## RustingStrata y Qwen4 en este mismo PC
 
-Mediciones del 25 al 28-12-2026, con mensajes de 4.500 a 7.400 tokens:
+Mediciones del 25-12-2026 al 02-01-2027 en la GTX 1650 de 4 GB:
 
 | Modelo y motor | Escribe (tok/s) | Lee (tok/s) |
 |---|---|---|
 | Qwen3.6 UD-Q4_K_M, llama.cpp v1.2.0 (repetido esos días) | 27–28 | 279–284 |
-| **Qwen3.6 UD-Q4_K_M, [RustingStrata](https://github.com/RustingStudio/RustingStrata) 1.8.8** | **34,4** | **325–340** |
-| Qwen4 GSQ-RCO Q3_K (38,4 GB, no cabe en la RAM), RustingStrata 1.8.8 con MTP | 32,3 | 282 |
+| Qwen3.6 UD-Q4_K_M, [RustingStrata](https://github.com/RustingStudio/RustingStrata) 1.8.8 / 1.9.1 (`--kv q8`) | 34,4–36,2 | 325–340 |
+| **Qwen3.6 UD-Q4_K_M, RustingStrata `1.9.7` (`--kv q4 --prefill-cpu`, 429 exp.)** | **36,5** | **370,0** |
+| Qwen4 GSQ-RCO Q3_K (38,4 GB, no cabe en la RAM), RustingStrata 1.8.8 (`--kv q8 --kv-host all`) | 32,3 | 282 |
+| **Qwen4 GSQ-RCO Q3_K, RustingStrata `1.9.7` (`--kv q4` en VRAM + `--prefill-cpu`, 215 exp.)** | **34,2–36,8** | **297–302** |
 
-- **Con el mismo modelo, RustingStrata escribe cerca de 20 % más rápido** y no se vio pérdida de aciertos: 80 de 120 preguntas de datos con cada motor.
-- **Programación, 22 encargos hechos dos veces:** Qwen4 resolvió 33 de 44 y Qwen3.6 24 de 44, con una oportunidad de corregir. La ventaja de Qwen4 es probable, no demostrada (p = 0,07).
-- **Versión 1.9.1 (29-12):** ya parte en esta tarjeta y no repitió el error 500 con herramientas. No es más rápida: Qwen4 quedó igual y Qwen3.6 escribió cerca de 6 % menos.
+- **Con el mismo modelo, RustingStrata escribe cerca de 20 % más rápido** que `llama.cpp` sin pérdida de aciertos: 80 de 120 preguntas de datos con cada motor.
+- **Resistencia (30-12, `1.9.1` con Qwen4):** 4 h 42 min continuos, 1.224 pedidos (`755/755` comprobables OK), `0` caídas ni fugas; en 6 vueltas alternadas `1.9.1` empató con `1.8.8` en Qwen3.6 (`37,8` vs. `38,0 tok/s`), corrigiendo el indicio previo de −6 %.
+- **Salto con `1.9.7` (01–02-01):** el *scratch* de prefill de Qwen4 bajó `97 MB`, permitiendo meter la caché `--kv q4` de 24K completa en los 4 GB de VRAM junto a `215` expertos (`+32,6 %` en herramientas: `34,2` vs. `25,8 tok/s`, y `+9,7 %` en decode largo manteniendo el caché de prefijos).
+- **Programación, 22 encargos hechos dos veces:** Qwen4 (`1.9.7 --kv q4`) logró `28/44` al primer intento y `31/44` final en `22,2 min` (mediana `36,8 tok/s`), empate exacto por encargo (`McNemar p = 1,000`) frente al `33/44` (`27,2 min`) en `1.8.8 --kv q8`, y resolvió por primera vez `gms` y `eventos`.
 
 Opciones, trampas, encargos y resultados en [`qwen4-y-rustingstrata/`](qwen4-y-rustingstrata/). Arrancador: [`scripts/arrancar-rustingstrata.sh`](scripts/arrancar-rustingstrata.sh).
 

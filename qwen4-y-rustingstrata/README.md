@@ -1,6 +1,6 @@
 # RustingStrata y Qwen4 en la GTX 1650 de 4 GB
 
-Mediciones del 25 al 28 de diciembre de 2026 en el mismo notebook del [README principal](../README.md): GTX 1650 de 4 GB, Ryzen 5 4600H y 32 GB de RAM. Motor: [RustingStrata](https://github.com/RustingStudio/RustingStrata) 1.8.8, salvo en la [actualización a la 1.9.1](#actualización-29-12-rustingstrata-191). Uses RustingStrata by Vasyl Trefilov.
+Mediciones del 25 de diciembre de 2026 al 2 de enero de 2027 en el mismo notebook del [README principal](../README.md): GTX 1650 de 4 GB, Ryzen 5 4600H y 32 GB de RAM. Motor: [RustingStrata](https://github.com/RustingStudio/RustingStrata) (`1.8.8` → `1.9.1` → **`1.9.7`**). Uses RustingStrata by Vasyl Trefilov.
 
 ## Qwen3.6: el mismo archivo, otro motor
 
@@ -47,20 +47,53 @@ Mismas opciones en las dos versiones y mensajes cortos, salvo en la fila de seis
 
 - **Con Qwen4, agrega `--vram-margin 256`.** Sin esa opción la 1.9.1 deja menos expertos en la tarjeta y escribe más lento.
 - **Error 500:** con margen 256 y herramientas, la 1.8.8 falló en la quinta pregunta por falta de memoria de video. La 1.9.1 respondió 48 preguntas sin fallas.
-- **Qwen3.6 escribe cerca de 6 % menos** con la 1.9.1. Son dos corridas por versión: es un indicio.
+- **Corrección (prueba del 30-12):** el indicio inicial de que Qwen3.6 perdía ~6 % con la 1.9.1 **no se repitió** al subir a 6 vueltas alternadas (ver abajo).
 - Un resultado parecido con otra tarjeta está en el reporte [656](https://github.com/RustingStudio/RustingStrata/issues/656).
+
+## Resistencia sostenida y 6 vueltas `1.8.8` vs. `1.9.1` (30-12-2026)
+
+- **Resistencia (3 h 54 min continuos, 36 ciclos con Qwen4 en `1.9.1`, 1.224 pedidos):** **`755/755`** comprobables correctos (107 lecturas hasta 15,1K tok, 432 herramientas, 36 charlas de 5 turnos, 36 cortes a mitad de respuesta, 108 pedidos concurrentes y 36 llamadas `/v1/messages`), `144/144` pedidos mal formados rechazados con HTTP 400 sin caer, VRAM clavada en `3.669 MiB` y RAM estable (`5,4–5,6 GB`, sin fugas ni errores de kernel; CPU máx. `87 °C`, GPU `63 °C`).
+- **Comparación `1.8.8` vs. `1.9.1` (6 vueltas alternadas, 24 encendidos, segunda tanda caliente, `168/168` aciertos):** empate técnico — **Qwen4:** `33,4` vs. `34,9 tok/s` (ganó `1.9.1` en 5 de 6, `p = 0,22`; lectura `281` vs. `277`), **Qwen3.6:** `38,0` vs. `37,8 tok/s` (2 de 6; lectura `344` vs. `346`).
+
+## Actualización 01–02-01-2027: RustingStrata `1.9.7` (`--kv q4` en VRAM y `--prefill-cpu`)
+
+En `v1.9.7` (binario oficial `rustingstrata-linux-x86_64`, sha256 `69a2836f…bd185`), la reutilización de buffers de prefill de Qwen4 (`c9ff53b4`, desde `v1.9.2`) bajó el *scratch* de prefill de `347` a **`250 MB` (`−97 MB`)** y activó `ctx-checkpoints 8` por defecto. En esta GTX 1650 de 4 GB eso permite **dos mejoras importantes**:
+
+1. Con las mismas opciones (`--kv q8 --kv-host all`), Qwen4 pasa de **`187` a `297` expertos en VRAM (`+59 %`)**.
+2. Mejor aún: ahora **la caché KV `--kv q4` completa (24K, `148 MiB`) cabe directo en VRAM** sin `--kv-host all`, dejando todavía **`215` expertos** en la tarjeta (más que los `187` que tenía `1.9.1`) y eliminando el cuello de botella PCIe al responder con herramientas o contexto largo.
+
+### Validación pareada en caliente en Qwen4 (`1.9.7`, 3 vueltas alternadas, misma semilla por vuelta)
+
+| Métrica (mediana de 3 vueltas) | `q8 --kv-host all --prefill-cpu` (297 exp.) | **`q4` en VRAM + `--prefill-cpu` (215 exp.)** | Diferencia |
+|---|---:|---:|---|
+| Herramientas decode (6 turnos) | 25,8 tok/s (`15,02 s`) | **34,2 tok/s (`12,33 s`)** | **+32,6 %** (`−18 %` tiempo, 3 de 3) |
+| Decode tras texto de ~5,3K tokens | 29,0 tok/s | **31,8 tok/s** | **+9,7 %** (3 de 3) |
+| Lectura texto de ~5,3K tokens | 297,7 tok/s | 296,7 tok/s | Empate (`+8,6 %` sobre `273,7` sin `--prefill-cpu`) |
+| Respuestas cortas (anclas) | 35,5 / 34,6 tok/s | 35,1 / 35,1 tok/s | Empate |
+| Tiempo total de la suite | 86,6 s | **84,8 s** | **3 de 3** |
+| RAM libre al final / aciertos | 24.404 MiB · `21/21` | **24.756 MiB** (`+352 MiB`) · `21/21` | Caché de prefijos intacto (`1.245–1.310` tok) |
+
+### Barrido en `1.9.7`: qué sirvió y qué se descartó (1 corrida por ajuste, `7/7` aciertos en todas)
+
+- **Qwen3.6 (`--kv q4 --chunk 2048 --vram-margin 256 --mtp 0 --prefill-cpu`):** sube de `360` a **`429` expertos en VRAM (`+69`)**, lleva la lectura larga de `338,6` a **`370,0 tok/s` (`+9,3 %`)** y mantiene `36,5 tok/s` en decode y el caché de prefijos intacto.
+- **`--kv-stream --kv-resident-mib 64` (descartado para uso con herramientas):** acelera el decode puro (`35,5 tok/s` en Qwen4 y `37,4` en Qwen3.6, `449` expertos con `q8`), **pero desactiva el caché de prefijos entre conversaciones distintas** (`cache=0` al cambiar de turno raíz), alargando los 6 turnos de herramientas de `12,3` a `20,9 s`.
+- **`--ple-rows disk` (`O_DIRECT`, `STRATA_PLE_CACHE_MB=0 / 32 / 128`):** baja la lectura `−7` a `−12 %` (`241,6–255,4 tok/s`). Solo conviene si quieres evitar que Qwen4 ocupe el *page cache* de Linux, no para velocidad.
+- **`--chunk 512` (Qwen4) y `--chunk 1024` (Qwen3.6):** meten más expertos (`376` y `499`), pero la lectura cae `−24` a `−26 %`.
+- **`--mtp 2 --spec-type suffix,ngram-cache` (Qwen4):** quita `109` expertos en 4 GB (`297 → 188`) y empeora a `32,1 tok/s`.
+
+Las 29 mediciones de `1.9.1` y `1.9.7` del 01–02-01 están en [`velocidad_197.csv`](velocidad_197.csv).
 
 ## ¿Cuál programa mejor?
 
 22 encargos de Python con pruebas ocultas, cada uno hecho dos veces por modelo. Si el programa falla, el modelo ve el error y tiene una sola oportunidad de corregir.
 
-| | Qwen3.6 | Qwen4 |
-|---|---|---|
-| Resueltos al primer intento | 17/44 | 26/44 |
-| Resueltos con la corrección | 24/44 | **33/44** |
-| Tiempo total | 43 min | 27 min |
+| | Qwen3.6 (`llama.cpp`) | Qwen4 (`1.8.8`, `--kv q8`) | **Qwen4 (`1.9.7`, `--kv q4` VRAM + `--prefill-cpu`)** |
+|---|---|---|---:|
+| Resueltos al primer intento | 17/44 | 26/44 | **28/44** (14 + 14) |
+| Resueltos con la corrección | 24/44 | **33/44** | 31/44 (16 + 15) |
+| Tiempo total | 43 min | 27,2 min | **22,2 min (−18 %, mediana 36,8 tok/s)** |
 
-Por encargo, Qwen4 fue mejor en 7, Qwen3.6 en 1 y empataron en 14 (p = 0,07). **La ventaja es probable, no demostrada.** Ninguno resolvió `gms` ni `eventos`.
+Por encargo contra Qwen3.6, Qwen4 (`q8`) fue mejor en 7, Qwen3.6 en 1 y empataron en 14 (`p = 0,07`; ventaja probable, no demostrada). Entre Qwen4 `1.9.7 --kv q4` y `1.8.8 --kv q8` hubo **empate estadístico exacto por encargo** (`4` a favor de `q4`, `4` a favor de `q8`, `14` iguales; McNemar `p = 1,000`; al primer intento `6` vs. `4`, `p = 0,754`), sin señal de pérdida de calidad por usar `--kv q4`, y `1.9.7` resolvió por primera vez `gms` y `eventos` (resultados saneados en [`programacion/res/qwen4-197-kvq4.jsonl`](programacion/res/qwen4-197-kvq4.jsonl)).
 
 ```bash
 cd programacion
@@ -89,13 +122,13 @@ Los programas del modelo corren aislados con el [ejecutor de `prueba-pensar/`](.
 STRATA=/ruta/rustingstrata MODELO=/ruta/modelo.gguf ../scripts/arrancar-rustingstrata.sh qwen4   # o qwen36
 ```
 
-- **Versión:** la 1.8.9 no parte en esta tarjeta ([636](https://github.com/RustingStudio/RustingStrata/issues/636)). La 1.9.1 sí parte.
-- **NVRTC:** 1.8.8 necesita la 12.9; la 1.9.1 la probamos solo con esa. Si el sistema trae una anterior, indica la carpeta con `NVRTC=`.
-- **Primera partida:** compila durante unos 5 minutos y medio. Al partir también consulta GitHub.
+- **Versión:** la 1.8.9 no parte en esta tarjeta ([636](https://github.com/RustingStudio/RustingStrata/issues/636)). La `1.9.1` y la **`1.9.7`** (recomendada) sí parten.
+- **NVRTC:** 1.8.8 necesita la 12.9; `1.9.1` y `1.9.7` las probamos solo con esa. Si el sistema trae una anterior, indica la carpeta con `NVRTC=`.
+- **Primera partida:** compila kernels CUDA durante unos 5–6 minutos (y otros ~5,5 min la primera vez que se usa `--kv q4`). Después parte en ~5 s. Al partir también consulta GitHub si no corre sin red.
 - **`--auto-unload`:** avisa que descargó el modelo, pero dejó unos 3.370 MiB ocupados. Para liberar la tarjeta hay que cerrar el proceso.
 
 ## Límites
 
-- Un solo PC y pocas repeticiones. En las comparaciones entre modelos cambian el modelo y el formato a la vez.
-- Los encargos de programación los escribimos nosotros: sirven para comparar estos dos modelos, no contra pruebas publicadas.
-- [`velocidad.csv`](velocidad.csv) trae las 135 mediciones de las tablas de velocidad. Se publican sin el texto usado; la columna de lectura queda vacía cuando el mensaje era corto o ya estaba leído.
+- Un solo PC y pocas repeticiones (`n = 3` en la validación pareada de `1.9.7`; `n = 1` en el barrido exploratorio). En las comparaciones entre modelos cambian el modelo y el formato a la vez.
+- Los encargos de programación los escribimos nosotros: sirven para comparar estos dos modelos y ajustes, no contra pruebas publicadas.
+- [`velocidad.csv`](velocidad.csv) trae las 135 mediciones iniciales (`1.8.8` y `llama.cpp`) y [`velocidad_197.csv`](velocidad_197.csv) las 29 corridas de `1.9.1` y `1.9.7` del 01–02-01-2027. Se publican sin el texto usado.
