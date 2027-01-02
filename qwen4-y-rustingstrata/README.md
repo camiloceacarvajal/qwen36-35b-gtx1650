@@ -81,7 +81,24 @@ En `v1.9.7` (binario oficial `rustingstrata-linux-x86_64`, sha256 `69a2836f…bd
 - **`--chunk 512` (Qwen4) y `--chunk 1024` (Qwen3.6):** meten más expertos (`376` y `499`), pero la lectura cae `−24` a `−26 %`.
 - **`--mtp 2 --spec-type suffix,ngram-cache` (Qwen4):** quita `109` expertos en 4 GB (`297 → 188`) y empeora a `32,1 tok/s`.
 
-Las 29 mediciones de `1.9.1` y `1.9.7` del 01–02-01 están en [`velocidad_197.csv`](velocidad_197.csv).
+Las 29 mediciones `serve` de `1.9.1` y `1.9.7` del 01–02-01 están en [`velocidad_197.csv`](velocidad_197.csv).
+
+### Benchmarks oficiales `strata.bench.v1` (`--pp 512,4096,12288 --tg 128 --reps 3`) y prueba de `64K` en 4 GB
+
+| Modelo y configuración (`ctx 24576`, `--vram-margin 256`) | Exp. GPU (hit %) | `pp512` (pp / tg) | `pp4096` (pp / tg) | `pp12288` (pp / tg) |
+|---|---:|---:|---:|---:|
+| Qwen4 `1.9.1` `--kv q8 --kv-host all` | 187 (28,6 %) | 257,3 / 35,5 | 355,0 / 35,6 | 313,3 / 35,7 |
+| Qwen4 `1.9.7` `--kv q8 --kv-host all` | 297 (39,5 %) | 260,0 / 36,2 | 358,3 / 37,9 | 316,7 / 37,1 |
+| **Qwen4 `1.9.7` `--kv q4` en VRAM + `--prefill-cpu`** | **215** (32,2 %) | **310,2 / 39,7** | **357,7 / 41,0** | **308,9 / 40,0** |
+| Qwen4 `1.9.7` `--kv q4 --prefill-cpu --ple-rows disk` (`PLE_CACHE=32`) | 215 (32,5 %) | 307,6 / 39,6 | 356,3 / 40,8 | 309,0 / 39,8 |
+| Qwen4 `1.9.7` `--kv q8 --kv-stream --kv-resident-mib 64` | 230 (33,8 %) | 263,1 / 39,0 | 343,6 / 38,9 | 298,4 / **31,6** |
+| Qwen3.6 `1.9.1` `--kv q8` | 369 (29,0 %) | 145,6 / 33,2 | 426,0 / 33,8 | 382,0 / 32,4 |
+| **Qwen3.6 `1.9.7` `--kv q4 --prefill-cpu`** | **429** (31,5 %) | **286,3 / 35,1** | **471,8 / 33,9** | **400,0 / 32,2** |
+| Qwen3.6 `1.9.7` `--kv q8 --kv-stream --kv-resident-mib 64` | 449 (33,4 %) | 198,3 / **37,0** | 437,0 / **35,2** | 379,9 / **23,9** |
+
+- **Contexto `64K` en 4 GB VRAM (`--ctx 65536 --kv q4`, `35.451` tokens reales, 3 agujas):** Qwen4 `1.9.7` contiguo (`0` expertos GPU, `3.544 MiB` pico) acertó **`3/3`**, leyó a `231,7 tok/s`, respondió a **`28,4 tok/s`** y el seguimiento tardó **`0,83 s`** (`99,9 %` caché KV), superando a `--kv-stream --kv-resident-mib 64` (`164` expertos, `213,6 pp/s` y `23,9 tg/s`).
+- **`POST /v1/vram` en `v1.9.7`:** al despertar tras reposo (`reserve_mib: 1024 → {}`), `#720` (`68dd51a5`) borra los prefijos en caché (`cached_tokens: 0`) incluso si no se generó ningún token en reposo, y recuperó `171` de `215` expertos.
+- Reporte técnico en inglés listo para `RustingStudio/RustingStrata` y los 15 JSON crudos saneados en [`BORRADOR_REPORTE_GTX1650_197.md`](BORRADOR_REPORTE_GTX1650_197.md) y [`datos-197/`](datos-197/).
 
 ## ¿Cuál programa mejor?
 
@@ -125,7 +142,7 @@ STRATA=/ruta/rustingstrata MODELO=/ruta/modelo.gguf ../scripts/arrancar-rustings
 - **Versión:** la 1.8.9 no parte en esta tarjeta ([636](https://github.com/RustingStudio/RustingStrata/issues/636)). La `1.9.1` y la **`1.9.7`** (recomendada) sí parten.
 - **NVRTC:** 1.8.8 necesita la 12.9; `1.9.1` y `1.9.7` las probamos solo con esa. Si el sistema trae una anterior, indica la carpeta con `NVRTC=`.
 - **Primera partida:** compila kernels CUDA durante unos 5–6 minutos (y otros ~5,5 min la primera vez que se usa `--kv q4`). Después parte en ~5 s. Al partir también consulta GitHub si no corre sin red.
-- **`--auto-unload`:** avisa que descargó el modelo, pero dejó unos 3.370 MiB ocupados. Para liberar la tarjeta hay que cerrar el proceso.
+- **`--auto-unload`:** en `1.8.8` dejaba ~3.370 MiB ocupados; **en `1.9.7` ya está corregido** en Linux CUDA (baja de `3.496` a `4 MiB` y recarga en `4,6 s` al siguiente pedido).
 
 ## Límites
 

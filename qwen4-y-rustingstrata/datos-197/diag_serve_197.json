@@ -1,0 +1,335 @@
+{
+  "test_a_auto_unload": {
+    "ready_s": 4.0,
+    "vram_initial": {
+      "used_mib": 3426,
+      "free_mib": 290,
+      "temp_c": 40
+    },
+    "req1_http": 200,
+    "vram_after_req1": {
+      "used_mib": 3496,
+      "free_mib": 220,
+      "temp_c": 40
+    },
+    "unloaded_seen_after_s": 16.0,
+    "vram_after_unload": {
+      "used_mib": 4,
+      "free_mib": 3712,
+      "temp_c": 38
+    },
+    "health_after_unload": {
+      "http": 200,
+      "body": "{\"max_context\":24576,\"model\":\"qwen4-35b\",\"service\":\"rustingstrata\",\"status\":\"ok\",\"unloaded\":true,\"waiting\":0}"
+    },
+    "models_after_unload": {
+      "http": 200,
+      "body": "{\"data\":[{\"created\":1798890584,\"id\":\"qwen4-35b\",\"meta\":{\"n_ctx\":24576,\"n_ctx_train\":null,\"reasoning_effort\":[]},\"object\":\"model\",\"owned_by\":\"strata\",\"reasoning_efforts\":[]}],\"object\":\"list\"}"
+    },
+    "reload_req_s": 4.6,
+    "reload_http": 200,
+    "vram_after_reload": {
+      "used_mib": 3498,
+      "free_mib": 218,
+      "temp_c": 42
+    },
+    "vram_after_kill": {
+      "used_mib": 2,
+      "free_mib": 3715,
+      "temp_c": 41
+    },
+    "log_lines": [
+      "[08:49:22] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB",
+      "[08:49:22] settings: ctx 24576, kv q4, chunk 1024 (flag), mtp 1 (flag), short 32 (default), threads 6 (default), cache-ram 4096 MB, ctx-checkpoints 8 (step 4096)",
+      "[08:49:41] unloaded Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf after 15 s without a chat request",
+      "[08:49:46] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB",
+      "[08:49:46] settings: ctx 24576, kv q4, chunk 1024 (flag), mtp 1 (flag), short 32 (default), threads 6 (default), cache-ram 4096 MB, ctx-checkpoints 8 (step 4096)"
+    ]
+  },
+  "test_b_vram_lend": {
+    "ready_s": 4.0,
+    "vram_loaded": {
+      "used_mib": 3426,
+      "free_mib": 290,
+      "temp_c": 42
+    },
+    "turn1": {
+      "http": 200,
+      "prompt_tokens": 2049,
+      "vram": {
+        "used_mib": 3532,
+        "free_mib": 184,
+        "temp_c": 45
+      }
+    },
+    "lends": [
+      {
+        "reserve_mib": 1024,
+        "s": 1.02,
+        "http": 200,
+        "resp": "{\"devices\":[{\"expert_cache_mib\":14,\"expert_mapped_mib\":0,\"expert_slots\":12,\"reserve_mib\":1024,\"vram_free_mib\":452}],\"expert_cache_full_mib\":255,\"expert_cache_mib\":14,\"expert_slots\":12,\"expert_slots_full\":215,\"mapped\":false,\"reserve_mib\":1024,\"status\":\"ok\",\"vram_free_mib\":452}",
+        "vram": {
+          "used_mib": 3340,
+          "free_mib": 376,
+          "temp_c": 44
+        }
+      },
+      {
+        "reserve_mib": 2048,
+        "s": 1.0,
+        "http": 200,
+        "resp": "{\"devices\":[{\"expert_cache_mib\":14,\"expert_mapped_mib\":0,\"expert_slots\":12,\"reserve_mib\":2048,\"vram_free_mib\":452}],\"expert_cache_full_mib\":255,\"expert_cache_mib\":14,\"expert_slots\":12,\"expert_slots_full\":215,\"mapped\":false,\"reserve_mib\":2048,\"status\":\"ok\",\"vram_free_mib\":452}",
+        "vram": {
+          "used_mib": 3340,
+          "free_mib": 376,
+          "temp_c": 43
+        }
+      }
+    ],
+    "wake": {
+      "s": 1.04,
+      "http": 200,
+      "resp": "{\"devices\":[{\"expert_cache_mib\":203,\"expert_mapped_mib\":0,\"expert_slots\":171,\"reserve_mib\":256,\"vram_free_mib\":263}],\"expert_cache_full_mib\":255,\"expert_cache_mib\":203,\"expert_slots\":171,\"expert_slots_full\":215,\"mapped\":false,\"reserve_mib\":null,\"status\":\"ok\",\"vram_free_mib\":263}",
+      "vram": {
+        "used_mib": 3500,
+        "free_mib": 216,
+        "temp_c": 43
+      }
+    },
+    "turn2_after_wake": {
+      "http": 200,
+      "s": 6.49,
+      "prompt_tokens": 2088,
+      "cached_tokens": 0,
+      "ok": true,
+      "timings": {
+        "cache_n": 0,
+        "draft_n": 4,
+        "draft_n_accepted": 3,
+        "predicted_ms": 248.770049,
+        "predicted_n": 7,
+        "predicted_per_second": 28.138435587959385,
+        "predicted_per_token_ms": 35.53857842857143,
+        "prompt_ms": 6231.413944,
+        "prompt_n": 2088,
+        "prompt_per_second": 335.07643991625025,
+        "prompt_per_token_ms": 2.984393651340996
+      },
+      "vram": {
+        "used_mib": 3500,
+        "free_mib": 216,
+        "temp_c": 47
+      }
+    },
+    "vram_after_kill": {
+      "used_mib": 2,
+      "free_mib": 3715,
+      "temp_c": 45
+    },
+    "log_lines": [
+      "[08:49:52] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB",
+      "[08:49:52] settings: ctx 24576, kv q4, chunk 1024 (flag), mtp 1 (flag), short 32 (default), threads 6 (default), cache-ram 4096 MB, ctx-checkpoints 8 (step 4096)",
+      "[08:50:01] vram: expert cache 255 -> 14 MB (12 of 215 slots), 452 MB of VRAM free",
+      "[08:50:03] vram: expert cache 14 -> 203 MB (171 of 215 slots), 263 MB of VRAM free"
+    ]
+  },
+  "test_c_long_ctx_4gb": {
+    "ctx64k-q4-contig": {
+      "ready_s": 4.0,
+      "exit_code": null,
+      "vram_loaded": {
+        "used_mib": 3490,
+        "free_mib": 226,
+        "temp_c": 45
+      },
+      "turn1": {
+        "http": 200,
+        "s": 154.37,
+        "prompt_tokens": 35451,
+        "completion_tokens": 36,
+        "needles_ok": "3/3",
+        "timings": {
+          "cache_n": 0,
+          "draft_n": 19,
+          "draft_n_accepted": 18,
+          "predicted_ms": 1266.0266060000001,
+          "predicted_n": 36,
+          "predicted_per_second": 28.43542136428055,
+          "predicted_per_token_ms": 35.16740572222223,
+          "prompt_ms": 153011.20201,
+          "prompt_n": 35451,
+          "prompt_per_second": 231.68891907458584,
+          "prompt_per_token_ms": 4.316132182731094
+        },
+        "vram": {
+          "used_mib": 3544,
+          "free_mib": 172,
+          "temp_c": 53
+        }
+      },
+      "turn2_followup": {
+        "http": 200,
+        "s": 0.83,
+        "prompt_tokens": 35510,
+        "cached_tokens": 35488,
+        "timings": {
+          "cache_n": 35488,
+          "draft_n": 3,
+          "draft_n_accepted": 3,
+          "predicted_ms": 225.77987399999998,
+          "predicted_n": 6,
+          "predicted_per_second": 26.57455641949734,
+          "predicted_per_token_ms": 37.629979,
+          "prompt_ms": 547.880985,
+          "prompt_n": 22,
+          "prompt_per_second": 40.15470622693722,
+          "prompt_per_token_ms": 24.903681136363637
+        }
+      },
+      "vram_after_kill": {
+        "used_mib": 2,
+        "free_mib": 3715,
+        "temp_c": 51
+      },
+      "log_lines": [
+        "[08:50:13] GPU memory: 3363 MB for weights and state (device KV 396 MiB total incl. 36 MiB MTP for 65536 tokens, prefill 250 MB); plus 0 of 10496 experts on the GPU in 0 MB",
+        "[08:50:13] settings: ctx 65536, kv q4, chunk 1024 (flag), mtp 1 (flag), short 32 (default), threads 6 (default), cache-ram 4096 MB, ctx-checkpoints 8 (step 4096)",
+        "[08:50:15] VRAM: a 1 MiB buffer uses part of the 256 MiB --vram-margin (247 MiB free)"
+      ]
+    },
+    "ctx64k-q4-kvstream": {
+      "ready_s": 4.0,
+      "exit_code": null,
+      "vram_loaded": {
+        "used_mib": 3416,
+        "free_mib": 300,
+        "temp_c": 52
+      },
+      "turn1": {
+        "http": 200,
+        "s": 167.54,
+        "prompt_tokens": 35451,
+        "completion_tokens": 36,
+        "needles_ok": "3/3",
+        "timings": {
+          "cache_n": 0,
+          "draft_n": 19,
+          "draft_n_accepted": 18,
+          "predicted_ms": 1507.427014,
+          "predicted_n": 36,
+          "predicted_per_second": 23.881753256148027,
+          "predicted_per_token_ms": 41.872972611111116,
+          "prompt_ms": 165937.02823,
+          "prompt_n": 35451,
+          "prompt_per_second": 213.64128536074844,
+          "prompt_per_token_ms": 4.680743229528081
+        },
+        "vram": {
+          "used_mib": 3452,
+          "free_mib": 264,
+          "temp_c": 55
+        }
+      },
+      "turn2_followup": {
+        "http": 200,
+        "s": 0.89,
+        "prompt_tokens": 35510,
+        "cached_tokens": 35488,
+        "timings": {
+          "cache_n": 35488,
+          "draft_n": 4,
+          "draft_n_accepted": 2,
+          "predicted_ms": 313.587575,
+          "predicted_n": 6,
+          "predicted_per_second": 19.13341113722379,
+          "predicted_per_token_ms": 52.26459583333334,
+          "prompt_ms": 502.06945,
+          "prompt_n": 22,
+          "prompt_per_second": 43.81863903489846,
+          "prompt_per_token_ms": 22.821338636363638
+        }
+      },
+      "vram_after_kill": {
+        "used_mib": 2,
+        "free_mib": 3715,
+        "temp_c": 53
+      },
+      "log_lines": [
+        "[08:52:55] GPU memory: 3126 MB for weights and state (device KV 159 MiB total incl. 36 MiB MTP, 123 MiB paged pool, host KV 360 MiB total for 65536 tokens, prefill 250 MB); plus 164 of 10496 experts on the GPU in 195 MB",
+        "[08:52:55] settings: ctx 65536, kv q4, chunk 1024 (flag), mtp 1 (flag), short 32 (default), threads 6 (default), cache-ram 4096 MB, ctx-checkpoints 8 (step 4096)"
+      ]
+    }
+  },
+  "test_d_cpu_frac": [
+    {
+      "nombre": "q4-no-pcpu",
+      "rc": 0,
+      "s": 43.5,
+      "vram_after": 2,
+      "results": [
+        {
+          "pp": 4096,
+          "pp_tok_s": 357.4,
+          "tg_tok_s": 41.0
+        }
+      ],
+      "gpu_mem": "[08:55:50] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB"
+    },
+    {
+      "nombre": "q4-pcpu-auto",
+      "rc": 0,
+      "s": 44.6,
+      "vram_after": 2,
+      "results": [
+        {
+          "pp": 4096,
+          "pp_tok_s": 355.5,
+          "tg_tok_s": 39.4
+        }
+      ],
+      "gpu_mem": "[08:56:33] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB"
+    },
+    {
+      "nombre": "q4-pcpu-025",
+      "rc": 0,
+      "s": 59.9,
+      "vram_after": 2,
+      "results": [
+        {
+          "pp": 4096,
+          "pp_tok_s": 253.3,
+          "tg_tok_s": 39.7
+        }
+      ],
+      "gpu_mem": "[08:57:18] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB"
+    },
+    {
+      "nombre": "q4-pcpu-050",
+      "rc": 0,
+      "s": 84.1,
+      "vram_after": 2,
+      "results": [
+        {
+          "pp": 4096,
+          "pp_tok_s": 176.5,
+          "tg_tok_s": 39.1
+        }
+      ],
+      "gpu_mem": "[08:58:18] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB"
+    },
+    {
+      "nombre": "q4-pcpu-075",
+      "rc": 0,
+      "s": 107.3,
+      "vram_after": 2,
+      "results": [
+        {
+          "pp": 4096,
+          "pp_tok_s": 143.7,
+          "tg_tok_s": 38.9
+        }
+      ],
+      "gpu_mem": "[08:59:42] GPU memory: 3062 MB for weights and state (device KV 148 MiB total incl. 14 MiB MTP for 24576 tokens, prefill 250 MB); plus 215 of 10496 experts on the GPU in 256 MB"
+    }
+  ]
+}
